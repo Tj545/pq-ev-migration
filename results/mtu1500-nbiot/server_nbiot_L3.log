@@ -1,0 +1,101 @@
+Listening on port 9541...
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.892
+TRANSFER OK bytes=0 total_ms=4249.958
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.756
+TRANSFER OK bytes=0 total_ms=4249.822
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4558.957
+TRANSFER OK bytes=0 total_ms=4606.978
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.092
+TRANSFER OK bytes=0 total_ms=4250.167
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.039
+TRANSFER OK bytes=0 total_ms=4249.940
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.029
+TRANSFER OK bytes=0 total_ms=4250.001
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.969
+TRANSFER OK bytes=0 total_ms=4250.031
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.138
+TRANSFER OK bytes=0 total_ms=4250.242
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.986
+TRANSFER OK bytes=0 total_ms=4249.969
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.198
+TRANSFER OK bytes=0 total_ms=4250.294
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4223.638
+TRANSFER OK bytes=0 total_ms=4271.590
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.902
+TRANSFER OK bytes=0 total_ms=4249.768
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.117
+TRANSFER OK bytes=0 total_ms=4250.119
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.940
+TRANSFER OK bytes=0 total_ms=4249.998
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.808
+TRANSFER OK bytes=0 total_ms=4249.924
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.209
+TRANSFER OK bytes=0 total_ms=4250.091
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.588
+TRANSFER OK bytes=0 total_ms=4250.586
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.099
+TRANSFER OK bytes=0 total_ms=4250.009
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.166
+TRANSFER OK bytes=0 total_ms=4250.178
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4230.051
+TRANSFER OK bytes=0 total_ms=4278.065
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.091
+TRANSFER OK bytes=0 total_ms=4250.083
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.351
+TRANSFER OK bytes=0 total_ms=4250.193
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.154
+TRANSFER OK bytes=0 total_ms=4250.028
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.994
+TRANSFER OK bytes=0 total_ms=4250.148
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=5423.730
+TRANSFER OK bytes=0 total_ms=5471.819
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.889
+TRANSFER OK bytes=0 total_ms=4249.812
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.993
+TRANSFER OK bytes=0 total_ms=4249.950
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.936
+TRANSFER OK bytes=0 total_ms=4249.972
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.842
+TRANSFER OK bytes=0 total_ms=4249.838
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.187
+TRANSFER OK bytes=0 total_ms=4250.191
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.166
+TRANSFER OK bytes=0 total_ms=4250.162
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4202.008
+TRANSFER OK bytes=0 total_ms=4249.772
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.658
+TRANSFER OK bytes=0 total_ms=4249.690
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.831
+TRANSFER OK bytes=0 total_ms=4249.768
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.812
+TRANSFER OK bytes=0 total_ms=4249.823
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.840
+TRANSFER OK bytes=0 total_ms=4249.863
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.721
+TRANSFER OK bytes=0 total_ms=4249.728
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.907
+TRANSFER OK bytes=0 total_ms=4249.994
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.703
+TRANSFER OK bytes=0 total_ms=4249.793
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.781
+TRANSFER OK bytes=0 total_ms=4249.823
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.914
+TRANSFER OK bytes=0 total_ms=4249.932
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.957
+TRANSFER OK bytes=0 total_ms=4249.933
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.873
+TRANSFER OK bytes=0 total_ms=4249.931
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.995
+TRANSFER OK bytes=0 total_ms=4250.092
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.764
+TRANSFER OK bytes=0 total_ms=4249.907
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.798
+TRANSFER OK bytes=0 total_ms=4249.832
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.552
+TRANSFER OK bytes=0 total_ms=4249.562
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.815
+TRANSFER OK bytes=0 total_ms=4249.881
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.997
+TRANSFER OK bytes=0 total_ms=4249.991
+SESSION OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 key=c299a7495a57cf36 hs_ms=4201.879
+TRANSFER OK bytes=0 total_ms=4249.888

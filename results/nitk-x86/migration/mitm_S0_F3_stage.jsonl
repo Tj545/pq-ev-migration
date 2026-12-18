@@ -1,0 +1,10 @@
+{"event": "relay-listening", "listen": 9650, "upstream": "127.0.0.1:9600", "mode": "stage", "t": 1794422610.963564}
+{"dir": "c2s", "modified": true, "type": "CLIENT_HELLO", "len": 40, "sha256": "305a8601690a8e3d", "hello": {"min": 0, "stage": 0, "kems": ["X25519"], "sigs": ["Ed25519"]}, "t": 1794422611.242812}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 73, "sha256": "37ae1730fabd179c", "server_hello": {"kem": "X25519", "sig": "Ed25519", "level": 0, "policy_version": 100}, "t": 1794422611.243606}
+{"dir": "s2c", "modified": false, "type": "SERVER_KEX", "len": 32, "sha256": "d3ef1fca20d8d25a", "t": 1794422611.2437}
+{"dir": "c2s", "modified": false, "type": "CLIENT_KEX", "len": 32, "sha256": "051806a9268c3fe2", "t": 1794422611.244041}
+{"dir": "s2c", "modified": false, "type": "SERVER_AUTH", "len": 72, "sha256": "42ff4fd88cf7558f", "t": 1794422611.244442}
+{"dir": "s2c", "modified": false, "type": "SERVER_FINISHED", "len": 32, "sha256": "a555f137b4c1c4c2", "t": 1794422611.244494}
+{"dir": "c2s", "modified": false, "type": "ALERT", "len": 1, "sha256": "084fed08b978af4d", "alert": 3, "t": 1794422611.244733}
+{"dir": "c2s", "event": "closed", "why": "[Errno 104] Connection reset by peer", "t": 1794422611.244776}
+{"dir": "s2c", "event": "closed", "why": "peer closed", "t": 1794422611.24485}

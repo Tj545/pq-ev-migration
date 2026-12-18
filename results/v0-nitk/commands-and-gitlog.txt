@@ -1,0 +1,14 @@
+rao@nitk:~/Downloads/update_29th-20261111T160029Z-1-001/update_29th$ cd ~/Downloads/update_29th-20261111T160029Z-1-001/update_29th
+tar xzf ~/Downloads/trans_v0.tgz
+mv trans.md trans.md.old && ln -s trans/trans.md trans.md    # one log, inside trans/
+cd trans && git log --oneline
+
+cmake -S code -B build-v0-asan -DSANITIZE=ON && cmake --build build-v0-asan -j
+./attacks/run_attacks.sh build-v0-asan results/v0-nitk-asan 9600 | tee results/v0-nitk-asan.txt
+
+cmake -S code -B build-v0-rel && cmake --build build-v0-rel -j
+./attacks/run_attacks.sh build-v0-rel results/v0-nitk-release 9700 | tee results/v0-nitk-release.txt
+0ed8529 (HEAD -> master) Entries 001-005: baseline, code audit, v0 attack campaign (workspace, stub)
+bed24f1 Attack harness (mitm.py, run_attacks.sh) and test-only liboqs stub
+032e690 v0-linux: POSIX socket port, host/port args, CMake (protocol logic unchanged)
+090a483 v0-original: Thejas Rao's original sources as received (update_29th/src)

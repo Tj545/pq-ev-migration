@@ -1,0 +1,11 @@
+{"event": "relay-listening", "listen": 9607, "upstream": "127.0.0.1:9606", "mode": "floor", "t": 1794414191.641654}
+{"dir": "c2s", "modified": true, "type": "CLIENT_HELLO", "len": 1024, "sha256": "efed415190f4418a", "hello": {"kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["ECDSA-P256+ML-DSA-65", "ML-DSA-65", "ML-DSA-87", "ECDSA-P256"], "min": 1, "nonce": 123456789}, "t": 1794414192.034008}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 112, "sha256": "4e39537c1055bd1b", "server_hello": {"kem": "X25519+ML-KEM-768", "sig": "ECDSA-P256+ML-DSA-65", "level": 3, "nonce": 123456790}, "t": 1794414192.035329}
+{"dir": "s2c", "modified": false, "type": "KEM_PUBLIC_KEY", "len": 1188, "sha256": "64d220b864435375", "t": 1794414192.050302}
+{"dir": "c2s", "modified": false, "type": "KEM_CIPHERTEXT", "len": 1092, "sha256": "20306fcd5614efc4", "t": 1794414192.105417}
+{"dir": "s2c", "modified": false, "type": "CLASSICAL_PUBLIC_KEY", "len": 32, "sha256": "46230815f391a8e7", "t": 1794414192.107006}
+{"dir": "c2s", "modified": false, "type": "CLASSICAL_PUBLIC_KEY", "len": 32, "sha256": "0be485a364aac7ee", "t": 1794414192.150429}
+{"dir": "s2c", "modified": false, "type": "SIGNATURE_PUBLIC_KEY", "len": 1956, "sha256": "3840eee32cb4834f", "t": 1794414192.152699}
+{"dir": "s2c", "modified": false, "type": "SIGNATURE", "len": 3313, "sha256": "ad6a3750981c38bd", "t": 1794414192.15322}
+{"dir": "s2c", "event": "closed", "why": "peer closed", "t": 1794414192.153319}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794414192.153544}

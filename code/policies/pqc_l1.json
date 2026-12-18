@@ -1,0 +1,12 @@
+{
+  "organization": "Adaptive PQC Framework (experiment L1)",
+  "policy_version": "2.0",
+  "allowed_kems": ["ML-KEM-512"],
+  "allowed_signatures": ["ML-DSA-44"],
+  "minimum_security_level": 1,
+  "allow_classical_fallback": false,
+  "prefer_hybrid": false,
+  "preferred_kem": "ML-KEM-512",
+  "preferred_signature": "ML-DSA-44",
+  "priority": "security"
+}

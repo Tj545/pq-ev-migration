@@ -1,0 +1,26 @@
+Listening on port 9708...
+Client connected.
+
+=== Received Frame ===
+Type   : 1
+Length : 1024
+
+Migration Stage Detected
+Client: CLASSICAL_ONLY (legacy, not yet migrated)
+Server: HYBRID (mid-migration)
+Negotiated Migration Mode: CLASSICAL
+
+========== Policy Loaded ==========
+Preferred KEM       : ML-KEM-1024
+Preferred Signature : ML-DSA-87
+Minimum Level       : 3
+Fallback Allowed    : No
+
+Handshake Aborted: Policy requirements not satisfied.
+
+========== ADE Result ==========
+Selected KEM          : NO_SECURE_MATCH
+Selected Signature    : NO_SECURE_MATCH
+===============================
+
+Handshake failed.

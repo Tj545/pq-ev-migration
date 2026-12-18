@@ -1,0 +1,5 @@
+{"event": "relay-listening", "listen": 9650, "upstream": "127.0.0.1:9603", "mode": "strip", "t": 1794458989.301603}
+{"dir": "c2s", "modified": true, "type": "CLIENT_HELLO", "len": 40, "sha256": "9ec0dba7399d00fe", "hello": {"min": 3, "stage": 2, "kems": ["ML-KEM-768"], "sigs": ["ML-DSA-65"]}, "t": 1794458989.562863}
+{"dir": "s2c", "modified": false, "type": "ALERT", "len": 1, "sha256": "4bf5122f344554c5", "alert": 1, "t": 1794458989.56315}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794458989.563267}
+{"dir": "s2c", "event": "closed", "why": "peer closed", "t": 1794458989.563946}

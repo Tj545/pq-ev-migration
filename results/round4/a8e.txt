@@ -1,0 +1,2 @@
+    nohts: honest-client wait 4.86s  HANDSHAKE OK
+    hts500: honest-client wait 0.23s  HANDSHAKE OK

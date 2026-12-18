@@ -1,0 +1,6 @@
+{"dir": "s2c", "type": "SERVER_HELLO", "len": 112, "sha256": "4e39537c1055bd1b", "server_hello": {"kem": "X25519+ML-KEM-768", "sig": "ECDSA-P256+ML-DSA-65", "level": 3, "nonce": 123456790}, "t": 1794414198.976145}
+{"dir": "s2c", "type": "KEM_PUBLIC_KEY", "len": 1188, "sha256": "f14faa648db2a55f", "t": 1794414198.979783}
+{"dir": "s2c", "type": "CLASSICAL_PUBLIC_KEY", "len": 32, "sha256": "cf1aa5179c9cb7ee", "t": 1794414199.020408}
+{"dir": "s2c", "type": "SIGNATURE_PUBLIC_KEY", "len": 1956, "sha256": "3840eee32cb4834f", "t": 1794414199.023361}
+{"dir": "s2c", "type": "SIGNATURE", "len": 3313, "sha256": "57b147584959eaa5", "t": 1794414199.023517}
+{"event": "replay-client-result", "server_signed": true, "frames": ["SERVER_HELLO", "KEM_PUBLIC_KEY", "CLASSICAL_PUBLIC_KEY", "SIGNATURE_PUBLIC_KEY", "SIGNATURE"], "t": 1794414199.023559}

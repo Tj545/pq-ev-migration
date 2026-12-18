@@ -1,0 +1,18 @@
+{"event": "relay-listening", "listen": 9843, "upstream": "127.0.0.1:9842", "mode": "pass", "t": 1794458962.691328}
+{"dir": "c2s", "modified": false, "type": "CLIENT_HELLO", "len": 50, "sha256": "b2573f0caefaab41", "hello": {"min": 3, "stage": 1, "kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["ML-DSA-65", "ML-DSA-87", "Ed25519"]}, "t": 1794458963.064259}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 73, "sha256": "bb423ac38be3232b", "server_hello": {"kem": "ML-KEM-1024", "sig": "ML-DSA-87", "level": 5, "policy_version": 100}, "t": 1794458963.067537}
+{"dir": "s2c", "modified": false, "type": "SERVER_KEX", "len": 1568, "sha256": "78e349ab861c72b3", "t": 1794458963.067705}
+{"dir": "c2s", "modified": false, "type": "CLIENT_KEX", "len": 1568, "sha256": "55968cab25692d6c", "t": 1794458963.068092}
+{"dir": "c2s", "modified": false, "type": "CLIENT_CONFIRM", "len": 32, "sha256": "e361ca4cc4d84a88", "t": 1794458963.06938}
+{"dir": "s2c", "modified": false, "type": "SERVER_AUTH", "len": 4635, "sha256": "43097d55d631a91c", "t": 1794458963.070899}
+{"dir": "s2c", "modified": false, "type": "SERVER_FINISHED", "len": 32, "sha256": "36f905a14e933fad", "t": 1794458963.071017}
+{"dir": "c2s", "modified": false, "type": "CLIENT_FINISHED", "len": 32, "sha256": "1411781f8fe57c02", "t": 1794458963.07177}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "091b42db6a7fca47", "t": 1794458963.07192}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "bcf06a9e70d441a9", "t": 1794458963.072056}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "9b235498e19fc2cf", "t": 1794458963.072176}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "850722863a3d3428", "t": 1794458963.072292}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16, "sha256": "cd0c7d897f08846e", "t": 1794458963.072404}
+{"dir": "s2c", "modified": false, "type": "APP_DATA", "len": 56, "sha256": "48a53a2302d21ec0", "t": 1794458963.074514}
+{"dir": "s2c", "event": "closed", "why": "peer closed", "t": 1794458963.074613}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794458963.076527}
+{"event": "recorded", "file": "/home/ubuntu/trans/results/round3/attacks/flight-ec.json", "frames": 14, "t": 1794458963.077601}

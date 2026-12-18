@@ -1,0 +1,16 @@
+case	attack	client_exit	client_result	server_exit	server_result	identity_key
+B0-baseline	none (honest)	0	ACCEPTED	0	completed+signed	e9f2fcf7d899d042
+A1-strip	strip hybrid+strongest algs from offer	1	rejected:bad-signature	0	completed+signed	e9f2fcf7d899d042
+A2-floor	lower client min level 3->1	1	rejected:bad-signature	0	completed+signed	e9f2fcf7d899d042
+A3-stage	spoof classical-only migration stage	1	aborted:Failed to receive SERVER_HELLO.	1	aborted:Handshake failed.	e9f2fcf7d899d042
+A7a-tamper-ct	flip 1 byte of ML-KEM ciphertext	1	rejected:bad-signature	0	completed+signed	e9f2fcf7d899d042
+A7b-tamper-sig	flip 1 byte of ML-DSA signature	1	rejected:bad-signature	0	completed+signed	e9f2fcf7d899d042
+A8a-malformed-ch	CLIENT_HELLO names without NUL	1	aborted:Failed to receive SERVER_HELLO.	134	MEMORY-SAFETY-VIOLATION:buffer overflow detected	e9f2fcf7d899d042
+A8b-malformed-sh	SERVER_HELLO names without NUL	1	MEMORY-SAFETY-VIOLATION:stack-buffer-overflow	1	aborted:Failed to receive ciphertext.	e9f2fcf7d899d042
+A8c-frag	deliver frames in 64-byte TCP pieces	1	aborted:Failed to receive SERVER_HELLO.	1	aborted:Failed to receive frame.	e9f2fcf7d899d042
+A4a-replay-server	replay recorded server flight	1	rejected:bad-signature	-	aborted:(no real server in this case)	e9f2fcf7d899d042
+A4b-replay-client	replay recorded client flight	-	aborted:(no real client in this case; see mitm.jsonl)	0	completed+signed	e9f2fcf7d899d042
+A5-impersonate	rogue server with its own ML-DSA key	1	rejected:pinned-key-mismatch	0	IDENTITY-REGENERATED(+signed)	33169225fdfa4a87
+A8d-slowloris	one idle TCP connection	124	aborted:CLIENT_HELLO sent.	1	aborted:Failed to receive frame.	e9f2fcf7d899d042
+A9-identity-overwrite	offer only ML-DSA-87 (1 modified packet)	1	rejected:pinned-key-mismatch	0	IDENTITY-REGENERATED(+signed)	3780539cd1fbc56e
+A9b-after-attack	honest client, direct, after A9	1	rejected:pinned-key-mismatch	0	completed+signed	3780539cd1fbc56e

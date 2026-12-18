@@ -1,0 +1,380 @@
+(*
+ * ProVerif Model: Adaptive PQC Algorithm Negotiation
+ * ===================================================
+ *
+ * Models the ACTUAL handshake implemented in src/client.c and src/server.c,
+ * not an idealized abstract negotiation. Message flow modeled (see
+ * MessageType in protocol.h):
+ *
+ *   C -> S : ClientHello   (kem_offer1, kem_offer2, sig_offer1, sig_offer2,
+ *                            client_floor, nonce_c)                 [clear]
+ *   S -> C : ServerHello   (selected_kem, selected_sig, nonce_s)    [clear]
+ *   S -> C : KEM public key                                        [clear]
+ *   C -> S : KEM ciphertext                                        [clear]
+ *   S -> C : Signature public key                                  [clear]
+ *   S -> C : sign(hash(transcript), server_signing_key)
+ *
+ * where transcript = (ClientHello, ServerHello, KEM_pk, KEM_ct, shared_secret)
+ * exactly as accumulated in client.c/server.c's `transcript[]` buffer and
+ * hashed by compute_network_transcript_hash() (transcript.c). The selection
+ * logic mirrors run_ADE() in ade.c: a candidate must be offered by the
+ * client, supported by the server, AND meet the server's configured
+ * `policy->min_security_level` (get_security_level() thresholds).
+ *
+ * IMPORTANT - THIS MODEL VERIFIES THE PROTOCOL *AS IT SHOULD BE DEPLOYED*,
+ * NOT THE CODE EXACTLY AS IT STANDS TODAY. Reading client.c/server.c turned
+ * up two gaps that make the two properties below FALSE of the current code,
+ * both of which this model assumes are fixed:
+ *
+ *   (1) server.c calls signature_generate_keypair() fresh on every single
+ *       connection - there is no persistent server identity anywhere in the
+ *       codebase. This model instead gives the server one long-term signing
+ *       key (R_ltk) reused across all sessions, published once (`out(c,
+ *       pk(R_ltk))`), the standard abstraction for "the server holds a
+ *       certificate issued by a trusted root / the client has a pinned
+ *       public key." Concretely, server.c needs to load a persistent
+ *       ML-DSA identity keypair instead of generating one per session.
+ *
+ *   (2) client.c never checks the signature public key it receives in the
+ *       MSG_SIGNATURE_PUBLIC_KEY frame against anything - it just trusts
+ *       whatever key arrives on the wire (TOFU-in-band). This model's
+ *       Client instead requires `claimed_id_pk = R_ltpk` (the pinned key)
+ *       before it will even attempt verification. See the "ATTACK VARIANT"
+ *       comment near the bottom: removing that one check reproduces the
+ *       current client.c behavior, and ProVerif then finds a full active
+ *       server-impersonation attack, i.e. it falsifies both properties
+ *       below. This is the single most important fix to make before these
+ *       proofs say anything about the real deployed system.
+ *
+ * Everything else (message order, transcript composition, floor logic,
+ * abort-on-no-match behavior) is modeled to match the C source directly.
+ *)
+
+(* ===================== Types ===================== *)
+
+type nonce.
+type key.
+type alg_id.
+type seclevel.
+type alg_pair.
+type label.        (* opaque per-session client label, used only in events -
+                       the client has no cryptographic identity in this
+                       protocol, matching the real handshake (server-auth
+                       only, no client certificate) *)
+
+free c: channel.
+
+(* ===================== Algorithms (public - these are well-known,
+   standardized names sent in the clear in ClientHello/ServerHello) ====== *)
+
+fun MLKEM512(): alg_id [data].
+fun MLKEM768(): alg_id [data].
+fun MLKEM1024(): alg_id [data].
+fun MLDSA44(): alg_id [data].
+fun MLDSA65(): alg_id [data].
+fun MLDSA87(): alg_id [data].
+
+(* ===================== NIST security levels 1..5, per policy.h's
+   min_security_level range and ade.c's get_security_level() ============= *)
+
+fun LEVEL1() : seclevel [data].
+fun LEVEL2() : seclevel [data].
+fun LEVEL3() : seclevel [data].
+fun LEVEL4() : seclevel [data].
+fun LEVEL5() : seclevel [data].
+fun TRUE() : bitstring [data].
+fun FALSE() : bitstring [data].
+
+(* ===================== Algorithm pair (KEM, signature) ===================== *)
+
+fun build_alg_pair(alg_id, alg_id): alg_pair [data].
+reduc forall k: alg_id, s: alg_id; get_kem(build_alg_pair(k, s)) = k.
+reduc forall k: alg_id, s: alg_id; get_sig(build_alg_pair(k, s)) = s.
+
+(* ===================== Strength assignment, mirrors get_security_level() in ade.c ===================== *)
+
+fun kem_level(alg_id): seclevel.
+equation kem_level(MLKEM512()) = LEVEL2().
+equation kem_level(MLKEM768()) = LEVEL3().
+equation kem_level(MLKEM1024()) = LEVEL5().
+
+fun sig_level(alg_id): seclevel.
+equation sig_level(MLDSA44()) = LEVEL2().
+equation sig_level(MLDSA65()) = LEVEL3().
+equation sig_level(MLDSA87()) = LEVEL5().
+
+(* meets_floor(L, F) = TRUE iff L >= F.
+   Mirrors: "if (level < policy->min_security_level) continue;" in ade.c *)
+
+fun meets_floor(seclevel, seclevel): bitstring.
+
+equation meets_floor(LEVEL1(), LEVEL1()) = TRUE().
+equation meets_floor(LEVEL1(), LEVEL2()) = FALSE().
+equation meets_floor(LEVEL1(), LEVEL3()) = FALSE().
+equation meets_floor(LEVEL1(), LEVEL4()) = FALSE().
+equation meets_floor(LEVEL1(), LEVEL5()) = FALSE().
+
+equation meets_floor(LEVEL2(), LEVEL1()) = TRUE().
+equation meets_floor(LEVEL2(), LEVEL2()) = TRUE().
+equation meets_floor(LEVEL2(), LEVEL3()) = FALSE().
+equation meets_floor(LEVEL2(), LEVEL4()) = FALSE().
+equation meets_floor(LEVEL2(), LEVEL5()) = FALSE().
+
+equation meets_floor(LEVEL3(), LEVEL1()) = TRUE().
+equation meets_floor(LEVEL3(), LEVEL2()) = TRUE().
+equation meets_floor(LEVEL3(), LEVEL3()) = TRUE().
+equation meets_floor(LEVEL3(), LEVEL4()) = FALSE().
+equation meets_floor(LEVEL3(), LEVEL5()) = FALSE().
+
+equation meets_floor(LEVEL4(), LEVEL1()) = TRUE().
+equation meets_floor(LEVEL4(), LEVEL2()) = TRUE().
+equation meets_floor(LEVEL4(), LEVEL3()) = TRUE().
+equation meets_floor(LEVEL4(), LEVEL4()) = TRUE().
+equation meets_floor(LEVEL4(), LEVEL5()) = FALSE().
+
+equation meets_floor(LEVEL5(), LEVEL1()) = TRUE().
+equation meets_floor(LEVEL5(), LEVEL2()) = TRUE().
+equation meets_floor(LEVEL5(), LEVEL3()) = TRUE().
+equation meets_floor(LEVEL5(), LEVEL4()) = TRUE().
+equation meets_floor(LEVEL5(), LEVEL5()) = TRUE().
+
+(* ===================== Signature primitives (ML-DSA abstraction) ===================== *)
+
+fun pk(key): key.
+fun sign(bitstring, key): bitstring.
+reduc forall m: bitstring, k: key; verify(sign(m, k), m, pk(k)) = true.
+
+(* ===================== KEM primitives (ML-KEM abstraction) ===================== *)
+(* kemgen(sk) = the public key for secret key sk.
+   kem_encap(pk, secret) = ciphertext encapsulating `secret` under `pk`.
+   kem_decap recovers `secret` only with the matching secret key - the
+   attacker cannot invert kem_encap without sk, matching IND-CCA KEM security. *)
+
+fun kemgen(key): key.
+fun kem_encap(key, key): bitstring.
+reduc forall sk: key, ss: key; kem_decap(kem_encap(kemgen(sk), ss), sk) = ss.
+
+(* Transcript hash - a genuine one-way function (deliberately NOT [data]:
+   unlike the old model in this file, a hash must not be attacker-invertible). *)
+
+fun hash(bitstring): bitstring.
+
+(* ===================== Events ===================== *)
+
+event ClientOffers(label, alg_id, alg_id, alg_id, alg_id, seclevel, nonce).
+event ServerNegotiates(key, alg_id, alg_id, seclevel, nonce).
+event ServerFinishes(key, alg_pair, bitstring, seclevel).
+event ClientAccepts(label, key, alg_pair, bitstring).
+
+(* =====================================================================
+ * PROPERTY 0 (sanity): the honest protocol can actually complete.
+ * We want ProVerif to report this as FALSE (i.e. find a trace) - that is
+ * what proves ClientAccepts is reachable at all. If ProVerif instead
+ * proves it TRUE, the model is vacuous and everything below would be
+ * trivially/meaninglessly true.
+ * ===================================================================== *)
+
+query I: label, R: key, A: alg_pair, H: bitstring;
+    event(ClientAccepts(I, R, A, H)) ==> false.
+
+(* =====================================================================
+ * PROPERTY 1: ALGORITHM AGREEMENT
+ * Whenever a client finishes the handshake believing it agreed with
+ * server R on algorithm pair A over transcript H, server R actually
+ * selected that exact pair A for that exact transcript H. This holds
+ * even though the attacker fully controls the network and can inject,
+ * modify, drop, or replay ClientHello/ServerHello/KEM-key/ciphertext.
+ * ===================================================================== *)
+
+query I: label, R: key, A: alg_pair, H: bitstring, F: seclevel;
+    event(ClientAccepts(I, R, A, H)) ==> event(ServerFinishes(R, A, H, F)).
+
+(* Injective version: additionally, each ClientAccepts corresponds to a
+   *distinct* ServerFinishes (no attacker replay of an old transcript
+   signature can be reused to fool a second client). *)
+
+query I: label, R: key, A: alg_pair, H: bitstring, F: seclevel;
+    inj-event(ClientAccepts(I, R, A, H)) ==> inj-event(ServerFinishes(R, A, H, F)).
+
+(* =====================================================================
+ * PROPERTY 2: POLICY FLOOR IS ALWAYS MET, EVEN UNDER ACTIVE ATTACK
+ * Split into two lemmas that compose into the full result:
+ *
+ *  2a. Structural invariant: the server itself never finishes a session
+ *      with a pair that fails its own configured floor. This is a
+ *      property of the Server process alone (SelectKem/SelectSig only
+ *      ever call ServerContinue after a passing meets_floor check), and
+ *      ProVerif confirms it holds even with the attacker active.
+ *
+ *  2b. Combined with PROPERTY 1 (agreement), 2a gives the real target
+ *      guarantee: whatever pair a client ends up trusting, that pair
+ *      necessarily meets the floor of the real server session it is
+ *      bound to - the attacker cannot get a client to accept a pair
+ *      below the policy floor by tampering with any handshake message,
+ *      because doing so breaks the transcript hash and the final
+ *      signature check fails.
+ * ===================================================================== *)
+
+(* 2a *)
+query R: key, K: alg_id, S: alg_id, H: bitstring, F: seclevel;
+    event(ServerFinishes(R, build_alg_pair(K, S), H, F)) ==> meets_floor(kem_level(K), F) = TRUE.
+
+query R: key, K: alg_id, S: alg_id, H: bitstring, F: seclevel;
+    event(ServerFinishes(R, build_alg_pair(K, S), H, F)) ==> meets_floor(sig_level(S), F) = TRUE.
+
+(* 2b - end-to-end statement, phrased as a single self-contained query so it
+   can be checked without relying on the reader to compose 1 and 2a by hand.
+   (If your ProVerif version rejects the conjunction in the conclusion,
+   drop this query and rely on Property 1 + 2a instead - they imply it.) *)
+
+query I: label, R: key, K: alg_id, S: alg_id, H: bitstring, F: seclevel;
+    event(ClientAccepts(I, R, build_alg_pair(K, S), H)) ==>
+    event(ServerFinishes(R, build_alg_pair(K, S), H, F)) &&
+    meets_floor(kem_level(K), F) = TRUE &&
+    meets_floor(sig_level(S), F) = TRUE.
+
+(* ===================== Server role ===================== *)
+(* Mirrors server.c + run_ADE() in ade.c. off_kem1/off_kem2/off_sig1/off_sig2
+   are whatever the server actually received - possibly attacker-modified in
+   transit, since ClientHello travels in the clear and is not itself signed. *)
+
+let ServerContinue(R_pk: key, R_ltk: key, sel_kem: alg_id, sel_sig: alg_id,
+                    floor: seclevel, nonce_c: nonce, hello: bitstring) =
+    event ServerNegotiates(R_pk, sel_kem, sel_sig, floor, nonce_c);
+    new nonce_s: nonce;
+    let serverhello = (sel_kem, sel_sig, nonce_s) in
+    out(c, serverhello);
+    new kem_sk: key;
+    let kem_pk = kemgen(kem_sk) in
+    out(c, kem_pk);
+    in(c, ct: bitstring);
+    let shared_secret = kem_decap(ct, kem_sk) in
+    let transcript = (hello, serverhello, kem_pk, ct, shared_secret) in
+    let transcript_hash = hash(transcript) in
+    event ServerFinishes(R_pk, build_alg_pair(sel_kem, sel_sig), transcript_hash, floor);
+    out(c, R_pk);
+    let sigmsg = sign(transcript_hash, R_ltk) in
+    out(c, sigmsg).
+
+let SelectSig(R_pk: key, R_ltk: key, sel_kem: alg_id,
+              off_sig1: alg_id, off_sig2: alg_id,
+              server_sig1: alg_id, server_sig2: alg_id,
+              floor: seclevel, nonce_c: nonce, hello: bitstring) =
+    if off_sig1 = server_sig1 && meets_floor(sig_level(off_sig1), floor) = TRUE then
+        ServerContinue(R_pk, R_ltk, sel_kem, off_sig1, floor, nonce_c, hello)
+    else if off_sig1 = server_sig2 && meets_floor(sig_level(off_sig1), floor) = TRUE then
+        ServerContinue(R_pk, R_ltk, sel_kem, off_sig1, floor, nonce_c, hello)
+    else if off_sig2 = server_sig1 && meets_floor(sig_level(off_sig2), floor) = TRUE then
+        ServerContinue(R_pk, R_ltk, sel_kem, off_sig2, floor, nonce_c, hello)
+    else if off_sig2 = server_sig2 && meets_floor(sig_level(off_sig2), floor) = TRUE then
+        ServerContinue(R_pk, R_ltk, sel_kem, off_sig2, floor, nonce_c, hello)
+    else
+        0.  (* NO_SECURE_MATCH: handshake aborted, matches ade.c/server.c *)
+
+let SelectKem(R_pk: key, R_ltk: key,
+              off_kem1: alg_id, off_kem2: alg_id,
+              server_kem1: alg_id, server_kem2: alg_id,
+              off_sig1: alg_id, off_sig2: alg_id,
+              server_sig1: alg_id, server_sig2: alg_id,
+              floor: seclevel, nonce_c: nonce, hello: bitstring) =
+    if off_kem1 = server_kem1 && meets_floor(kem_level(off_kem1), floor) = TRUE then
+        SelectSig(R_pk, R_ltk, off_kem1, off_sig1, off_sig2, server_sig1, server_sig2, floor, nonce_c, hello)
+    else if off_kem1 = server_kem2 && meets_floor(kem_level(off_kem1), floor) = TRUE then
+        SelectSig(R_pk, R_ltk, off_kem1, off_sig1, off_sig2, server_sig1, server_sig2, floor, nonce_c, hello)
+    else if off_kem2 = server_kem1 && meets_floor(kem_level(off_kem2), floor) = TRUE then
+        SelectSig(R_pk, R_ltk, off_kem2, off_sig1, off_sig2, server_sig1, server_sig2, floor, nonce_c, hello)
+    else if off_kem2 = server_kem2 && meets_floor(kem_level(off_kem2), floor) = TRUE then
+        SelectSig(R_pk, R_ltk, off_kem2, off_sig1, off_sig2, server_sig1, server_sig2, floor, nonce_c, hello)
+    else
+        0.  (* NO_SECURE_MATCH: handshake aborted *)
+
+let Server(R_pk: key, R_ltk: key,
+           server_kem1: alg_id, server_kem2: alg_id,
+           server_sig1: alg_id, server_sig2: alg_id,
+           floor: seclevel) =
+    in(c, hello: bitstring);
+    let (off_kem1: alg_id, off_kem2: alg_id, off_sig1: alg_id, off_sig2: alg_id,
+         client_floor: seclevel, nonce_c: nonce) = hello in
+    SelectKem(R_pk, R_ltk, off_kem1, off_kem2, server_kem1, server_kem2,
+              off_sig1, off_sig2, server_sig1, server_sig2, floor, nonce_c, hello).
+
+(* ===================== Client role ===================== *)
+(* Mirrors client.c. R_ltpk is the pinned/certified server key the client
+   trusts a priori (see gap (1)/(2) discussed at the top of the file). *)
+
+let Client(I_id: label, R_ltpk: key,
+           kem_offer1: alg_id, kem_offer2: alg_id,
+           sig_offer1: alg_id, sig_offer2: alg_id,
+           client_floor: seclevel) =
+    new nonce_c: nonce;
+    let hello = (kem_offer1, kem_offer2, sig_offer1, sig_offer2, client_floor, nonce_c) in
+    event ClientOffers(I_id, kem_offer1, kem_offer2, sig_offer1, sig_offer2, client_floor, nonce_c);
+    out(c, hello);
+    in(c, serverhello: bitstring);
+    let (sel_kem: alg_id, sel_sig: alg_id, nonce_s: nonce) = serverhello in
+    in(c, kem_pk: key);
+    new shared_secret: key;
+    let ct = kem_encap(kem_pk, shared_secret) in
+    out(c, ct);
+    in(c, claimed_id_pk: key);
+    in(c, sigmsg: bitstring);
+    let transcript = (hello, serverhello, kem_pk, ct, shared_secret) in
+    let transcript_hash = hash(transcript) in
+    (* --- SECURITY-CRITICAL CHECK ---
+       Pin the identity key. Without this line the model exactly reproduces
+       client.c's current behavior of trusting whatever key arrives on the
+       wire; see the ATTACK VARIANT note below. *)
+    if claimed_id_pk = R_ltpk then
+    if verify(sigmsg, transcript_hash, R_ltpk) = true then
+    event ClientAccepts(I_id, R_ltpk, build_alg_pair(sel_kem, sel_sig), transcript_hash).
+
+(*
+ * ATTACK VARIANT (for experimentation, not part of the proof above):
+ * Delete the line
+ *     if claimed_id_pk = R_ltpk then
+ * from Client above (leaving only the signature-verify check) and re-run
+ * ProVerif. This exactly matches what client.c does today. All three
+ * properties above should then be FALSIFIED: ProVerif will output an
+ * attack trace where the attacker runs its own fake "server" (its own
+ * fresh signing key + its own fresh KEM key, generated the same way an
+ * honest server would), completes a full handshake with the real client
+ * using algorithms of the attacker's choosing (including ones below the
+ * policy floor, or not even in the client's offered list), and the client
+ * ends the handshake believing it successfully negotiated with R. This is
+ * the formal counterpart of gap (2) described at the top of the file.
+ *)
+
+(* ===================== Main process ===================== *)
+
+process
+    new R_ltk: key;
+    let R_ltpk = pk(R_ltk) in
+    out(c, R_ltpk);   (* published once: models an out-of-band certificate /
+                          pinned key, known to everyone including the
+                          attacker - but only the real server can produce
+                          valid signatures under it *)
+
+    let server_kem1 = MLKEM768 in
+    let server_kem2 = MLKEM1024 in
+    let server_sig1 = MLDSA65 in
+    let server_sig2 = MLDSA87 in
+
+    ( (* Unbounded server sessions at policy floor LEVEL3, matching policy.json's
+         minimum_security_level = 3 *)
+      ! Server(R_ltpk, R_ltk, server_kem1, server_kem2, server_sig1, server_sig2, LEVEL3)
+    )
+    |
+    ( (* A second policy configuration (LEVEL5 / CRITICAL floor) proven
+         simultaneously, to show the property isn't tied to one fixed floor *)
+      ! Server(R_ltpk, R_ltk, server_kem1, server_kem2, server_sig1, server_sig2, LEVEL5)
+    )
+    |
+    ( (* Unbounded clients offering the same two options client.c hardcodes *)
+      ! ( new I_id: label; Client(I_id, R_ltpk, MLKEM768, MLKEM1024, MLDSA65, MLDSA87, LEVEL3) )
+    )
+    |
+    ( (* Clients that offer a weaker set than the server actually requires -
+         exercises the abort path and stresses the floor property against
+         attacker tampering of a low starting offer *)
+      ! ( new I_id2: label; Client(I_id2, R_ltpk, MLKEM512, MLKEM768, MLDSA44, MLDSA65, LEVEL1) )
+    )

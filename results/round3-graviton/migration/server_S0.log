@@ -1,0 +1,423 @@
+Listening on port 9600...
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=4.471
+TRANSFER OK bytes=0 total_ms=4.534
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.427
+TRANSFER OK bytes=0 total_ms=2.490
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.368
+TRANSFER OK bytes=0 total_ms=2.435
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.394
+TRANSFER OK bytes=0 total_ms=2.459
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.367
+TRANSFER OK bytes=0 total_ms=2.430
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.411
+TRANSFER OK bytes=0 total_ms=2.472
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.386
+TRANSFER OK bytes=0 total_ms=2.447
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.413
+TRANSFER OK bytes=0 total_ms=2.477
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.360
+TRANSFER OK bytes=0 total_ms=2.421
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.356
+TRANSFER OK bytes=0 total_ms=2.418
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.381
+TRANSFER OK bytes=0 total_ms=2.442
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.411
+TRANSFER OK bytes=0 total_ms=2.471
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.339
+TRANSFER OK bytes=0 total_ms=2.398
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.297
+TRANSFER OK bytes=0 total_ms=2.360
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.313
+TRANSFER OK bytes=0 total_ms=2.370
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.335
+TRANSFER OK bytes=0 total_ms=2.392
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.314
+TRANSFER OK bytes=0 total_ms=2.371
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.298
+TRANSFER OK bytes=0 total_ms=2.356
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.352
+TRANSFER OK bytes=0 total_ms=2.411
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.353
+TRANSFER OK bytes=0 total_ms=2.411
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.351
+TRANSFER OK bytes=0 total_ms=2.408
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.343
+TRANSFER OK bytes=0 total_ms=2.399
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.321
+TRANSFER OK bytes=0 total_ms=2.380
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.315
+TRANSFER OK bytes=0 total_ms=2.374
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.288
+TRANSFER OK bytes=0 total_ms=2.344
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.265
+TRANSFER OK bytes=0 total_ms=2.320
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.288
+TRANSFER OK bytes=0 total_ms=2.343
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.312
+TRANSFER OK bytes=0 total_ms=2.368
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.303
+TRANSFER OK bytes=0 total_ms=2.358
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.322
+TRANSFER OK bytes=0 total_ms=2.378
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.322
+TRANSFER OK bytes=0 total_ms=2.379
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.283
+TRANSFER OK bytes=0 total_ms=2.352
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.257
+TRANSFER OK bytes=0 total_ms=2.312
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.322
+TRANSFER OK bytes=0 total_ms=2.394
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.319
+TRANSFER OK bytes=0 total_ms=2.382
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.329
+TRANSFER OK bytes=0 total_ms=2.385
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.344
+TRANSFER OK bytes=0 total_ms=2.401
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.362
+TRANSFER OK bytes=0 total_ms=2.422
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.305
+TRANSFER OK bytes=0 total_ms=2.377
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.299
+TRANSFER OK bytes=0 total_ms=2.358
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.346
+TRANSFER OK bytes=0 total_ms=2.402
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.321
+TRANSFER OK bytes=0 total_ms=2.377
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.327
+TRANSFER OK bytes=0 total_ms=2.383
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.309
+TRANSFER OK bytes=0 total_ms=2.363
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.291
+TRANSFER OK bytes=0 total_ms=2.347
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.270
+TRANSFER OK bytes=0 total_ms=2.326
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.266
+TRANSFER OK bytes=0 total_ms=2.322
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.265
+TRANSFER OK bytes=0 total_ms=2.321
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.301
+TRANSFER OK bytes=0 total_ms=2.358
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.258
+TRANSFER OK bytes=0 total_ms=2.310
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.967
+TRANSFER OK bytes=0 total_ms=3.030
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=3.706
+TRANSFER OK bytes=0 total_ms=3.770
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=3.754
+TRANSFER OK bytes=0 total_ms=3.830
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 1)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 0)
+REJECT: client alert handshake_failure
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=4.368
+TRANSFER OK bytes=0 total_ms=4.428
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.347
+TRANSFER OK bytes=0 total_ms=2.407
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.343
+TRANSFER OK bytes=0 total_ms=2.401
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.307
+TRANSFER OK bytes=0 total_ms=2.365
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.304
+TRANSFER OK bytes=0 total_ms=2.362
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.400
+TRANSFER OK bytes=0 total_ms=2.458
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.326
+TRANSFER OK bytes=0 total_ms=2.388
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.336
+TRANSFER OK bytes=0 total_ms=2.393
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.302
+TRANSFER OK bytes=0 total_ms=2.361
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.283
+TRANSFER OK bytes=0 total_ms=2.340
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.289
+TRANSFER OK bytes=0 total_ms=2.345
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.266
+TRANSFER OK bytes=0 total_ms=2.321
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.305
+TRANSFER OK bytes=0 total_ms=2.363
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.313
+TRANSFER OK bytes=0 total_ms=2.369
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.280
+TRANSFER OK bytes=0 total_ms=2.388
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.401
+TRANSFER OK bytes=0 total_ms=2.458
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.344
+TRANSFER OK bytes=0 total_ms=2.406
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.385
+TRANSFER OK bytes=0 total_ms=2.456
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.402
+TRANSFER OK bytes=0 total_ms=2.464
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.398
+TRANSFER OK bytes=0 total_ms=2.460
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.441
+TRANSFER OK bytes=0 total_ms=2.502
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.378
+TRANSFER OK bytes=0 total_ms=2.439
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.354
+TRANSFER OK bytes=0 total_ms=2.414
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.347
+TRANSFER OK bytes=0 total_ms=2.407
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.370
+TRANSFER OK bytes=0 total_ms=2.429
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.406
+TRANSFER OK bytes=0 total_ms=2.468
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.361
+TRANSFER OK bytes=0 total_ms=2.435
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.365
+TRANSFER OK bytes=0 total_ms=2.423
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.379
+TRANSFER OK bytes=0 total_ms=2.438
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.379
+TRANSFER OK bytes=0 total_ms=2.439
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.325
+TRANSFER OK bytes=0 total_ms=2.384
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.322
+TRANSFER OK bytes=0 total_ms=2.381
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.412
+TRANSFER OK bytes=0 total_ms=2.470
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.395
+TRANSFER OK bytes=0 total_ms=2.452
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.373
+TRANSFER OK bytes=0 total_ms=2.430
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.361
+TRANSFER OK bytes=0 total_ms=2.418
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.472
+TRANSFER OK bytes=0 total_ms=2.533
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.361
+TRANSFER OK bytes=0 total_ms=2.419
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.403
+TRANSFER OK bytes=0 total_ms=2.463
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.361
+TRANSFER OK bytes=0 total_ms=2.419
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.335
+TRANSFER OK bytes=0 total_ms=2.395
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.329
+TRANSFER OK bytes=0 total_ms=2.384
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.376
+TRANSFER OK bytes=0 total_ms=2.433
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.302
+TRANSFER OK bytes=0 total_ms=2.375
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.301
+TRANSFER OK bytes=0 total_ms=2.357
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.348
+TRANSFER OK bytes=0 total_ms=2.416
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.321
+TRANSFER OK bytes=0 total_ms=2.379
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.323
+TRANSFER OK bytes=0 total_ms=2.379
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.337
+TRANSFER OK bytes=0 total_ms=2.393
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=2.377
+TRANSFER OK bytes=0 total_ms=2.434
+REJECT: client alert bad_auth
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=1.00 key=6e9386880efcaba1 hs_ms=3.750
+TRANSFER OK bytes=0 total_ms=3.811
+REJECT: client alert bad_auth
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: no policy-compliant pair (client stage HYBRID (mid-migration), floor 3)
+REJECT: client alert handshake_failure
+REJECT: client alert handshake_failure
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 3)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 0)
+REJECT: client alert handshake_failure
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 5)
+REJECT: no policy-compliant pair (client stage PQC_ONLY (fully migrated), floor 0)
+REJECT: client alert handshake_failure

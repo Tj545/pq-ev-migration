@@ -1,0 +1,2421 @@
+Linear part: No equation.
+Convergent part:
+lvl(HYBRID768) = LEVEL3
+lvl(MLKEM1024) = LEVEL5
+lvl(X25519K) = LEVEL0
+lvl(MLDSA65) = LEVEL3
+lvl(MLDSA87) = LEVEL5
+lvl(ED25519) = LEVEL0
+isClassical(HYBRID768) = FALSE
+isClassical(MLKEM1024) = FALSE
+isClassical(X25519K) = TRUE
+isClassical(MLDSA65) = FALSE
+isClassical(MLDSA87) = FALSE
+isClassical(ED25519) = TRUE
+meets_floor(LEVEL0,LEVEL0) = TRUE
+meets_floor(LEVEL0,LEVEL3) = FALSE
+meets_floor(LEVEL0,LEVEL5) = FALSE
+meets_floor(LEVEL3,LEVEL0) = TRUE
+meets_floor(LEVEL3,LEVEL3) = TRUE
+meets_floor(LEVEL3,LEVEL5) = FALSE
+meets_floor(LEVEL5,LEVEL0) = TRUE
+meets_floor(LEVEL5,LEVEL3) = TRUE
+meets_floor(LEVEL5,LEVEL5) = TRUE
+Completing equations...
+Completed equations:
+meets_floor(LEVEL5,LEVEL5) = TRUE
+meets_floor(LEVEL5,LEVEL3) = TRUE
+meets_floor(LEVEL5,LEVEL0) = TRUE
+meets_floor(LEVEL3,LEVEL5) = FALSE
+meets_floor(LEVEL3,LEVEL3) = TRUE
+meets_floor(LEVEL3,LEVEL0) = TRUE
+meets_floor(LEVEL0,LEVEL5) = FALSE
+meets_floor(LEVEL0,LEVEL3) = FALSE
+meets_floor(LEVEL0,LEVEL0) = TRUE
+isClassical(ED25519) = TRUE
+isClassical(MLDSA87) = FALSE
+isClassical(MLDSA65) = FALSE
+isClassical(X25519K) = TRUE
+isClassical(MLKEM1024) = FALSE
+isClassical(HYBRID768) = FALSE
+lvl(ED25519) = LEVEL0
+lvl(MLDSA87) = LEVEL5
+lvl(MLDSA65) = LEVEL3
+lvl(X25519K) = LEVEL0
+lvl(MLKEM1024) = LEVEL5
+lvl(HYBRID768) = LEVEL3
+Process 0 (that is, the initial process):
+{1}new sk65: skey;
+{2}new sk87: skey;
+{3}new skED: skey;
+{4}let pk65: pkey = spk(MLDSA65,sk65) in
+{5}let pk87: pkey = spk(MLDSA87,sk87) in
+{6}let pkED: pkey = spk(ED25519,skED) in
+{7}out(c, (pk65,pk87,pkED));
+(
+    {8}!
+    {9}let sk65_1: skey = sk65 in
+    {10}let sk87_1: skey = sk87 in
+    {11}let skED_1: skey = skED in
+    {12}let pfloor: seclevel = LEVEL3 in
+    {13}let fallback: bitstring = TRUE in
+    {14}let pver: bitstring = V2 in
+    {15}let phash: bitstring = PH2 in
+    {16}in(c, hello: bitstring);
+    {17}let (kA: alg,kB: alg,sA: alg,sB: alg,cmin: seclevel,nc: nonce) = hello in
+    {18}if ((isClassical(kA) = FALSE) && ((meets_floor(lvl(kA),pfloor) = TRUE) && (meets_floor(lvl(kA),cmin) = TRUE))) then
+    (
+        {19}if ((isClassical(sA) = FALSE) && ((meets_floor(lvl(sA),pfloor) = TRUE) && (meets_floor(lvl(sA),cmin) = TRUE))) then
+        (
+            {20}event ServerSelects(hello,kA,sA,pver);
+            {21}new ns: nonce;
+            {22}let sh: bitstring = (kA,sA,pver,phash,ns) in
+            {23}out(c, sh);
+            {24}new ksk: kemsk;
+            {25}let pkS: kempk = kpk(kA,ksk) in
+            {26}out(c, pkS);
+            {27}in(c, ct: bitstring);
+            {28}let ss: bitstring = kdec(kA,ksk,ct) in
+            {29}let th1: bitstring = h((hello,sh,pkS,ct)) in
+            {30}let ks: key = kdf(ss,th1) in
+            {31}let sk: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+            {32}let sg: bitstring = sign(sA,sk,(AUTHL,th1)) in
+            {33}out(c, sg);
+            {34}let th2: bitstring = h((th1,sg)) in
+            {35}event ServerFinishedSent(hello,sh,ks);
+            {36}out(c, mac(finS(ks),th2))
+        )
+        else
+            {37}if ((isClassical(sB) = FALSE) && ((meets_floor(lvl(sB),pfloor) = TRUE) && (meets_floor(lvl(sB),cmin) = TRUE))) then
+            (
+                {38}event ServerSelects(hello,kA,sB,pver);
+                {39}new ns_1: nonce;
+                {40}let sh_1: bitstring = (kA,sB,pver,phash,ns_1) in
+                {41}out(c, sh_1);
+                {42}new ksk_1: kemsk;
+                {43}let pkS_1: kempk = kpk(kA,ksk_1) in
+                {44}out(c, pkS_1);
+                {45}in(c, ct_1: bitstring);
+                {46}let ss_1: bitstring = kdec(kA,ksk_1,ct_1) in
+                {47}let th1_1: bitstring = h((hello,sh_1,pkS_1,ct_1)) in
+                {48}let ks_1: key = kdf(ss_1,th1_1) in
+                {49}let sk_1: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                {50}let sg_1: bitstring = sign(sB,sk_1,(AUTHL,th1_1)) in
+                {51}out(c, sg_1);
+                {52}let th2_1: bitstring = h((th1_1,sg_1)) in
+                {53}event ServerFinishedSent(hello,sh_1,ks_1);
+                {54}out(c, mac(finS(ks_1),th2_1))
+            )
+            else
+                {55}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sA) = TRUE))) then
+                (
+                    {56}event ServerSelects(hello,kA,sA,pver);
+                    {57}new ns_2: nonce;
+                    {58}let sh_2: bitstring = (kA,sA,pver,phash,ns_2) in
+                    {59}out(c, sh_2);
+                    {60}new ksk_2: kemsk;
+                    {61}let pkS_2: kempk = kpk(kA,ksk_2) in
+                    {62}out(c, pkS_2);
+                    {63}in(c, ct_2: bitstring);
+                    {64}let ss_2: bitstring = kdec(kA,ksk_2,ct_2) in
+                    {65}let th1_2: bitstring = h((hello,sh_2,pkS_2,ct_2)) in
+                    {66}let ks_2: key = kdf(ss_2,th1_2) in
+                    {67}let sk_2: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                    {68}let sg_2: bitstring = sign(sA,sk_2,(AUTHL,th1_2)) in
+                    {69}out(c, sg_2);
+                    {70}let th2_2: bitstring = h((th1_2,sg_2)) in
+                    {71}event ServerFinishedSent(hello,sh_2,ks_2);
+                    {72}out(c, mac(finS(ks_2),th2_2))
+                )
+                else
+                    {73}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sB) = TRUE))) then
+                    {74}event ServerSelects(hello,kA,sB,pver);
+                    {75}new ns_3: nonce;
+                    {76}let sh_3: bitstring = (kA,sB,pver,phash,ns_3) in
+                    {77}out(c, sh_3);
+                    {78}new ksk_3: kemsk;
+                    {79}let pkS_3: kempk = kpk(kA,ksk_3) in
+                    {80}out(c, pkS_3);
+                    {81}in(c, ct_3: bitstring);
+                    {82}let ss_3: bitstring = kdec(kA,ksk_3,ct_3) in
+                    {83}let th1_3: bitstring = h((hello,sh_3,pkS_3,ct_3)) in
+                    {84}let ks_3: key = kdf(ss_3,th1_3) in
+                    {85}let sk_3: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                    {86}let sg_3: bitstring = sign(sB,sk_3,(AUTHL,th1_3)) in
+                    {87}out(c, sg_3);
+                    {88}let th2_3: bitstring = h((th1_3,sg_3)) in
+                    {89}event ServerFinishedSent(hello,sh_3,ks_3);
+                    {90}out(c, mac(finS(ks_3),th2_3))
+    )
+    else
+        {91}if ((isClassical(kB) = FALSE) && ((meets_floor(lvl(kB),pfloor) = TRUE) && (meets_floor(lvl(kB),cmin) = TRUE))) then
+        (
+            {92}if ((isClassical(sA) = FALSE) && ((meets_floor(lvl(sA),pfloor) = TRUE) && (meets_floor(lvl(sA),cmin) = TRUE))) then
+            (
+                {93}event ServerSelects(hello,kB,sA,pver);
+                {94}new ns_4: nonce;
+                {95}let sh_4: bitstring = (kB,sA,pver,phash,ns_4) in
+                {96}out(c, sh_4);
+                {97}new ksk_4: kemsk;
+                {98}let pkS_4: kempk = kpk(kB,ksk_4) in
+                {99}out(c, pkS_4);
+                {100}in(c, ct_4: bitstring);
+                {101}let ss_4: bitstring = kdec(kB,ksk_4,ct_4) in
+                {102}let th1_4: bitstring = h((hello,sh_4,pkS_4,ct_4)) in
+                {103}let ks_4: key = kdf(ss_4,th1_4) in
+                {104}let sk_4: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                {105}let sg_4: bitstring = sign(sA,sk_4,(AUTHL,th1_4)) in
+                {106}out(c, sg_4);
+                {107}let th2_4: bitstring = h((th1_4,sg_4)) in
+                {108}event ServerFinishedSent(hello,sh_4,ks_4);
+                {109}out(c, mac(finS(ks_4),th2_4))
+            )
+            else
+                {110}if ((isClassical(sB) = FALSE) && ((meets_floor(lvl(sB),pfloor) = TRUE) && (meets_floor(lvl(sB),cmin) = TRUE))) then
+                (
+                    {111}event ServerSelects(hello,kB,sB,pver);
+                    {112}new ns_5: nonce;
+                    {113}let sh_5: bitstring = (kB,sB,pver,phash,ns_5) in
+                    {114}out(c, sh_5);
+                    {115}new ksk_5: kemsk;
+                    {116}let pkS_5: kempk = kpk(kB,ksk_5) in
+                    {117}out(c, pkS_5);
+                    {118}in(c, ct_5: bitstring);
+                    {119}let ss_5: bitstring = kdec(kB,ksk_5,ct_5) in
+                    {120}let th1_5: bitstring = h((hello,sh_5,pkS_5,ct_5)) in
+                    {121}let ks_5: key = kdf(ss_5,th1_5) in
+                    {122}let sk_5: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                    {123}let sg_5: bitstring = sign(sB,sk_5,(AUTHL,th1_5)) in
+                    {124}out(c, sg_5);
+                    {125}let th2_5: bitstring = h((th1_5,sg_5)) in
+                    {126}event ServerFinishedSent(hello,sh_5,ks_5);
+                    {127}out(c, mac(finS(ks_5),th2_5))
+                )
+                else
+                    {128}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sA) = TRUE))) then
+                    (
+                        {129}event ServerSelects(hello,kB,sA,pver);
+                        {130}new ns_6: nonce;
+                        {131}let sh_6: bitstring = (kB,sA,pver,phash,ns_6) in
+                        {132}out(c, sh_6);
+                        {133}new ksk_6: kemsk;
+                        {134}let pkS_6: kempk = kpk(kB,ksk_6) in
+                        {135}out(c, pkS_6);
+                        {136}in(c, ct_6: bitstring);
+                        {137}let ss_6: bitstring = kdec(kB,ksk_6,ct_6) in
+                        {138}let th1_6: bitstring = h((hello,sh_6,pkS_6,ct_6)) in
+                        {139}let ks_6: key = kdf(ss_6,th1_6) in
+                        {140}let sk_6: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                        {141}let sg_6: bitstring = sign(sA,sk_6,(AUTHL,th1_6)) in
+                        {142}out(c, sg_6);
+                        {143}let th2_6: bitstring = h((th1_6,sg_6)) in
+                        {144}event ServerFinishedSent(hello,sh_6,ks_6);
+                        {145}out(c, mac(finS(ks_6),th2_6))
+                    )
+                    else
+                        {146}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sB) = TRUE))) then
+                        {147}event ServerSelects(hello,kB,sB,pver);
+                        {148}new ns_7: nonce;
+                        {149}let sh_7: bitstring = (kB,sB,pver,phash,ns_7) in
+                        {150}out(c, sh_7);
+                        {151}new ksk_7: kemsk;
+                        {152}let pkS_7: kempk = kpk(kB,ksk_7) in
+                        {153}out(c, pkS_7);
+                        {154}in(c, ct_7: bitstring);
+                        {155}let ss_7: bitstring = kdec(kB,ksk_7,ct_7) in
+                        {156}let th1_7: bitstring = h((hello,sh_7,pkS_7,ct_7)) in
+                        {157}let ks_7: key = kdf(ss_7,th1_7) in
+                        {158}let sk_7: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                        {159}let sg_7: bitstring = sign(sB,sk_7,(AUTHL,th1_7)) in
+                        {160}out(c, sg_7);
+                        {161}let th2_7: bitstring = h((th1_7,sg_7)) in
+                        {162}event ServerFinishedSent(hello,sh_7,ks_7);
+                        {163}out(c, mac(finS(ks_7),th2_7))
+        )
+        else
+            {164}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(kA) = TRUE))) then
+            (
+                {165}if ((isClassical(sA) = FALSE) && ((meets_floor(lvl(sA),pfloor) = TRUE) && (meets_floor(lvl(sA),cmin) = TRUE))) then
+                (
+                    {166}event ServerSelects(hello,kA,sA,pver);
+                    {167}new ns_8: nonce;
+                    {168}let sh_8: bitstring = (kA,sA,pver,phash,ns_8) in
+                    {169}out(c, sh_8);
+                    {170}new ksk_8: kemsk;
+                    {171}let pkS_8: kempk = kpk(kA,ksk_8) in
+                    {172}out(c, pkS_8);
+                    {173}in(c, ct_8: bitstring);
+                    {174}let ss_8: bitstring = kdec(kA,ksk_8,ct_8) in
+                    {175}let th1_8: bitstring = h((hello,sh_8,pkS_8,ct_8)) in
+                    {176}let ks_8: key = kdf(ss_8,th1_8) in
+                    {177}let sk_8: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                    {178}let sg_8: bitstring = sign(sA,sk_8,(AUTHL,th1_8)) in
+                    {179}out(c, sg_8);
+                    {180}let th2_8: bitstring = h((th1_8,sg_8)) in
+                    {181}event ServerFinishedSent(hello,sh_8,ks_8);
+                    {182}out(c, mac(finS(ks_8),th2_8))
+                )
+                else
+                    {183}if ((isClassical(sB) = FALSE) && ((meets_floor(lvl(sB),pfloor) = TRUE) && (meets_floor(lvl(sB),cmin) = TRUE))) then
+                    (
+                        {184}event ServerSelects(hello,kA,sB,pver);
+                        {185}new ns_9: nonce;
+                        {186}let sh_9: bitstring = (kA,sB,pver,phash,ns_9) in
+                        {187}out(c, sh_9);
+                        {188}new ksk_9: kemsk;
+                        {189}let pkS_9: kempk = kpk(kA,ksk_9) in
+                        {190}out(c, pkS_9);
+                        {191}in(c, ct_9: bitstring);
+                        {192}let ss_9: bitstring = kdec(kA,ksk_9,ct_9) in
+                        {193}let th1_9: bitstring = h((hello,sh_9,pkS_9,ct_9)) in
+                        {194}let ks_9: key = kdf(ss_9,th1_9) in
+                        {195}let sk_9: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                        {196}let sg_9: bitstring = sign(sB,sk_9,(AUTHL,th1_9)) in
+                        {197}out(c, sg_9);
+                        {198}let th2_9: bitstring = h((th1_9,sg_9)) in
+                        {199}event ServerFinishedSent(hello,sh_9,ks_9);
+                        {200}out(c, mac(finS(ks_9),th2_9))
+                    )
+                    else
+                        {201}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sA) = TRUE))) then
+                        (
+                            {202}event ServerSelects(hello,kA,sA,pver);
+                            {203}new ns_10: nonce;
+                            {204}let sh_10: bitstring = (kA,sA,pver,phash,ns_10) in
+                            {205}out(c, sh_10);
+                            {206}new ksk_10: kemsk;
+                            {207}let pkS_10: kempk = kpk(kA,ksk_10) in
+                            {208}out(c, pkS_10);
+                            {209}in(c, ct_10: bitstring);
+                            {210}let ss_10: bitstring = kdec(kA,ksk_10,ct_10) in
+                            {211}let th1_10: bitstring = h((hello,sh_10,pkS_10,ct_10)) in
+                            {212}let ks_10: key = kdf(ss_10,th1_10) in
+                            {213}let sk_10: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                            {214}let sg_10: bitstring = sign(sA,sk_10,(AUTHL,th1_10)) in
+                            {215}out(c, sg_10);
+                            {216}let th2_10: bitstring = h((th1_10,sg_10)) in
+                            {217}event ServerFinishedSent(hello,sh_10,ks_10);
+                            {218}out(c, mac(finS(ks_10),th2_10))
+                        )
+                        else
+                            {219}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sB) = TRUE))) then
+                            {220}event ServerSelects(hello,kA,sB,pver);
+                            {221}new ns_11: nonce;
+                            {222}let sh_11: bitstring = (kA,sB,pver,phash,ns_11) in
+                            {223}out(c, sh_11);
+                            {224}new ksk_11: kemsk;
+                            {225}let pkS_11: kempk = kpk(kA,ksk_11) in
+                            {226}out(c, pkS_11);
+                            {227}in(c, ct_11: bitstring);
+                            {228}let ss_11: bitstring = kdec(kA,ksk_11,ct_11) in
+                            {229}let th1_11: bitstring = h((hello,sh_11,pkS_11,ct_11)) in
+                            {230}let ks_11: key = kdf(ss_11,th1_11) in
+                            {231}let sk_11: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                            {232}let sg_11: bitstring = sign(sB,sk_11,(AUTHL,th1_11)) in
+                            {233}out(c, sg_11);
+                            {234}let th2_11: bitstring = h((th1_11,sg_11)) in
+                            {235}event ServerFinishedSent(hello,sh_11,ks_11);
+                            {236}out(c, mac(finS(ks_11),th2_11))
+            )
+            else
+                {237}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(kB) = TRUE))) then
+                {238}if ((isClassical(sA) = FALSE) && ((meets_floor(lvl(sA),pfloor) = TRUE) && (meets_floor(lvl(sA),cmin) = TRUE))) then
+                (
+                    {239}event ServerSelects(hello,kB,sA,pver);
+                    {240}new ns_12: nonce;
+                    {241}let sh_12: bitstring = (kB,sA,pver,phash,ns_12) in
+                    {242}out(c, sh_12);
+                    {243}new ksk_12: kemsk;
+                    {244}let pkS_12: kempk = kpk(kB,ksk_12) in
+                    {245}out(c, pkS_12);
+                    {246}in(c, ct_12: bitstring);
+                    {247}let ss_12: bitstring = kdec(kB,ksk_12,ct_12) in
+                    {248}let th1_12: bitstring = h((hello,sh_12,pkS_12,ct_12)) in
+                    {249}let ks_12: key = kdf(ss_12,th1_12) in
+                    {250}let sk_12: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                    {251}let sg_12: bitstring = sign(sA,sk_12,(AUTHL,th1_12)) in
+                    {252}out(c, sg_12);
+                    {253}let th2_12: bitstring = h((th1_12,sg_12)) in
+                    {254}event ServerFinishedSent(hello,sh_12,ks_12);
+                    {255}out(c, mac(finS(ks_12),th2_12))
+                )
+                else
+                    {256}if ((isClassical(sB) = FALSE) && ((meets_floor(lvl(sB),pfloor) = TRUE) && (meets_floor(lvl(sB),cmin) = TRUE))) then
+                    (
+                        {257}event ServerSelects(hello,kB,sB,pver);
+                        {258}new ns_13: nonce;
+                        {259}let sh_13: bitstring = (kB,sB,pver,phash,ns_13) in
+                        {260}out(c, sh_13);
+                        {261}new ksk_13: kemsk;
+                        {262}let pkS_13: kempk = kpk(kB,ksk_13) in
+                        {263}out(c, pkS_13);
+                        {264}in(c, ct_13: bitstring);
+                        {265}let ss_13: bitstring = kdec(kB,ksk_13,ct_13) in
+                        {266}let th1_13: bitstring = h((hello,sh_13,pkS_13,ct_13)) in
+                        {267}let ks_13: key = kdf(ss_13,th1_13) in
+                        {268}let sk_13: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                        {269}let sg_13: bitstring = sign(sB,sk_13,(AUTHL,th1_13)) in
+                        {270}out(c, sg_13);
+                        {271}let th2_13: bitstring = h((th1_13,sg_13)) in
+                        {272}event ServerFinishedSent(hello,sh_13,ks_13);
+                        {273}out(c, mac(finS(ks_13),th2_13))
+                    )
+                    else
+                        {274}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sA) = TRUE))) then
+                        (
+                            {275}event ServerSelects(hello,kB,sA,pver);
+                            {276}new ns_14: nonce;
+                            {277}let sh_14: bitstring = (kB,sA,pver,phash,ns_14) in
+                            {278}out(c, sh_14);
+                            {279}new ksk_14: kemsk;
+                            {280}let pkS_14: kempk = kpk(kB,ksk_14) in
+                            {281}out(c, pkS_14);
+                            {282}in(c, ct_14: bitstring);
+                            {283}let ss_14: bitstring = kdec(kB,ksk_14,ct_14) in
+                            {284}let th1_14: bitstring = h((hello,sh_14,pkS_14,ct_14)) in
+                            {285}let ks_14: key = kdf(ss_14,th1_14) in
+                            {286}let sk_14: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                            {287}let sg_14: bitstring = sign(sA,sk_14,(AUTHL,th1_14)) in
+                            {288}out(c, sg_14);
+                            {289}let th2_14: bitstring = h((th1_14,sg_14)) in
+                            {290}event ServerFinishedSent(hello,sh_14,ks_14);
+                            {291}out(c, mac(finS(ks_14),th2_14))
+                        )
+                        else
+                            {292}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sB) = TRUE))) then
+                            {293}event ServerSelects(hello,kB,sB,pver);
+                            {294}new ns_15: nonce;
+                            {295}let sh_15: bitstring = (kB,sB,pver,phash,ns_15) in
+                            {296}out(c, sh_15);
+                            {297}new ksk_15: kemsk;
+                            {298}let pkS_15: kempk = kpk(kB,ksk_15) in
+                            {299}out(c, pkS_15);
+                            {300}in(c, ct_15: bitstring);
+                            {301}let ss_15: bitstring = kdec(kB,ksk_15,ct_15) in
+                            {302}let th1_15: bitstring = h((hello,sh_15,pkS_15,ct_15)) in
+                            {303}let ks_15: key = kdf(ss_15,th1_15) in
+                            {304}let sk_15: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                            {305}let sg_15: bitstring = sign(sB,sk_15,(AUTHL,th1_15)) in
+                            {306}out(c, sg_15);
+                            {307}let th2_15: bitstring = h((th1_15,sg_15)) in
+                            {308}event ServerFinishedSent(hello,sh_15,ks_15);
+                            {309}out(c, mac(finS(ks_15),th2_15))
+) | (
+    {310}!
+    {311}let sk65_2: skey = sk65 in
+    {312}let sk87_2: skey = sk87 in
+    {313}let skED_2: skey = skED in
+    {314}let pfloor_1: seclevel = LEVEL3 in
+    {315}let fallback_1: bitstring = FALSE in
+    {316}let pver_1: bitstring = V1 in
+    {317}let phash_1: bitstring = PH1 in
+    {318}in(c, hello_1: bitstring);
+    {319}let (kA_1: alg,kB_1: alg,sA_1: alg,sB_1: alg,cmin_1: seclevel,nc_1: nonce) = hello_1 in
+    {320}if ((isClassical(kA_1) = FALSE) && ((meets_floor(lvl(kA_1),pfloor_1) = TRUE) && (meets_floor(lvl(kA_1),cmin_1) = TRUE))) then
+    (
+        {321}if ((isClassical(sA_1) = FALSE) && ((meets_floor(lvl(sA_1),pfloor_1) = TRUE) && (meets_floor(lvl(sA_1),cmin_1) = TRUE))) then
+        (
+            {322}event ServerSelects(hello_1,kA_1,sA_1,pver_1);
+            {323}new ns_16: nonce;
+            {324}let sh_16: bitstring = (kA_1,sA_1,pver_1,phash_1,ns_16) in
+            {325}out(c, sh_16);
+            {326}new ksk_16: kemsk;
+            {327}let pkS_16: kempk = kpk(kA_1,ksk_16) in
+            {328}out(c, pkS_16);
+            {329}in(c, ct_16: bitstring);
+            {330}let ss_16: bitstring = kdec(kA_1,ksk_16,ct_16) in
+            {331}let th1_16: bitstring = h((hello_1,sh_16,pkS_16,ct_16)) in
+            {332}let ks_16: key = kdf(ss_16,th1_16) in
+            {333}let sk_16: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+            {334}let sg_16: bitstring = sign(sA_1,sk_16,(AUTHL,th1_16)) in
+            {335}out(c, sg_16);
+            {336}let th2_16: bitstring = h((th1_16,sg_16)) in
+            {337}event ServerFinishedSent(hello_1,sh_16,ks_16);
+            {338}out(c, mac(finS(ks_16),th2_16))
+        )
+        else
+            {339}if ((isClassical(sB_1) = FALSE) && ((meets_floor(lvl(sB_1),pfloor_1) = TRUE) && (meets_floor(lvl(sB_1),cmin_1) = TRUE))) then
+            (
+                {340}event ServerSelects(hello_1,kA_1,sB_1,pver_1);
+                {341}new ns_17: nonce;
+                {342}let sh_17: bitstring = (kA_1,sB_1,pver_1,phash_1,ns_17) in
+                {343}out(c, sh_17);
+                {344}new ksk_17: kemsk;
+                {345}let pkS_17: kempk = kpk(kA_1,ksk_17) in
+                {346}out(c, pkS_17);
+                {347}in(c, ct_17: bitstring);
+                {348}let ss_17: bitstring = kdec(kA_1,ksk_17,ct_17) in
+                {349}let th1_17: bitstring = h((hello_1,sh_17,pkS_17,ct_17)) in
+                {350}let ks_17: key = kdf(ss_17,th1_17) in
+                {351}let sk_17: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                {352}let sg_17: bitstring = sign(sB_1,sk_17,(AUTHL,th1_17)) in
+                {353}out(c, sg_17);
+                {354}let th2_17: bitstring = h((th1_17,sg_17)) in
+                {355}event ServerFinishedSent(hello_1,sh_17,ks_17);
+                {356}out(c, mac(finS(ks_17),th2_17))
+            )
+            else
+                {357}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sA_1) = TRUE))) then
+                (
+                    {358}event ServerSelects(hello_1,kA_1,sA_1,pver_1);
+                    {359}new ns_18: nonce;
+                    {360}let sh_18: bitstring = (kA_1,sA_1,pver_1,phash_1,ns_18) in
+                    {361}out(c, sh_18);
+                    {362}new ksk_18: kemsk;
+                    {363}let pkS_18: kempk = kpk(kA_1,ksk_18) in
+                    {364}out(c, pkS_18);
+                    {365}in(c, ct_18: bitstring);
+                    {366}let ss_18: bitstring = kdec(kA_1,ksk_18,ct_18) in
+                    {367}let th1_18: bitstring = h((hello_1,sh_18,pkS_18,ct_18)) in
+                    {368}let ks_18: key = kdf(ss_18,th1_18) in
+                    {369}let sk_18: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                    {370}let sg_18: bitstring = sign(sA_1,sk_18,(AUTHL,th1_18)) in
+                    {371}out(c, sg_18);
+                    {372}let th2_18: bitstring = h((th1_18,sg_18)) in
+                    {373}event ServerFinishedSent(hello_1,sh_18,ks_18);
+                    {374}out(c, mac(finS(ks_18),th2_18))
+                )
+                else
+                    {375}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sB_1) = TRUE))) then
+                    {376}event ServerSelects(hello_1,kA_1,sB_1,pver_1);
+                    {377}new ns_19: nonce;
+                    {378}let sh_19: bitstring = (kA_1,sB_1,pver_1,phash_1,ns_19) in
+                    {379}out(c, sh_19);
+                    {380}new ksk_19: kemsk;
+                    {381}let pkS_19: kempk = kpk(kA_1,ksk_19) in
+                    {382}out(c, pkS_19);
+                    {383}in(c, ct_19: bitstring);
+                    {384}let ss_19: bitstring = kdec(kA_1,ksk_19,ct_19) in
+                    {385}let th1_19: bitstring = h((hello_1,sh_19,pkS_19,ct_19)) in
+                    {386}let ks_19: key = kdf(ss_19,th1_19) in
+                    {387}let sk_19: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                    {388}let sg_19: bitstring = sign(sB_1,sk_19,(AUTHL,th1_19)) in
+                    {389}out(c, sg_19);
+                    {390}let th2_19: bitstring = h((th1_19,sg_19)) in
+                    {391}event ServerFinishedSent(hello_1,sh_19,ks_19);
+                    {392}out(c, mac(finS(ks_19),th2_19))
+    )
+    else
+        {393}if ((isClassical(kB_1) = FALSE) && ((meets_floor(lvl(kB_1),pfloor_1) = TRUE) && (meets_floor(lvl(kB_1),cmin_1) = TRUE))) then
+        (
+            {394}if ((isClassical(sA_1) = FALSE) && ((meets_floor(lvl(sA_1),pfloor_1) = TRUE) && (meets_floor(lvl(sA_1),cmin_1) = TRUE))) then
+            (
+                {395}event ServerSelects(hello_1,kB_1,sA_1,pver_1);
+                {396}new ns_20: nonce;
+                {397}let sh_20: bitstring = (kB_1,sA_1,pver_1,phash_1,ns_20) in
+                {398}out(c, sh_20);
+                {399}new ksk_20: kemsk;
+                {400}let pkS_20: kempk = kpk(kB_1,ksk_20) in
+                {401}out(c, pkS_20);
+                {402}in(c, ct_20: bitstring);
+                {403}let ss_20: bitstring = kdec(kB_1,ksk_20,ct_20) in
+                {404}let th1_20: bitstring = h((hello_1,sh_20,pkS_20,ct_20)) in
+                {405}let ks_20: key = kdf(ss_20,th1_20) in
+                {406}let sk_20: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                {407}let sg_20: bitstring = sign(sA_1,sk_20,(AUTHL,th1_20)) in
+                {408}out(c, sg_20);
+                {409}let th2_20: bitstring = h((th1_20,sg_20)) in
+                {410}event ServerFinishedSent(hello_1,sh_20,ks_20);
+                {411}out(c, mac(finS(ks_20),th2_20))
+            )
+            else
+                {412}if ((isClassical(sB_1) = FALSE) && ((meets_floor(lvl(sB_1),pfloor_1) = TRUE) && (meets_floor(lvl(sB_1),cmin_1) = TRUE))) then
+                (
+                    {413}event ServerSelects(hello_1,kB_1,sB_1,pver_1);
+                    {414}new ns_21: nonce;
+                    {415}let sh_21: bitstring = (kB_1,sB_1,pver_1,phash_1,ns_21) in
+                    {416}out(c, sh_21);
+                    {417}new ksk_21: kemsk;
+                    {418}let pkS_21: kempk = kpk(kB_1,ksk_21) in
+                    {419}out(c, pkS_21);
+                    {420}in(c, ct_21: bitstring);
+                    {421}let ss_21: bitstring = kdec(kB_1,ksk_21,ct_21) in
+                    {422}let th1_21: bitstring = h((hello_1,sh_21,pkS_21,ct_21)) in
+                    {423}let ks_21: key = kdf(ss_21,th1_21) in
+                    {424}let sk_21: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                    {425}let sg_21: bitstring = sign(sB_1,sk_21,(AUTHL,th1_21)) in
+                    {426}out(c, sg_21);
+                    {427}let th2_21: bitstring = h((th1_21,sg_21)) in
+                    {428}event ServerFinishedSent(hello_1,sh_21,ks_21);
+                    {429}out(c, mac(finS(ks_21),th2_21))
+                )
+                else
+                    {430}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sA_1) = TRUE))) then
+                    (
+                        {431}event ServerSelects(hello_1,kB_1,sA_1,pver_1);
+                        {432}new ns_22: nonce;
+                        {433}let sh_22: bitstring = (kB_1,sA_1,pver_1,phash_1,ns_22) in
+                        {434}out(c, sh_22);
+                        {435}new ksk_22: kemsk;
+                        {436}let pkS_22: kempk = kpk(kB_1,ksk_22) in
+                        {437}out(c, pkS_22);
+                        {438}in(c, ct_22: bitstring);
+                        {439}let ss_22: bitstring = kdec(kB_1,ksk_22,ct_22) in
+                        {440}let th1_22: bitstring = h((hello_1,sh_22,pkS_22,ct_22)) in
+                        {441}let ks_22: key = kdf(ss_22,th1_22) in
+                        {442}let sk_22: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                        {443}let sg_22: bitstring = sign(sA_1,sk_22,(AUTHL,th1_22)) in
+                        {444}out(c, sg_22);
+                        {445}let th2_22: bitstring = h((th1_22,sg_22)) in
+                        {446}event ServerFinishedSent(hello_1,sh_22,ks_22);
+                        {447}out(c, mac(finS(ks_22),th2_22))
+                    )
+                    else
+                        {448}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sB_1) = TRUE))) then
+                        {449}event ServerSelects(hello_1,kB_1,sB_1,pver_1);
+                        {450}new ns_23: nonce;
+                        {451}let sh_23: bitstring = (kB_1,sB_1,pver_1,phash_1,ns_23) in
+                        {452}out(c, sh_23);
+                        {453}new ksk_23: kemsk;
+                        {454}let pkS_23: kempk = kpk(kB_1,ksk_23) in
+                        {455}out(c, pkS_23);
+                        {456}in(c, ct_23: bitstring);
+                        {457}let ss_23: bitstring = kdec(kB_1,ksk_23,ct_23) in
+                        {458}let th1_23: bitstring = h((hello_1,sh_23,pkS_23,ct_23)) in
+                        {459}let ks_23: key = kdf(ss_23,th1_23) in
+                        {460}let sk_23: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                        {461}let sg_23: bitstring = sign(sB_1,sk_23,(AUTHL,th1_23)) in
+                        {462}out(c, sg_23);
+                        {463}let th2_23: bitstring = h((th1_23,sg_23)) in
+                        {464}event ServerFinishedSent(hello_1,sh_23,ks_23);
+                        {465}out(c, mac(finS(ks_23),th2_23))
+        )
+        else
+            {466}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(kA_1) = TRUE))) then
+            (
+                {467}if ((isClassical(sA_1) = FALSE) && ((meets_floor(lvl(sA_1),pfloor_1) = TRUE) && (meets_floor(lvl(sA_1),cmin_1) = TRUE))) then
+                (
+                    {468}event ServerSelects(hello_1,kA_1,sA_1,pver_1);
+                    {469}new ns_24: nonce;
+                    {470}let sh_24: bitstring = (kA_1,sA_1,pver_1,phash_1,ns_24) in
+                    {471}out(c, sh_24);
+                    {472}new ksk_24: kemsk;
+                    {473}let pkS_24: kempk = kpk(kA_1,ksk_24) in
+                    {474}out(c, pkS_24);
+                    {475}in(c, ct_24: bitstring);
+                    {476}let ss_24: bitstring = kdec(kA_1,ksk_24,ct_24) in
+                    {477}let th1_24: bitstring = h((hello_1,sh_24,pkS_24,ct_24)) in
+                    {478}let ks_24: key = kdf(ss_24,th1_24) in
+                    {479}let sk_24: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                    {480}let sg_24: bitstring = sign(sA_1,sk_24,(AUTHL,th1_24)) in
+                    {481}out(c, sg_24);
+                    {482}let th2_24: bitstring = h((th1_24,sg_24)) in
+                    {483}event ServerFinishedSent(hello_1,sh_24,ks_24);
+                    {484}out(c, mac(finS(ks_24),th2_24))
+                )
+                else
+                    {485}if ((isClassical(sB_1) = FALSE) && ((meets_floor(lvl(sB_1),pfloor_1) = TRUE) && (meets_floor(lvl(sB_1),cmin_1) = TRUE))) then
+                    (
+                        {486}event ServerSelects(hello_1,kA_1,sB_1,pver_1);
+                        {487}new ns_25: nonce;
+                        {488}let sh_25: bitstring = (kA_1,sB_1,pver_1,phash_1,ns_25) in
+                        {489}out(c, sh_25);
+                        {490}new ksk_25: kemsk;
+                        {491}let pkS_25: kempk = kpk(kA_1,ksk_25) in
+                        {492}out(c, pkS_25);
+                        {493}in(c, ct_25: bitstring);
+                        {494}let ss_25: bitstring = kdec(kA_1,ksk_25,ct_25) in
+                        {495}let th1_25: bitstring = h((hello_1,sh_25,pkS_25,ct_25)) in
+                        {496}let ks_25: key = kdf(ss_25,th1_25) in
+                        {497}let sk_25: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                        {498}let sg_25: bitstring = sign(sB_1,sk_25,(AUTHL,th1_25)) in
+                        {499}out(c, sg_25);
+                        {500}let th2_25: bitstring = h((th1_25,sg_25)) in
+                        {501}event ServerFinishedSent(hello_1,sh_25,ks_25);
+                        {502}out(c, mac(finS(ks_25),th2_25))
+                    )
+                    else
+                        {503}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sA_1) = TRUE))) then
+                        (
+                            {504}event ServerSelects(hello_1,kA_1,sA_1,pver_1);
+                            {505}new ns_26: nonce;
+                            {506}let sh_26: bitstring = (kA_1,sA_1,pver_1,phash_1,ns_26) in
+                            {507}out(c, sh_26);
+                            {508}new ksk_26: kemsk;
+                            {509}let pkS_26: kempk = kpk(kA_1,ksk_26) in
+                            {510}out(c, pkS_26);
+                            {511}in(c, ct_26: bitstring);
+                            {512}let ss_26: bitstring = kdec(kA_1,ksk_26,ct_26) in
+                            {513}let th1_26: bitstring = h((hello_1,sh_26,pkS_26,ct_26)) in
+                            {514}let ks_26: key = kdf(ss_26,th1_26) in
+                            {515}let sk_26: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                            {516}let sg_26: bitstring = sign(sA_1,sk_26,(AUTHL,th1_26)) in
+                            {517}out(c, sg_26);
+                            {518}let th2_26: bitstring = h((th1_26,sg_26)) in
+                            {519}event ServerFinishedSent(hello_1,sh_26,ks_26);
+                            {520}out(c, mac(finS(ks_26),th2_26))
+                        )
+                        else
+                            {521}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sB_1) = TRUE))) then
+                            {522}event ServerSelects(hello_1,kA_1,sB_1,pver_1);
+                            {523}new ns_27: nonce;
+                            {524}let sh_27: bitstring = (kA_1,sB_1,pver_1,phash_1,ns_27) in
+                            {525}out(c, sh_27);
+                            {526}new ksk_27: kemsk;
+                            {527}let pkS_27: kempk = kpk(kA_1,ksk_27) in
+                            {528}out(c, pkS_27);
+                            {529}in(c, ct_27: bitstring);
+                            {530}let ss_27: bitstring = kdec(kA_1,ksk_27,ct_27) in
+                            {531}let th1_27: bitstring = h((hello_1,sh_27,pkS_27,ct_27)) in
+                            {532}let ks_27: key = kdf(ss_27,th1_27) in
+                            {533}let sk_27: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                            {534}let sg_27: bitstring = sign(sB_1,sk_27,(AUTHL,th1_27)) in
+                            {535}out(c, sg_27);
+                            {536}let th2_27: bitstring = h((th1_27,sg_27)) in
+                            {537}event ServerFinishedSent(hello_1,sh_27,ks_27);
+                            {538}out(c, mac(finS(ks_27),th2_27))
+            )
+            else
+                {539}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(kB_1) = TRUE))) then
+                {540}if ((isClassical(sA_1) = FALSE) && ((meets_floor(lvl(sA_1),pfloor_1) = TRUE) && (meets_floor(lvl(sA_1),cmin_1) = TRUE))) then
+                (
+                    {541}event ServerSelects(hello_1,kB_1,sA_1,pver_1);
+                    {542}new ns_28: nonce;
+                    {543}let sh_28: bitstring = (kB_1,sA_1,pver_1,phash_1,ns_28) in
+                    {544}out(c, sh_28);
+                    {545}new ksk_28: kemsk;
+                    {546}let pkS_28: kempk = kpk(kB_1,ksk_28) in
+                    {547}out(c, pkS_28);
+                    {548}in(c, ct_28: bitstring);
+                    {549}let ss_28: bitstring = kdec(kB_1,ksk_28,ct_28) in
+                    {550}let th1_28: bitstring = h((hello_1,sh_28,pkS_28,ct_28)) in
+                    {551}let ks_28: key = kdf(ss_28,th1_28) in
+                    {552}let sk_28: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                    {553}let sg_28: bitstring = sign(sA_1,sk_28,(AUTHL,th1_28)) in
+                    {554}out(c, sg_28);
+                    {555}let th2_28: bitstring = h((th1_28,sg_28)) in
+                    {556}event ServerFinishedSent(hello_1,sh_28,ks_28);
+                    {557}out(c, mac(finS(ks_28),th2_28))
+                )
+                else
+                    {558}if ((isClassical(sB_1) = FALSE) && ((meets_floor(lvl(sB_1),pfloor_1) = TRUE) && (meets_floor(lvl(sB_1),cmin_1) = TRUE))) then
+                    (
+                        {559}event ServerSelects(hello_1,kB_1,sB_1,pver_1);
+                        {560}new ns_29: nonce;
+                        {561}let sh_29: bitstring = (kB_1,sB_1,pver_1,phash_1,ns_29) in
+                        {562}out(c, sh_29);
+                        {563}new ksk_29: kemsk;
+                        {564}let pkS_29: kempk = kpk(kB_1,ksk_29) in
+                        {565}out(c, pkS_29);
+                        {566}in(c, ct_29: bitstring);
+                        {567}let ss_29: bitstring = kdec(kB_1,ksk_29,ct_29) in
+                        {568}let th1_29: bitstring = h((hello_1,sh_29,pkS_29,ct_29)) in
+                        {569}let ks_29: key = kdf(ss_29,th1_29) in
+                        {570}let sk_29: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                        {571}let sg_29: bitstring = sign(sB_1,sk_29,(AUTHL,th1_29)) in
+                        {572}out(c, sg_29);
+                        {573}let th2_29: bitstring = h((th1_29,sg_29)) in
+                        {574}event ServerFinishedSent(hello_1,sh_29,ks_29);
+                        {575}out(c, mac(finS(ks_29),th2_29))
+                    )
+                    else
+                        {576}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sA_1) = TRUE))) then
+                        (
+                            {577}event ServerSelects(hello_1,kB_1,sA_1,pver_1);
+                            {578}new ns_30: nonce;
+                            {579}let sh_30: bitstring = (kB_1,sA_1,pver_1,phash_1,ns_30) in
+                            {580}out(c, sh_30);
+                            {581}new ksk_30: kemsk;
+                            {582}let pkS_30: kempk = kpk(kB_1,ksk_30) in
+                            {583}out(c, pkS_30);
+                            {584}in(c, ct_30: bitstring);
+                            {585}let ss_30: bitstring = kdec(kB_1,ksk_30,ct_30) in
+                            {586}let th1_30: bitstring = h((hello_1,sh_30,pkS_30,ct_30)) in
+                            {587}let ks_30: key = kdf(ss_30,th1_30) in
+                            {588}let sk_30: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                            {589}let sg_30: bitstring = sign(sA_1,sk_30,(AUTHL,th1_30)) in
+                            {590}out(c, sg_30);
+                            {591}let th2_30: bitstring = h((th1_30,sg_30)) in
+                            {592}event ServerFinishedSent(hello_1,sh_30,ks_30);
+                            {593}out(c, mac(finS(ks_30),th2_30))
+                        )
+                        else
+                            {594}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sB_1) = TRUE))) then
+                            {595}event ServerSelects(hello_1,kB_1,sB_1,pver_1);
+                            {596}new ns_31: nonce;
+                            {597}let sh_31: bitstring = (kB_1,sB_1,pver_1,phash_1,ns_31) in
+                            {598}out(c, sh_31);
+                            {599}new ksk_31: kemsk;
+                            {600}let pkS_31: kempk = kpk(kB_1,ksk_31) in
+                            {601}out(c, pkS_31);
+                            {602}in(c, ct_31: bitstring);
+                            {603}let ss_31: bitstring = kdec(kB_1,ksk_31,ct_31) in
+                            {604}let th1_31: bitstring = h((hello_1,sh_31,pkS_31,ct_31)) in
+                            {605}let ks_31: key = kdf(ss_31,th1_31) in
+                            {606}let sk_31: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                            {607}let sg_31: bitstring = sign(sB_1,sk_31,(AUTHL,th1_31)) in
+                            {608}out(c, sg_31);
+                            {609}let th2_31: bitstring = h((th1_31,sg_31)) in
+                            {610}event ServerFinishedSent(hello_1,sh_31,ks_31);
+                            {611}out(c, mac(finS(ks_31),th2_31))
+) | (
+    {612}!
+    {613}let cmin_2: seclevel = LEVEL3 in
+    {614}let kA_2: alg = HYBRID768 in
+    {615}let kB_2: alg = X25519K in
+    {616}let sA_2: alg = MLDSA65 in
+    {617}let sB_2: alg = ED25519 in
+    {618}let payload: bitstring = secretPQ in
+    {619}new nc_2: nonce;
+    {620}let hello_2: bitstring = (kA_2,kB_2,sA_2,sB_2,cmin_2,nc_2) in
+    {621}event ClientOffers(hello_2);
+    {622}out(c, hello_2);
+    {623}in(c, sh_32: bitstring);
+    {624}let (k: alg,s: alg,v: bitstring,ph: bitstring,ns_32: nonce) = sh_32 in
+    {625}if (((k = kA_2) || (k = kB_2)) && ((s = sA_2) || (s = sB_2))) then
+    {626}in(c, pkS_32: kempk);
+    {627}new r: coins;
+    {628}let ct_32: bitstring = kct(k,pkS_32,r) in
+    {629}let ss_32: bitstring = kss(k,pkS_32,r) in
+    {630}out(c, ct_32);
+    {631}let th1_32: bitstring = h((hello_2,sh_32,pkS_32,ct_32)) in
+    {632}let ks_32: key = kdf(ss_32,th1_32) in
+    {633}in(c, sg_32: bitstring);
+    {634}let spkS: pkey = pickP(s,pk65,pk87,pkED) in
+    {635}if (verify(s,spkS,(AUTHL,th1_32),sg_32) = TRUE) then
+    {636}let th2_32: bitstring = h((th1_32,sg_32)) in
+    {637}in(c, sf: bitstring);
+    {638}if (sf = mac(finS(ks_32),th2_32)) then
+    {639}let th3: bitstring = h((th2_32,sf)) in
+    {640}event ClientAccepts(cmin_2,hello_2,sh_32,ks_32);
+    {641}out(c, mac(finC(ks_32),th3));
+    {642}out(c, senc(payload,ks_32))
+) | (
+    {643}!
+    {644}let cmin_3: seclevel = LEVEL3 in
+    {645}let kA_3: alg = MLKEM1024 in
+    {646}let kB_3: alg = HYBRID768 in
+    {647}let sA_3: alg = MLDSA87 in
+    {648}let sB_3: alg = MLDSA65 in
+    {649}let payload_1: bitstring = secretPQ in
+    {650}new nc_3: nonce;
+    {651}let hello_3: bitstring = (kA_3,kB_3,sA_3,sB_3,cmin_3,nc_3) in
+    {652}event ClientOffers(hello_3);
+    {653}out(c, hello_3);
+    {654}in(c, sh_33: bitstring);
+    {655}let (k_1: alg,s_1: alg,v_1: bitstring,ph_1: bitstring,ns_33: nonce) = sh_33 in
+    {656}if (((k_1 = kA_3) || (k_1 = kB_3)) && ((s_1 = sA_3) || (s_1 = sB_3))) then
+    {657}in(c, pkS_33: kempk);
+    {658}new r_1: coins;
+    {659}let ct_33: bitstring = kct(k_1,pkS_33,r_1) in
+    {660}let ss_33: bitstring = kss(k_1,pkS_33,r_1) in
+    {661}out(c, ct_33);
+    {662}let th1_33: bitstring = h((hello_3,sh_33,pkS_33,ct_33)) in
+    {663}let ks_33: key = kdf(ss_33,th1_33) in
+    {664}in(c, sg_33: bitstring);
+    {665}let spkS_1: pkey = pickP(s_1,pk65,pk87,pkED) in
+    {666}if (verify(s_1,spkS_1,(AUTHL,th1_33),sg_33) = TRUE) then
+    {667}let th2_33: bitstring = h((th1_33,sg_33)) in
+    {668}in(c, sf_1: bitstring);
+    {669}if (sf_1 = mac(finS(ks_33),th2_33)) then
+    {670}let th3_1: bitstring = h((th2_33,sf_1)) in
+    {671}event ClientAccepts(cmin_3,hello_3,sh_33,ks_33);
+    {672}out(c, mac(finC(ks_33),th3_1));
+    {673}out(c, senc(payload_1,ks_33))
+) | (
+    {674}!
+    {675}let cmin_4: seclevel = LEVEL0 in
+    {676}let kA_4: alg = X25519K in
+    {677}let kB_4: alg = X25519K in
+    {678}let sA_4: alg = ED25519 in
+    {679}let sB_4: alg = ED25519 in
+    {680}let payload_2: bitstring = PUBLICDATA in
+    {681}new nc_4: nonce;
+    {682}let hello_4: bitstring = (kA_4,kB_4,sA_4,sB_4,cmin_4,nc_4) in
+    {683}event ClientOffers(hello_4);
+    {684}out(c, hello_4);
+    {685}in(c, sh_34: bitstring);
+    {686}let (k_2: alg,s_2: alg,v_2: bitstring,ph_2: bitstring,ns_34: nonce) = sh_34 in
+    {687}if (((k_2 = kA_4) || (k_2 = kB_4)) && ((s_2 = sA_4) || (s_2 = sB_4))) then
+    {688}in(c, pkS_34: kempk);
+    {689}new r_2: coins;
+    {690}let ct_34: bitstring = kct(k_2,pkS_34,r_2) in
+    {691}let ss_34: bitstring = kss(k_2,pkS_34,r_2) in
+    {692}out(c, ct_34);
+    {693}let th1_34: bitstring = h((hello_4,sh_34,pkS_34,ct_34)) in
+    {694}let ks_34: key = kdf(ss_34,th1_34) in
+    {695}in(c, sg_34: bitstring);
+    {696}let spkS_2: pkey = pickP(s_2,pk65,pk87,pkED) in
+    {697}if (verify(s_2,spkS_2,(AUTHL,th1_34),sg_34) = TRUE) then
+    {698}let th2_34: bitstring = h((th1_34,sg_34)) in
+    {699}in(c, sf_2: bitstring);
+    {700}if (sf_2 = mac(finS(ks_34),th2_34)) then
+    {701}let th3_2: bitstring = h((th2_34,sf_2)) in
+    {702}event ClientAccepts(cmin_4,hello_4,sh_34,ks_34);
+    {703}out(c, mac(finC(ks_34),th3_2));
+    {704}out(c, senc(payload_2,ks_34))
+) | (
+    {705}phase 1;
+    {706}out(c, (sk65,sk87,skED))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new sk65: skey;
+{2}new sk87: skey;
+{3}new skED: skey;
+{6}let pkED: pkey = spk(ED25519,skED) in
+{5}let pk87: pkey = spk(MLDSA87,sk87) in
+{4}let pk65: pkey = spk(MLDSA65,sk65) in
+{7}out(c, (pk65,pk87,pkED));
+(
+    {8}!
+    {16}in(c, hello: bitstring);
+    {17}let (kA: alg,kB: alg,sA: alg,sB: alg,cmin: seclevel,nc: nonce) = hello in
+    {15}let phash: bitstring = PH2 in
+    {14}let pver: bitstring = V2 in
+    {13}let fallback: bitstring = TRUE in
+    {12}let pfloor: seclevel = LEVEL3 in
+    {11}let skED_1: skey = skED in
+    {10}let sk87_1: skey = sk87 in
+    {9}let sk65_1: skey = sk65 in
+    {18}if ((isClassical(kA) = FALSE) && ((meets_floor(lvl(kA),pfloor) = TRUE) && (meets_floor(lvl(kA),cmin) = TRUE))) then
+    (
+        {19}if ((isClassical(sA) = FALSE) && ((meets_floor(lvl(sA),pfloor) = TRUE) && (meets_floor(lvl(sA),cmin) = TRUE))) then
+        (
+            {20}event ServerSelects(hello,kA,sA,pver);
+            {21}new ns: nonce;
+            {22}let sh: bitstring = (kA,sA,pver,phash,ns) in
+            {23}out(c, sh);
+            {24}new ksk: kemsk;
+            {25}let pkS: kempk = kpk(kA,ksk) in
+            {26}out(c, pkS);
+            {27}in(c, ct: bitstring);
+            {28}let ss: bitstring = kdec(kA,ksk,ct) in
+            {31}let sk: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+            {29}let th1: bitstring = h((hello,sh,pkS,ct)) in
+            {32}let sg: bitstring = sign(sA,sk,(AUTHL,th1)) in
+            {33}out(c, sg);
+            {30}let ks: key = kdf(ss,th1) in
+            {35}event ServerFinishedSent(hello,sh,ks);
+            {34}let th2: bitstring = h((th1,sg)) in
+            {36}out(c, mac(finS(ks),th2))
+        )
+        else
+            {37}if ((isClassical(sB) = FALSE) && ((meets_floor(lvl(sB),pfloor) = TRUE) && (meets_floor(lvl(sB),cmin) = TRUE))) then
+            (
+                {38}event ServerSelects(hello,kA,sB,pver);
+                {39}new ns_1: nonce;
+                {40}let sh_1: bitstring = (kA,sB,pver,phash,ns_1) in
+                {41}out(c, sh_1);
+                {42}new ksk_1: kemsk;
+                {43}let pkS_1: kempk = kpk(kA,ksk_1) in
+                {44}out(c, pkS_1);
+                {45}in(c, ct_1: bitstring);
+                {46}let ss_1: bitstring = kdec(kA,ksk_1,ct_1) in
+                {49}let sk_1: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                {47}let th1_1: bitstring = h((hello,sh_1,pkS_1,ct_1)) in
+                {50}let sg_1: bitstring = sign(sB,sk_1,(AUTHL,th1_1)) in
+                {51}out(c, sg_1);
+                {48}let ks_1: key = kdf(ss_1,th1_1) in
+                {53}event ServerFinishedSent(hello,sh_1,ks_1);
+                {52}let th2_1: bitstring = h((th1_1,sg_1)) in
+                {54}out(c, mac(finS(ks_1),th2_1))
+            )
+            else
+                {55}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sA) = TRUE))) then
+                (
+                    {56}event ServerSelects(hello,kA,sA,pver);
+                    {57}new ns_2: nonce;
+                    {58}let sh_2: bitstring = (kA,sA,pver,phash,ns_2) in
+                    {59}out(c, sh_2);
+                    {60}new ksk_2: kemsk;
+                    {61}let pkS_2: kempk = kpk(kA,ksk_2) in
+                    {62}out(c, pkS_2);
+                    {63}in(c, ct_2: bitstring);
+                    {64}let ss_2: bitstring = kdec(kA,ksk_2,ct_2) in
+                    {67}let sk_2: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                    {65}let th1_2: bitstring = h((hello,sh_2,pkS_2,ct_2)) in
+                    {68}let sg_2: bitstring = sign(sA,sk_2,(AUTHL,th1_2)) in
+                    {69}out(c, sg_2);
+                    {66}let ks_2: key = kdf(ss_2,th1_2) in
+                    {71}event ServerFinishedSent(hello,sh_2,ks_2);
+                    {70}let th2_2: bitstring = h((th1_2,sg_2)) in
+                    {72}out(c, mac(finS(ks_2),th2_2))
+                )
+                else
+                    {73}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sB) = TRUE))) then
+                    {74}event ServerSelects(hello,kA,sB,pver);
+                    {75}new ns_3: nonce;
+                    {76}let sh_3: bitstring = (kA,sB,pver,phash,ns_3) in
+                    {77}out(c, sh_3);
+                    {78}new ksk_3: kemsk;
+                    {79}let pkS_3: kempk = kpk(kA,ksk_3) in
+                    {80}out(c, pkS_3);
+                    {81}in(c, ct_3: bitstring);
+                    {82}let ss_3: bitstring = kdec(kA,ksk_3,ct_3) in
+                    {85}let sk_3: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                    {83}let th1_3: bitstring = h((hello,sh_3,pkS_3,ct_3)) in
+                    {86}let sg_3: bitstring = sign(sB,sk_3,(AUTHL,th1_3)) in
+                    {87}out(c, sg_3);
+                    {84}let ks_3: key = kdf(ss_3,th1_3) in
+                    {89}event ServerFinishedSent(hello,sh_3,ks_3);
+                    {88}let th2_3: bitstring = h((th1_3,sg_3)) in
+                    {90}out(c, mac(finS(ks_3),th2_3))
+    )
+    else
+        {91}if ((isClassical(kB) = FALSE) && ((meets_floor(lvl(kB),pfloor) = TRUE) && (meets_floor(lvl(kB),cmin) = TRUE))) then
+        (
+            {92}if ((isClassical(sA) = FALSE) && ((meets_floor(lvl(sA),pfloor) = TRUE) && (meets_floor(lvl(sA),cmin) = TRUE))) then
+            (
+                {93}event ServerSelects(hello,kB,sA,pver);
+                {94}new ns_4: nonce;
+                {95}let sh_4: bitstring = (kB,sA,pver,phash,ns_4) in
+                {96}out(c, sh_4);
+                {97}new ksk_4: kemsk;
+                {98}let pkS_4: kempk = kpk(kB,ksk_4) in
+                {99}out(c, pkS_4);
+                {100}in(c, ct_4: bitstring);
+                {101}let ss_4: bitstring = kdec(kB,ksk_4,ct_4) in
+                {104}let sk_4: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                {102}let th1_4: bitstring = h((hello,sh_4,pkS_4,ct_4)) in
+                {105}let sg_4: bitstring = sign(sA,sk_4,(AUTHL,th1_4)) in
+                {106}out(c, sg_4);
+                {103}let ks_4: key = kdf(ss_4,th1_4) in
+                {108}event ServerFinishedSent(hello,sh_4,ks_4);
+                {107}let th2_4: bitstring = h((th1_4,sg_4)) in
+                {109}out(c, mac(finS(ks_4),th2_4))
+            )
+            else
+                {110}if ((isClassical(sB) = FALSE) && ((meets_floor(lvl(sB),pfloor) = TRUE) && (meets_floor(lvl(sB),cmin) = TRUE))) then
+                (
+                    {111}event ServerSelects(hello,kB,sB,pver);
+                    {112}new ns_5: nonce;
+                    {113}let sh_5: bitstring = (kB,sB,pver,phash,ns_5) in
+                    {114}out(c, sh_5);
+                    {115}new ksk_5: kemsk;
+                    {116}let pkS_5: kempk = kpk(kB,ksk_5) in
+                    {117}out(c, pkS_5);
+                    {118}in(c, ct_5: bitstring);
+                    {119}let ss_5: bitstring = kdec(kB,ksk_5,ct_5) in
+                    {122}let sk_5: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                    {120}let th1_5: bitstring = h((hello,sh_5,pkS_5,ct_5)) in
+                    {123}let sg_5: bitstring = sign(sB,sk_5,(AUTHL,th1_5)) in
+                    {124}out(c, sg_5);
+                    {121}let ks_5: key = kdf(ss_5,th1_5) in
+                    {126}event ServerFinishedSent(hello,sh_5,ks_5);
+                    {125}let th2_5: bitstring = h((th1_5,sg_5)) in
+                    {127}out(c, mac(finS(ks_5),th2_5))
+                )
+                else
+                    {128}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sA) = TRUE))) then
+                    (
+                        {129}event ServerSelects(hello,kB,sA,pver);
+                        {130}new ns_6: nonce;
+                        {131}let sh_6: bitstring = (kB,sA,pver,phash,ns_6) in
+                        {132}out(c, sh_6);
+                        {133}new ksk_6: kemsk;
+                        {134}let pkS_6: kempk = kpk(kB,ksk_6) in
+                        {135}out(c, pkS_6);
+                        {136}in(c, ct_6: bitstring);
+                        {137}let ss_6: bitstring = kdec(kB,ksk_6,ct_6) in
+                        {140}let sk_6: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                        {138}let th1_6: bitstring = h((hello,sh_6,pkS_6,ct_6)) in
+                        {141}let sg_6: bitstring = sign(sA,sk_6,(AUTHL,th1_6)) in
+                        {142}out(c, sg_6);
+                        {139}let ks_6: key = kdf(ss_6,th1_6) in
+                        {144}event ServerFinishedSent(hello,sh_6,ks_6);
+                        {143}let th2_6: bitstring = h((th1_6,sg_6)) in
+                        {145}out(c, mac(finS(ks_6),th2_6))
+                    )
+                    else
+                        {146}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sB) = TRUE))) then
+                        {147}event ServerSelects(hello,kB,sB,pver);
+                        {148}new ns_7: nonce;
+                        {149}let sh_7: bitstring = (kB,sB,pver,phash,ns_7) in
+                        {150}out(c, sh_7);
+                        {151}new ksk_7: kemsk;
+                        {152}let pkS_7: kempk = kpk(kB,ksk_7) in
+                        {153}out(c, pkS_7);
+                        {154}in(c, ct_7: bitstring);
+                        {155}let ss_7: bitstring = kdec(kB,ksk_7,ct_7) in
+                        {158}let sk_7: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                        {156}let th1_7: bitstring = h((hello,sh_7,pkS_7,ct_7)) in
+                        {159}let sg_7: bitstring = sign(sB,sk_7,(AUTHL,th1_7)) in
+                        {160}out(c, sg_7);
+                        {157}let ks_7: key = kdf(ss_7,th1_7) in
+                        {162}event ServerFinishedSent(hello,sh_7,ks_7);
+                        {161}let th2_7: bitstring = h((th1_7,sg_7)) in
+                        {163}out(c, mac(finS(ks_7),th2_7))
+        )
+        else
+            {164}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(kA) = TRUE))) then
+            (
+                {165}if ((isClassical(sA) = FALSE) && ((meets_floor(lvl(sA),pfloor) = TRUE) && (meets_floor(lvl(sA),cmin) = TRUE))) then
+                (
+                    {166}event ServerSelects(hello,kA,sA,pver);
+                    {167}new ns_8: nonce;
+                    {168}let sh_8: bitstring = (kA,sA,pver,phash,ns_8) in
+                    {169}out(c, sh_8);
+                    {170}new ksk_8: kemsk;
+                    {171}let pkS_8: kempk = kpk(kA,ksk_8) in
+                    {172}out(c, pkS_8);
+                    {173}in(c, ct_8: bitstring);
+                    {174}let ss_8: bitstring = kdec(kA,ksk_8,ct_8) in
+                    {177}let sk_8: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                    {175}let th1_8: bitstring = h((hello,sh_8,pkS_8,ct_8)) in
+                    {178}let sg_8: bitstring = sign(sA,sk_8,(AUTHL,th1_8)) in
+                    {179}out(c, sg_8);
+                    {176}let ks_8: key = kdf(ss_8,th1_8) in
+                    {181}event ServerFinishedSent(hello,sh_8,ks_8);
+                    {180}let th2_8: bitstring = h((th1_8,sg_8)) in
+                    {182}out(c, mac(finS(ks_8),th2_8))
+                )
+                else
+                    {183}if ((isClassical(sB) = FALSE) && ((meets_floor(lvl(sB),pfloor) = TRUE) && (meets_floor(lvl(sB),cmin) = TRUE))) then
+                    (
+                        {184}event ServerSelects(hello,kA,sB,pver);
+                        {185}new ns_9: nonce;
+                        {186}let sh_9: bitstring = (kA,sB,pver,phash,ns_9) in
+                        {187}out(c, sh_9);
+                        {188}new ksk_9: kemsk;
+                        {189}let pkS_9: kempk = kpk(kA,ksk_9) in
+                        {190}out(c, pkS_9);
+                        {191}in(c, ct_9: bitstring);
+                        {192}let ss_9: bitstring = kdec(kA,ksk_9,ct_9) in
+                        {195}let sk_9: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                        {193}let th1_9: bitstring = h((hello,sh_9,pkS_9,ct_9)) in
+                        {196}let sg_9: bitstring = sign(sB,sk_9,(AUTHL,th1_9)) in
+                        {197}out(c, sg_9);
+                        {194}let ks_9: key = kdf(ss_9,th1_9) in
+                        {199}event ServerFinishedSent(hello,sh_9,ks_9);
+                        {198}let th2_9: bitstring = h((th1_9,sg_9)) in
+                        {200}out(c, mac(finS(ks_9),th2_9))
+                    )
+                    else
+                        {201}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sA) = TRUE))) then
+                        (
+                            {202}event ServerSelects(hello,kA,sA,pver);
+                            {203}new ns_10: nonce;
+                            {204}let sh_10: bitstring = (kA,sA,pver,phash,ns_10) in
+                            {205}out(c, sh_10);
+                            {206}new ksk_10: kemsk;
+                            {207}let pkS_10: kempk = kpk(kA,ksk_10) in
+                            {208}out(c, pkS_10);
+                            {209}in(c, ct_10: bitstring);
+                            {210}let ss_10: bitstring = kdec(kA,ksk_10,ct_10) in
+                            {213}let sk_10: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                            {211}let th1_10: bitstring = h((hello,sh_10,pkS_10,ct_10)) in
+                            {214}let sg_10: bitstring = sign(sA,sk_10,(AUTHL,th1_10)) in
+                            {215}out(c, sg_10);
+                            {212}let ks_10: key = kdf(ss_10,th1_10) in
+                            {217}event ServerFinishedSent(hello,sh_10,ks_10);
+                            {216}let th2_10: bitstring = h((th1_10,sg_10)) in
+                            {218}out(c, mac(finS(ks_10),th2_10))
+                        )
+                        else
+                            {219}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sB) = TRUE))) then
+                            {220}event ServerSelects(hello,kA,sB,pver);
+                            {221}new ns_11: nonce;
+                            {222}let sh_11: bitstring = (kA,sB,pver,phash,ns_11) in
+                            {223}out(c, sh_11);
+                            {224}new ksk_11: kemsk;
+                            {225}let pkS_11: kempk = kpk(kA,ksk_11) in
+                            {226}out(c, pkS_11);
+                            {227}in(c, ct_11: bitstring);
+                            {228}let ss_11: bitstring = kdec(kA,ksk_11,ct_11) in
+                            {231}let sk_11: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                            {229}let th1_11: bitstring = h((hello,sh_11,pkS_11,ct_11)) in
+                            {232}let sg_11: bitstring = sign(sB,sk_11,(AUTHL,th1_11)) in
+                            {233}out(c, sg_11);
+                            {230}let ks_11: key = kdf(ss_11,th1_11) in
+                            {235}event ServerFinishedSent(hello,sh_11,ks_11);
+                            {234}let th2_11: bitstring = h((th1_11,sg_11)) in
+                            {236}out(c, mac(finS(ks_11),th2_11))
+            )
+            else
+                {237}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(kB) = TRUE))) then
+                {238}if ((isClassical(sA) = FALSE) && ((meets_floor(lvl(sA),pfloor) = TRUE) && (meets_floor(lvl(sA),cmin) = TRUE))) then
+                (
+                    {239}event ServerSelects(hello,kB,sA,pver);
+                    {240}new ns_12: nonce;
+                    {241}let sh_12: bitstring = (kB,sA,pver,phash,ns_12) in
+                    {242}out(c, sh_12);
+                    {243}new ksk_12: kemsk;
+                    {244}let pkS_12: kempk = kpk(kB,ksk_12) in
+                    {245}out(c, pkS_12);
+                    {246}in(c, ct_12: bitstring);
+                    {247}let ss_12: bitstring = kdec(kB,ksk_12,ct_12) in
+                    {250}let sk_12: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                    {248}let th1_12: bitstring = h((hello,sh_12,pkS_12,ct_12)) in
+                    {251}let sg_12: bitstring = sign(sA,sk_12,(AUTHL,th1_12)) in
+                    {252}out(c, sg_12);
+                    {249}let ks_12: key = kdf(ss_12,th1_12) in
+                    {254}event ServerFinishedSent(hello,sh_12,ks_12);
+                    {253}let th2_12: bitstring = h((th1_12,sg_12)) in
+                    {255}out(c, mac(finS(ks_12),th2_12))
+                )
+                else
+                    {256}if ((isClassical(sB) = FALSE) && ((meets_floor(lvl(sB),pfloor) = TRUE) && (meets_floor(lvl(sB),cmin) = TRUE))) then
+                    (
+                        {257}event ServerSelects(hello,kB,sB,pver);
+                        {258}new ns_13: nonce;
+                        {259}let sh_13: bitstring = (kB,sB,pver,phash,ns_13) in
+                        {260}out(c, sh_13);
+                        {261}new ksk_13: kemsk;
+                        {262}let pkS_13: kempk = kpk(kB,ksk_13) in
+                        {263}out(c, pkS_13);
+                        {264}in(c, ct_13: bitstring);
+                        {265}let ss_13: bitstring = kdec(kB,ksk_13,ct_13) in
+                        {268}let sk_13: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                        {266}let th1_13: bitstring = h((hello,sh_13,pkS_13,ct_13)) in
+                        {269}let sg_13: bitstring = sign(sB,sk_13,(AUTHL,th1_13)) in
+                        {270}out(c, sg_13);
+                        {267}let ks_13: key = kdf(ss_13,th1_13) in
+                        {272}event ServerFinishedSent(hello,sh_13,ks_13);
+                        {271}let th2_13: bitstring = h((th1_13,sg_13)) in
+                        {273}out(c, mac(finS(ks_13),th2_13))
+                    )
+                    else
+                        {274}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sA) = TRUE))) then
+                        (
+                            {275}event ServerSelects(hello,kB,sA,pver);
+                            {276}new ns_14: nonce;
+                            {277}let sh_14: bitstring = (kB,sA,pver,phash,ns_14) in
+                            {278}out(c, sh_14);
+                            {279}new ksk_14: kemsk;
+                            {280}let pkS_14: kempk = kpk(kB,ksk_14) in
+                            {281}out(c, pkS_14);
+                            {282}in(c, ct_14: bitstring);
+                            {283}let ss_14: bitstring = kdec(kB,ksk_14,ct_14) in
+                            {286}let sk_14: skey = pickS(sA,sk65_1,sk87_1,skED_1) in
+                            {284}let th1_14: bitstring = h((hello,sh_14,pkS_14,ct_14)) in
+                            {287}let sg_14: bitstring = sign(sA,sk_14,(AUTHL,th1_14)) in
+                            {288}out(c, sg_14);
+                            {285}let ks_14: key = kdf(ss_14,th1_14) in
+                            {290}event ServerFinishedSent(hello,sh_14,ks_14);
+                            {289}let th2_14: bitstring = h((th1_14,sg_14)) in
+                            {291}out(c, mac(finS(ks_14),th2_14))
+                        )
+                        else
+                            {292}if ((fallback = TRUE) && ((cmin = LEVEL0) && (isClassical(sB) = TRUE))) then
+                            {293}event ServerSelects(hello,kB,sB,pver);
+                            {294}new ns_15: nonce;
+                            {295}let sh_15: bitstring = (kB,sB,pver,phash,ns_15) in
+                            {296}out(c, sh_15);
+                            {297}new ksk_15: kemsk;
+                            {298}let pkS_15: kempk = kpk(kB,ksk_15) in
+                            {299}out(c, pkS_15);
+                            {300}in(c, ct_15: bitstring);
+                            {301}let ss_15: bitstring = kdec(kB,ksk_15,ct_15) in
+                            {304}let sk_15: skey = pickS(sB,sk65_1,sk87_1,skED_1) in
+                            {302}let th1_15: bitstring = h((hello,sh_15,pkS_15,ct_15)) in
+                            {305}let sg_15: bitstring = sign(sB,sk_15,(AUTHL,th1_15)) in
+                            {306}out(c, sg_15);
+                            {303}let ks_15: key = kdf(ss_15,th1_15) in
+                            {308}event ServerFinishedSent(hello,sh_15,ks_15);
+                            {307}let th2_15: bitstring = h((th1_15,sg_15)) in
+                            {309}out(c, mac(finS(ks_15),th2_15))
+) | (
+    {310}!
+    {318}in(c, hello_1: bitstring);
+    {319}let (kA_1: alg,kB_1: alg,sA_1: alg,sB_1: alg,cmin_1: seclevel,nc_1: nonce) = hello_1 in
+    {317}let phash_1: bitstring = PH1 in
+    {316}let pver_1: bitstring = V1 in
+    {315}let fallback_1: bitstring = FALSE in
+    {314}let pfloor_1: seclevel = LEVEL3 in
+    {313}let skED_2: skey = skED in
+    {312}let sk87_2: skey = sk87 in
+    {311}let sk65_2: skey = sk65 in
+    {320}if ((isClassical(kA_1) = FALSE) && ((meets_floor(lvl(kA_1),pfloor_1) = TRUE) && (meets_floor(lvl(kA_1),cmin_1) = TRUE))) then
+    (
+        {321}if ((isClassical(sA_1) = FALSE) && ((meets_floor(lvl(sA_1),pfloor_1) = TRUE) && (meets_floor(lvl(sA_1),cmin_1) = TRUE))) then
+        (
+            {322}event ServerSelects(hello_1,kA_1,sA_1,pver_1);
+            {323}new ns_16: nonce;
+            {324}let sh_16: bitstring = (kA_1,sA_1,pver_1,phash_1,ns_16) in
+            {325}out(c, sh_16);
+            {326}new ksk_16: kemsk;
+            {327}let pkS_16: kempk = kpk(kA_1,ksk_16) in
+            {328}out(c, pkS_16);
+            {329}in(c, ct_16: bitstring);
+            {330}let ss_16: bitstring = kdec(kA_1,ksk_16,ct_16) in
+            {333}let sk_16: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+            {331}let th1_16: bitstring = h((hello_1,sh_16,pkS_16,ct_16)) in
+            {334}let sg_16: bitstring = sign(sA_1,sk_16,(AUTHL,th1_16)) in
+            {335}out(c, sg_16);
+            {332}let ks_16: key = kdf(ss_16,th1_16) in
+            {337}event ServerFinishedSent(hello_1,sh_16,ks_16);
+            {336}let th2_16: bitstring = h((th1_16,sg_16)) in
+            {338}out(c, mac(finS(ks_16),th2_16))
+        )
+        else
+            {339}if ((isClassical(sB_1) = FALSE) && ((meets_floor(lvl(sB_1),pfloor_1) = TRUE) && (meets_floor(lvl(sB_1),cmin_1) = TRUE))) then
+            (
+                {340}event ServerSelects(hello_1,kA_1,sB_1,pver_1);
+                {341}new ns_17: nonce;
+                {342}let sh_17: bitstring = (kA_1,sB_1,pver_1,phash_1,ns_17) in
+                {343}out(c, sh_17);
+                {344}new ksk_17: kemsk;
+                {345}let pkS_17: kempk = kpk(kA_1,ksk_17) in
+                {346}out(c, pkS_17);
+                {347}in(c, ct_17: bitstring);
+                {348}let ss_17: bitstring = kdec(kA_1,ksk_17,ct_17) in
+                {351}let sk_17: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                {349}let th1_17: bitstring = h((hello_1,sh_17,pkS_17,ct_17)) in
+                {352}let sg_17: bitstring = sign(sB_1,sk_17,(AUTHL,th1_17)) in
+                {353}out(c, sg_17);
+                {350}let ks_17: key = kdf(ss_17,th1_17) in
+                {355}event ServerFinishedSent(hello_1,sh_17,ks_17);
+                {354}let th2_17: bitstring = h((th1_17,sg_17)) in
+                {356}out(c, mac(finS(ks_17),th2_17))
+            )
+            else
+                {357}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sA_1) = TRUE))) then
+                (
+                    {358}event ServerSelects(hello_1,kA_1,sA_1,pver_1);
+                    {359}new ns_18: nonce;
+                    {360}let sh_18: bitstring = (kA_1,sA_1,pver_1,phash_1,ns_18) in
+                    {361}out(c, sh_18);
+                    {362}new ksk_18: kemsk;
+                    {363}let pkS_18: kempk = kpk(kA_1,ksk_18) in
+                    {364}out(c, pkS_18);
+                    {365}in(c, ct_18: bitstring);
+                    {366}let ss_18: bitstring = kdec(kA_1,ksk_18,ct_18) in
+                    {369}let sk_18: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                    {367}let th1_18: bitstring = h((hello_1,sh_18,pkS_18,ct_18)) in
+                    {370}let sg_18: bitstring = sign(sA_1,sk_18,(AUTHL,th1_18)) in
+                    {371}out(c, sg_18);
+                    {368}let ks_18: key = kdf(ss_18,th1_18) in
+                    {373}event ServerFinishedSent(hello_1,sh_18,ks_18);
+                    {372}let th2_18: bitstring = h((th1_18,sg_18)) in
+                    {374}out(c, mac(finS(ks_18),th2_18))
+                )
+                else
+                    {375}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sB_1) = TRUE))) then
+                    {376}event ServerSelects(hello_1,kA_1,sB_1,pver_1);
+                    {377}new ns_19: nonce;
+                    {378}let sh_19: bitstring = (kA_1,sB_1,pver_1,phash_1,ns_19) in
+                    {379}out(c, sh_19);
+                    {380}new ksk_19: kemsk;
+                    {381}let pkS_19: kempk = kpk(kA_1,ksk_19) in
+                    {382}out(c, pkS_19);
+                    {383}in(c, ct_19: bitstring);
+                    {384}let ss_19: bitstring = kdec(kA_1,ksk_19,ct_19) in
+                    {387}let sk_19: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                    {385}let th1_19: bitstring = h((hello_1,sh_19,pkS_19,ct_19)) in
+                    {388}let sg_19: bitstring = sign(sB_1,sk_19,(AUTHL,th1_19)) in
+                    {389}out(c, sg_19);
+                    {386}let ks_19: key = kdf(ss_19,th1_19) in
+                    {391}event ServerFinishedSent(hello_1,sh_19,ks_19);
+                    {390}let th2_19: bitstring = h((th1_19,sg_19)) in
+                    {392}out(c, mac(finS(ks_19),th2_19))
+    )
+    else
+        {393}if ((isClassical(kB_1) = FALSE) && ((meets_floor(lvl(kB_1),pfloor_1) = TRUE) && (meets_floor(lvl(kB_1),cmin_1) = TRUE))) then
+        (
+            {394}if ((isClassical(sA_1) = FALSE) && ((meets_floor(lvl(sA_1),pfloor_1) = TRUE) && (meets_floor(lvl(sA_1),cmin_1) = TRUE))) then
+            (
+                {395}event ServerSelects(hello_1,kB_1,sA_1,pver_1);
+                {396}new ns_20: nonce;
+                {397}let sh_20: bitstring = (kB_1,sA_1,pver_1,phash_1,ns_20) in
+                {398}out(c, sh_20);
+                {399}new ksk_20: kemsk;
+                {400}let pkS_20: kempk = kpk(kB_1,ksk_20) in
+                {401}out(c, pkS_20);
+                {402}in(c, ct_20: bitstring);
+                {403}let ss_20: bitstring = kdec(kB_1,ksk_20,ct_20) in
+                {406}let sk_20: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                {404}let th1_20: bitstring = h((hello_1,sh_20,pkS_20,ct_20)) in
+                {407}let sg_20: bitstring = sign(sA_1,sk_20,(AUTHL,th1_20)) in
+                {408}out(c, sg_20);
+                {405}let ks_20: key = kdf(ss_20,th1_20) in
+                {410}event ServerFinishedSent(hello_1,sh_20,ks_20);
+                {409}let th2_20: bitstring = h((th1_20,sg_20)) in
+                {411}out(c, mac(finS(ks_20),th2_20))
+            )
+            else
+                {412}if ((isClassical(sB_1) = FALSE) && ((meets_floor(lvl(sB_1),pfloor_1) = TRUE) && (meets_floor(lvl(sB_1),cmin_1) = TRUE))) then
+                (
+                    {413}event ServerSelects(hello_1,kB_1,sB_1,pver_1);
+                    {414}new ns_21: nonce;
+                    {415}let sh_21: bitstring = (kB_1,sB_1,pver_1,phash_1,ns_21) in
+                    {416}out(c, sh_21);
+                    {417}new ksk_21: kemsk;
+                    {418}let pkS_21: kempk = kpk(kB_1,ksk_21) in
+                    {419}out(c, pkS_21);
+                    {420}in(c, ct_21: bitstring);
+                    {421}let ss_21: bitstring = kdec(kB_1,ksk_21,ct_21) in
+                    {424}let sk_21: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                    {422}let th1_21: bitstring = h((hello_1,sh_21,pkS_21,ct_21)) in
+                    {425}let sg_21: bitstring = sign(sB_1,sk_21,(AUTHL,th1_21)) in
+                    {426}out(c, sg_21);
+                    {423}let ks_21: key = kdf(ss_21,th1_21) in
+                    {428}event ServerFinishedSent(hello_1,sh_21,ks_21);
+                    {427}let th2_21: bitstring = h((th1_21,sg_21)) in
+                    {429}out(c, mac(finS(ks_21),th2_21))
+                )
+                else
+                    {430}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sA_1) = TRUE))) then
+                    (
+                        {431}event ServerSelects(hello_1,kB_1,sA_1,pver_1);
+                        {432}new ns_22: nonce;
+                        {433}let sh_22: bitstring = (kB_1,sA_1,pver_1,phash_1,ns_22) in
+                        {434}out(c, sh_22);
+                        {435}new ksk_22: kemsk;
+                        {436}let pkS_22: kempk = kpk(kB_1,ksk_22) in
+                        {437}out(c, pkS_22);
+                        {438}in(c, ct_22: bitstring);
+                        {439}let ss_22: bitstring = kdec(kB_1,ksk_22,ct_22) in
+                        {442}let sk_22: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                        {440}let th1_22: bitstring = h((hello_1,sh_22,pkS_22,ct_22)) in
+                        {443}let sg_22: bitstring = sign(sA_1,sk_22,(AUTHL,th1_22)) in
+                        {444}out(c, sg_22);
+                        {441}let ks_22: key = kdf(ss_22,th1_22) in
+                        {446}event ServerFinishedSent(hello_1,sh_22,ks_22);
+                        {445}let th2_22: bitstring = h((th1_22,sg_22)) in
+                        {447}out(c, mac(finS(ks_22),th2_22))
+                    )
+                    else
+                        {448}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sB_1) = TRUE))) then
+                        {449}event ServerSelects(hello_1,kB_1,sB_1,pver_1);
+                        {450}new ns_23: nonce;
+                        {451}let sh_23: bitstring = (kB_1,sB_1,pver_1,phash_1,ns_23) in
+                        {452}out(c, sh_23);
+                        {453}new ksk_23: kemsk;
+                        {454}let pkS_23: kempk = kpk(kB_1,ksk_23) in
+                        {455}out(c, pkS_23);
+                        {456}in(c, ct_23: bitstring);
+                        {457}let ss_23: bitstring = kdec(kB_1,ksk_23,ct_23) in
+                        {460}let sk_23: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                        {458}let th1_23: bitstring = h((hello_1,sh_23,pkS_23,ct_23)) in
+                        {461}let sg_23: bitstring = sign(sB_1,sk_23,(AUTHL,th1_23)) in
+                        {462}out(c, sg_23);
+                        {459}let ks_23: key = kdf(ss_23,th1_23) in
+                        {464}event ServerFinishedSent(hello_1,sh_23,ks_23);
+                        {463}let th2_23: bitstring = h((th1_23,sg_23)) in
+                        {465}out(c, mac(finS(ks_23),th2_23))
+        )
+        else
+            {466}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(kA_1) = TRUE))) then
+            (
+                {467}if ((isClassical(sA_1) = FALSE) && ((meets_floor(lvl(sA_1),pfloor_1) = TRUE) && (meets_floor(lvl(sA_1),cmin_1) = TRUE))) then
+                (
+                    {468}event ServerSelects(hello_1,kA_1,sA_1,pver_1);
+                    {469}new ns_24: nonce;
+                    {470}let sh_24: bitstring = (kA_1,sA_1,pver_1,phash_1,ns_24) in
+                    {471}out(c, sh_24);
+                    {472}new ksk_24: kemsk;
+                    {473}let pkS_24: kempk = kpk(kA_1,ksk_24) in
+                    {474}out(c, pkS_24);
+                    {475}in(c, ct_24: bitstring);
+                    {476}let ss_24: bitstring = kdec(kA_1,ksk_24,ct_24) in
+                    {479}let sk_24: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                    {477}let th1_24: bitstring = h((hello_1,sh_24,pkS_24,ct_24)) in
+                    {480}let sg_24: bitstring = sign(sA_1,sk_24,(AUTHL,th1_24)) in
+                    {481}out(c, sg_24);
+                    {478}let ks_24: key = kdf(ss_24,th1_24) in
+                    {483}event ServerFinishedSent(hello_1,sh_24,ks_24);
+                    {482}let th2_24: bitstring = h((th1_24,sg_24)) in
+                    {484}out(c, mac(finS(ks_24),th2_24))
+                )
+                else
+                    {485}if ((isClassical(sB_1) = FALSE) && ((meets_floor(lvl(sB_1),pfloor_1) = TRUE) && (meets_floor(lvl(sB_1),cmin_1) = TRUE))) then
+                    (
+                        {486}event ServerSelects(hello_1,kA_1,sB_1,pver_1);
+                        {487}new ns_25: nonce;
+                        {488}let sh_25: bitstring = (kA_1,sB_1,pver_1,phash_1,ns_25) in
+                        {489}out(c, sh_25);
+                        {490}new ksk_25: kemsk;
+                        {491}let pkS_25: kempk = kpk(kA_1,ksk_25) in
+                        {492}out(c, pkS_25);
+                        {493}in(c, ct_25: bitstring);
+                        {494}let ss_25: bitstring = kdec(kA_1,ksk_25,ct_25) in
+                        {497}let sk_25: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                        {495}let th1_25: bitstring = h((hello_1,sh_25,pkS_25,ct_25)) in
+                        {498}let sg_25: bitstring = sign(sB_1,sk_25,(AUTHL,th1_25)) in
+                        {499}out(c, sg_25);
+                        {496}let ks_25: key = kdf(ss_25,th1_25) in
+                        {501}event ServerFinishedSent(hello_1,sh_25,ks_25);
+                        {500}let th2_25: bitstring = h((th1_25,sg_25)) in
+                        {502}out(c, mac(finS(ks_25),th2_25))
+                    )
+                    else
+                        {503}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sA_1) = TRUE))) then
+                        (
+                            {504}event ServerSelects(hello_1,kA_1,sA_1,pver_1);
+                            {505}new ns_26: nonce;
+                            {506}let sh_26: bitstring = (kA_1,sA_1,pver_1,phash_1,ns_26) in
+                            {507}out(c, sh_26);
+                            {508}new ksk_26: kemsk;
+                            {509}let pkS_26: kempk = kpk(kA_1,ksk_26) in
+                            {510}out(c, pkS_26);
+                            {511}in(c, ct_26: bitstring);
+                            {512}let ss_26: bitstring = kdec(kA_1,ksk_26,ct_26) in
+                            {515}let sk_26: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                            {513}let th1_26: bitstring = h((hello_1,sh_26,pkS_26,ct_26)) in
+                            {516}let sg_26: bitstring = sign(sA_1,sk_26,(AUTHL,th1_26)) in
+                            {517}out(c, sg_26);
+                            {514}let ks_26: key = kdf(ss_26,th1_26) in
+                            {519}event ServerFinishedSent(hello_1,sh_26,ks_26);
+                            {518}let th2_26: bitstring = h((th1_26,sg_26)) in
+                            {520}out(c, mac(finS(ks_26),th2_26))
+                        )
+                        else
+                            {521}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sB_1) = TRUE))) then
+                            {522}event ServerSelects(hello_1,kA_1,sB_1,pver_1);
+                            {523}new ns_27: nonce;
+                            {524}let sh_27: bitstring = (kA_1,sB_1,pver_1,phash_1,ns_27) in
+                            {525}out(c, sh_27);
+                            {526}new ksk_27: kemsk;
+                            {527}let pkS_27: kempk = kpk(kA_1,ksk_27) in
+                            {528}out(c, pkS_27);
+                            {529}in(c, ct_27: bitstring);
+                            {530}let ss_27: bitstring = kdec(kA_1,ksk_27,ct_27) in
+                            {533}let sk_27: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                            {531}let th1_27: bitstring = h((hello_1,sh_27,pkS_27,ct_27)) in
+                            {534}let sg_27: bitstring = sign(sB_1,sk_27,(AUTHL,th1_27)) in
+                            {535}out(c, sg_27);
+                            {532}let ks_27: key = kdf(ss_27,th1_27) in
+                            {537}event ServerFinishedSent(hello_1,sh_27,ks_27);
+                            {536}let th2_27: bitstring = h((th1_27,sg_27)) in
+                            {538}out(c, mac(finS(ks_27),th2_27))
+            )
+            else
+                {539}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(kB_1) = TRUE))) then
+                {540}if ((isClassical(sA_1) = FALSE) && ((meets_floor(lvl(sA_1),pfloor_1) = TRUE) && (meets_floor(lvl(sA_1),cmin_1) = TRUE))) then
+                (
+                    {541}event ServerSelects(hello_1,kB_1,sA_1,pver_1);
+                    {542}new ns_28: nonce;
+                    {543}let sh_28: bitstring = (kB_1,sA_1,pver_1,phash_1,ns_28) in
+                    {544}out(c, sh_28);
+                    {545}new ksk_28: kemsk;
+                    {546}let pkS_28: kempk = kpk(kB_1,ksk_28) in
+                    {547}out(c, pkS_28);
+                    {548}in(c, ct_28: bitstring);
+                    {549}let ss_28: bitstring = kdec(kB_1,ksk_28,ct_28) in
+                    {552}let sk_28: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                    {550}let th1_28: bitstring = h((hello_1,sh_28,pkS_28,ct_28)) in
+                    {553}let sg_28: bitstring = sign(sA_1,sk_28,(AUTHL,th1_28)) in
+                    {554}out(c, sg_28);
+                    {551}let ks_28: key = kdf(ss_28,th1_28) in
+                    {556}event ServerFinishedSent(hello_1,sh_28,ks_28);
+                    {555}let th2_28: bitstring = h((th1_28,sg_28)) in
+                    {557}out(c, mac(finS(ks_28),th2_28))
+                )
+                else
+                    {558}if ((isClassical(sB_1) = FALSE) && ((meets_floor(lvl(sB_1),pfloor_1) = TRUE) && (meets_floor(lvl(sB_1),cmin_1) = TRUE))) then
+                    (
+                        {559}event ServerSelects(hello_1,kB_1,sB_1,pver_1);
+                        {560}new ns_29: nonce;
+                        {561}let sh_29: bitstring = (kB_1,sB_1,pver_1,phash_1,ns_29) in
+                        {562}out(c, sh_29);
+                        {563}new ksk_29: kemsk;
+                        {564}let pkS_29: kempk = kpk(kB_1,ksk_29) in
+                        {565}out(c, pkS_29);
+                        {566}in(c, ct_29: bitstring);
+                        {567}let ss_29: bitstring = kdec(kB_1,ksk_29,ct_29) in
+                        {570}let sk_29: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                        {568}let th1_29: bitstring = h((hello_1,sh_29,pkS_29,ct_29)) in
+                        {571}let sg_29: bitstring = sign(sB_1,sk_29,(AUTHL,th1_29)) in
+                        {572}out(c, sg_29);
+                        {569}let ks_29: key = kdf(ss_29,th1_29) in
+                        {574}event ServerFinishedSent(hello_1,sh_29,ks_29);
+                        {573}let th2_29: bitstring = h((th1_29,sg_29)) in
+                        {575}out(c, mac(finS(ks_29),th2_29))
+                    )
+                    else
+                        {576}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sA_1) = TRUE))) then
+                        (
+                            {577}event ServerSelects(hello_1,kB_1,sA_1,pver_1);
+                            {578}new ns_30: nonce;
+                            {579}let sh_30: bitstring = (kB_1,sA_1,pver_1,phash_1,ns_30) in
+                            {580}out(c, sh_30);
+                            {581}new ksk_30: kemsk;
+                            {582}let pkS_30: kempk = kpk(kB_1,ksk_30) in
+                            {583}out(c, pkS_30);
+                            {584}in(c, ct_30: bitstring);
+                            {585}let ss_30: bitstring = kdec(kB_1,ksk_30,ct_30) in
+                            {588}let sk_30: skey = pickS(sA_1,sk65_2,sk87_2,skED_2) in
+                            {586}let th1_30: bitstring = h((hello_1,sh_30,pkS_30,ct_30)) in
+                            {589}let sg_30: bitstring = sign(sA_1,sk_30,(AUTHL,th1_30)) in
+                            {590}out(c, sg_30);
+                            {587}let ks_30: key = kdf(ss_30,th1_30) in
+                            {592}event ServerFinishedSent(hello_1,sh_30,ks_30);
+                            {591}let th2_30: bitstring = h((th1_30,sg_30)) in
+                            {593}out(c, mac(finS(ks_30),th2_30))
+                        )
+                        else
+                            {594}if ((fallback_1 = TRUE) && ((cmin_1 = LEVEL0) && (isClassical(sB_1) = TRUE))) then
+                            {595}event ServerSelects(hello_1,kB_1,sB_1,pver_1);
+                            {596}new ns_31: nonce;
+                            {597}let sh_31: bitstring = (kB_1,sB_1,pver_1,phash_1,ns_31) in
+                            {598}out(c, sh_31);
+                            {599}new ksk_31: kemsk;
+                            {600}let pkS_31: kempk = kpk(kB_1,ksk_31) in
+                            {601}out(c, pkS_31);
+                            {602}in(c, ct_31: bitstring);
+                            {603}let ss_31: bitstring = kdec(kB_1,ksk_31,ct_31) in
+                            {606}let sk_31: skey = pickS(sB_1,sk65_2,sk87_2,skED_2) in
+                            {604}let th1_31: bitstring = h((hello_1,sh_31,pkS_31,ct_31)) in
+                            {607}let sg_31: bitstring = sign(sB_1,sk_31,(AUTHL,th1_31)) in
+                            {608}out(c, sg_31);
+                            {605}let ks_31: key = kdf(ss_31,th1_31) in
+                            {610}event ServerFinishedSent(hello_1,sh_31,ks_31);
+                            {609}let th2_31: bitstring = h((th1_31,sg_31)) in
+                            {611}out(c, mac(finS(ks_31),th2_31))
+) | (
+    {612}!
+    {619}new nc_2: nonce;
+    {617}let sB_2: alg = ED25519 in
+    {616}let sA_2: alg = MLDSA65 in
+    {615}let kB_2: alg = X25519K in
+    {614}let kA_2: alg = HYBRID768 in
+    {613}let cmin_2: seclevel = LEVEL3 in
+    {620}let hello_2: bitstring = (kA_2,kB_2,sA_2,sB_2,cmin_2,nc_2) in
+    {621}event ClientOffers(hello_2);
+    {622}out(c, hello_2);
+    {623}in(c, sh_32: bitstring);
+    {624}let (k: alg,s: alg,v: bitstring,ph: bitstring,ns_32: nonce) = sh_32 in
+    {625}if (((k = kA_2) || (k = kB_2)) && ((s = sA_2) || (s = sB_2))) then
+    {626}in(c, pkS_32: kempk);
+    {627}new r: coins;
+    {628}let ct_32: bitstring = kct(k,pkS_32,r) in
+    {630}out(c, ct_32);
+    {633}in(c, sg_32: bitstring);
+    {634}let spkS: pkey = pickP(s,pk65,pk87,pkED) in
+    {631}let th1_32: bitstring = h((hello_2,sh_32,pkS_32,ct_32)) in
+    {635}if (verify(s,spkS,(AUTHL,th1_32),sg_32) = TRUE) then
+    {637}in(c, sf: bitstring);
+    {636}let th2_32: bitstring = h((th1_32,sg_32)) in
+    {629}let ss_32: bitstring = kss(k,pkS_32,r) in
+    {632}let ks_32: key = kdf(ss_32,th1_32) in
+    {638}if (sf = mac(finS(ks_32),th2_32)) then
+    {640}event ClientAccepts(cmin_2,hello_2,sh_32,ks_32);
+    {639}let th3: bitstring = h((th2_32,sf)) in
+    {641}out(c, mac(finC(ks_32),th3));
+    {618}let payload: bitstring = secretPQ in
+    {642}out(c, senc(payload,ks_32))
+) | (
+    {643}!
+    {650}new nc_3: nonce;
+    {648}let sB_3: alg = MLDSA65 in
+    {647}let sA_3: alg = MLDSA87 in
+    {646}let kB_3: alg = HYBRID768 in
+    {645}let kA_3: alg = MLKEM1024 in
+    {644}let cmin_3: seclevel = LEVEL3 in
+    {651}let hello_3: bitstring = (kA_3,kB_3,sA_3,sB_3,cmin_3,nc_3) in
+    {652}event ClientOffers(hello_3);
+    {653}out(c, hello_3);
+    {654}in(c, sh_33: bitstring);
+    {655}let (k_1: alg,s_1: alg,v_1: bitstring,ph_1: bitstring,ns_33: nonce) = sh_33 in
+    {656}if (((k_1 = kA_3) || (k_1 = kB_3)) && ((s_1 = sA_3) || (s_1 = sB_3))) then
+    {657}in(c, pkS_33: kempk);
+    {658}new r_1: coins;
+    {659}let ct_33: bitstring = kct(k_1,pkS_33,r_1) in
+    {661}out(c, ct_33);
+    {664}in(c, sg_33: bitstring);
+    {665}let spkS_1: pkey = pickP(s_1,pk65,pk87,pkED) in
+    {662}let th1_33: bitstring = h((hello_3,sh_33,pkS_33,ct_33)) in
+    {666}if (verify(s_1,spkS_1,(AUTHL,th1_33),sg_33) = TRUE) then
+    {668}in(c, sf_1: bitstring);
+    {667}let th2_33: bitstring = h((th1_33,sg_33)) in
+    {660}let ss_33: bitstring = kss(k_1,pkS_33,r_1) in
+    {663}let ks_33: key = kdf(ss_33,th1_33) in
+    {669}if (sf_1 = mac(finS(ks_33),th2_33)) then
+    {671}event ClientAccepts(cmin_3,hello_3,sh_33,ks_33);
+    {670}let th3_1: bitstring = h((th2_33,sf_1)) in
+    {672}out(c, mac(finC(ks_33),th3_1));
+    {649}let payload_1: bitstring = secretPQ in
+    {673}out(c, senc(payload_1,ks_33))
+) | (
+    {674}!
+    {681}new nc_4: nonce;
+    {679}let sB_4: alg = ED25519 in
+    {678}let sA_4: alg = ED25519 in
+    {677}let kB_4: alg = X25519K in
+    {676}let kA_4: alg = X25519K in
+    {675}let cmin_4: seclevel = LEVEL0 in
+    {682}let hello_4: bitstring = (kA_4,kB_4,sA_4,sB_4,cmin_4,nc_4) in
+    {683}event ClientOffers(hello_4);
+    {684}out(c, hello_4);
+    {685}in(c, sh_34: bitstring);
+    {686}let (k_2: alg,s_2: alg,v_2: bitstring,ph_2: bitstring,ns_34: nonce) = sh_34 in
+    {687}if (((k_2 = kA_4) || (k_2 = kB_4)) && ((s_2 = sA_4) || (s_2 = sB_4))) then
+    {688}in(c, pkS_34: kempk);
+    {689}new r_2: coins;
+    {690}let ct_34: bitstring = kct(k_2,pkS_34,r_2) in
+    {692}out(c, ct_34);
+    {695}in(c, sg_34: bitstring);
+    {696}let spkS_2: pkey = pickP(s_2,pk65,pk87,pkED) in
+    {693}let th1_34: bitstring = h((hello_4,sh_34,pkS_34,ct_34)) in
+    {697}if (verify(s_2,spkS_2,(AUTHL,th1_34),sg_34) = TRUE) then
+    {699}in(c, sf_2: bitstring);
+    {698}let th2_34: bitstring = h((th1_34,sg_34)) in
+    {691}let ss_34: bitstring = kss(k_2,pkS_34,r_2) in
+    {694}let ks_34: key = kdf(ss_34,th1_34) in
+    {700}if (sf_2 = mac(finS(ks_34),th2_34)) then
+    {702}event ClientAccepts(cmin_4,hello_4,sh_34,ks_34);
+    {701}let th3_2: bitstring = h((th2_34,sf_2)) in
+    {703}out(c, mac(finC(ks_34),th3_2));
+    {680}let payload_2: bitstring = PUBLICDATA in
+    {704}out(c, senc(payload_2,ks_34))
+) | (
+    {705}phase 1;
+    {706}out(c, (sk65,sk87,skED))
+)
+
+-- Query not event(ClientAccepts(LEVEL3,h1,sh_35,k_3)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 200 rules (131 with conclusion selected). Queue: 4900 rules.
+400 rules inserted. Base: 400 rules (263 with conclusion selected). Queue: 4768 rules.
+600 rules inserted. Base: 600 rules (397 with conclusion selected). Queue: 4634 rules.
+800 rules inserted. Base: 800 rules (529 with conclusion selected). Queue: 4502 rules.
+1000 rules inserted. Base: 1000 rules (663 with conclusion selected). Queue: 4368 rules.
+1200 rules inserted. Base: 1200 rules (795 with conclusion selected). Queue: 4236 rules.
+1400 rules inserted. Base: 1400 rules (931 with conclusion selected). Queue: 4100 rules.
+1600 rules inserted. Base: 1600 rules (1063 with conclusion selected). Queue: 3968 rules.
+1800 rules inserted. Base: 1800 rules (1195 with conclusion selected). Queue: 3836 rules.
+2000 rules inserted. Base: 2000 rules (1329 with conclusion selected). Queue: 3702 rules.
+2200 rules inserted. Base: 2200 rules (1463 with conclusion selected). Queue: 3568 rules.
+2400 rules inserted. Base: 2400 rules (1595 with conclusion selected). Queue: 3436 rules.
+2600 rules inserted. Base: 2600 rules (1731 with conclusion selected). Queue: 3300 rules.
+2800 rules inserted. Base: 2800 rules (1865 with conclusion selected). Queue: 3166 rules.
+3000 rules inserted. Base: 3000 rules (1997 with conclusion selected). Queue: 3034 rules.
+3200 rules inserted. Base: 3200 rules (2131 with conclusion selected). Queue: 2900 rules.
+3400 rules inserted. Base: 3400 rules (2263 with conclusion selected). Queue: 2768 rules.
+3600 rules inserted. Base: 3600 rules (2397 with conclusion selected). Queue: 2634 rules.
+3800 rules inserted. Base: 3800 rules (2529 with conclusion selected). Queue: 2502 rules.
+4000 rules inserted. Base: 4000 rules (2663 with conclusion selected). Queue: 2368 rules.
+4200 rules inserted. Base: 4200 rules (2797 with conclusion selected). Queue: 2234 rules.
+4400 rules inserted. Base: 4400 rules (2931 with conclusion selected). Queue: 2100 rules.
+4600 rules inserted. Base: 4600 rules (3063 with conclusion selected). Queue: 1968 rules.
+4800 rules inserted. Base: 4800 rules (3197 with conclusion selected). Queue: 1834 rules.
+5000 rules inserted. Base: 5000 rules (3331 with conclusion selected). Queue: 1700 rules.
+5200 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+5400 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+5600 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+5800 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6000 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6200 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6400 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6600 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6800 rules inserted. Base: 5086 rules (3370 with conclusion selected). Queue: 3982 rules.
+7000 rules inserted. Base: 5095 rules (3370 with conclusion selected). Queue: 3982 rules.
+7200 rules inserted. Base: 5098 rules (3370 with conclusion selected). Queue: 3982 rules.
+7400 rules inserted. Base: 5122 rules (3375 with conclusion selected). Queue: 7908 rules.
+7600 rules inserted. Base: 5222 rules (3475 with conclusion selected). Queue: 7708 rules.
+7800 rules inserted. Base: 5322 rules (3575 with conclusion selected). Queue: 7508 rules.
+8000 rules inserted. Base: 5422 rules (3675 with conclusion selected). Queue: 7308 rules.
+8200 rules inserted. Base: 5522 rules (3775 with conclusion selected). Queue: 7108 rules.
+8400 rules inserted. Base: 5622 rules (3875 with conclusion selected). Queue: 6908 rules.
+8600 rules inserted. Base: 5722 rules (3975 with conclusion selected). Queue: 6708 rules.
+8800 rules inserted. Base: 5822 rules (4075 with conclusion selected). Queue: 6508 rules.
+9000 rules inserted. Base: 5922 rules (4175 with conclusion selected). Queue: 6308 rules.
+9200 rules inserted. Base: 5981 rules (4231 with conclusion selected). Queue: 6111 rules.
+9400 rules inserted. Base: 6028 rules (4275 with conclusion selected). Queue: 5914 rules.
+9600 rules inserted. Base: 6078 rules (4322 with conclusion selected). Queue: 5717 rules.
+9800 rules inserted. Base: 6135 rules (4379 with conclusion selected). Queue: 5523 rules.
+10000 rules inserted. Base: 6182 rules (4423 with conclusion selected). Queue: 5326 rules.
+10200 rules inserted. Base: 6235 rules (4473 with conclusion selected). Queue: 5129 rules.
+10400 rules inserted. Base: 6295 rules (4530 with conclusion selected). Queue: 4932 rules.
+10600 rules inserted. Base: 6360 rules (4595 with conclusion selected). Queue: 4732 rules.
+10800 rules inserted. Base: 6413 rules (4648 with conclusion selected). Queue: 4532 rules.
+11000 rules inserted. Base: 6479 rules (4711 with conclusion selected). Queue: 4335 rules.
+11200 rules inserted. Base: 6537 rules (4769 with conclusion selected). Queue: 4138 rules.
+11400 rules inserted. Base: 6638 rules (4827 with conclusion selected). Queue: 3987 rules.
+11600 rules inserted. Base: 6838 rules (4827 with conclusion selected). Queue: 3987 rules.
+11800 rules inserted. Base: 7038 rules (4827 with conclusion selected). Queue: 3987 rules.
+12000 rules inserted. Base: 7238 rules (4827 with conclusion selected). Queue: 3987 rules.
+12200 rules inserted. Base: 7438 rules (4827 with conclusion selected). Queue: 3987 rules.
+12400 rules inserted. Base: 7638 rules (4827 with conclusion selected). Queue: 3987 rules.
+12600 rules inserted. Base: 7838 rules (4827 with conclusion selected). Queue: 3987 rules.
+12800 rules inserted. Base: 8038 rules (4827 with conclusion selected). Queue: 3987 rules.
+13000 rules inserted. Base: 8238 rules (4827 with conclusion selected). Queue: 3987 rules.
+13200 rules inserted. Base: 8438 rules (4827 with conclusion selected). Queue: 3987 rules.
+13400 rules inserted. Base: 8637 rules (4827 with conclusion selected). Queue: 3986 rules.
+13600 rules inserted. Base: 8836 rules (4827 with conclusion selected). Queue: 3985 rules.
+13800 rules inserted. Base: 9036 rules (4827 with conclusion selected). Queue: 3985 rules.
+14000 rules inserted. Base: 9235 rules (4827 with conclusion selected). Queue: 3984 rules.
+14200 rules inserted. Base: 9434 rules (4827 with conclusion selected). Queue: 3983 rules.
+14400 rules inserted. Base: 9634 rules (4827 with conclusion selected). Queue: 3983 rules.
+14600 rules inserted. Base: 9833 rules (4827 with conclusion selected). Queue: 3982 rules.
+14800 rules inserted. Base: 10033 rules (4827 with conclusion selected). Queue: 3982 rules.
+15000 rules inserted. Base: 10233 rules (4827 with conclusion selected). Queue: 3982 rules.
+15200 rules inserted. Base: 10431 rules (4827 with conclusion selected). Queue: 3980 rules.
+15400 rules inserted. Base: 10614 rules (4827 with conclusion selected). Queue: 3928 rules.
+15600 rules inserted. Base: 10814 rules (4827 with conclusion selected). Queue: 3728 rules.
+15800 rules inserted. Base: 11014 rules (4827 with conclusion selected). Queue: 3528 rules.
+16000 rules inserted. Base: 11214 rules (4827 with conclusion selected). Queue: 3328 rules.
+16200 rules inserted. Base: 11414 rules (4827 with conclusion selected). Queue: 3128 rules.
+16400 rules inserted. Base: 11614 rules (4827 with conclusion selected). Queue: 2928 rules.
+16600 rules inserted. Base: 11814 rules (4827 with conclusion selected). Queue: 2728 rules.
+16800 rules inserted. Base: 12014 rules (4827 with conclusion selected). Queue: 2528 rules.
+17000 rules inserted. Base: 12214 rules (4827 with conclusion selected). Queue: 2328 rules.
+17200 rules inserted. Base: 12414 rules (4827 with conclusion selected). Queue: 2128 rules.
+17400 rules inserted. Base: 12614 rules (4827 with conclusion selected). Queue: 1928 rules.
+17600 rules inserted. Base: 12814 rules (4827 with conclusion selected). Queue: 1728 rules.
+17800 rules inserted. Base: 13014 rules (4827 with conclusion selected). Queue: 1528 rules.
+18000 rules inserted. Base: 13214 rules (4827 with conclusion selected). Queue: 1328 rules.
+18200 rules inserted. Base: 13414 rules (4827 with conclusion selected). Queue: 1128 rules.
+18400 rules inserted. Base: 13614 rules (4827 with conclusion selected). Queue: 928 rules.
+18600 rules inserted. Base: 13814 rules (4827 with conclusion selected). Queue: 728 rules.
+18800 rules inserted. Base: 14014 rules (4827 with conclusion selected). Queue: 528 rules.
+19000 rules inserted. Base: 14214 rules (4827 with conclusion selected). Queue: 328 rules.
+19200 rules inserted. Base: 14414 rules (4827 with conclusion selected). Queue: 128 rules.
+19400 rules inserted. Base: 14575 rules (4827 with conclusion selected). Queue: 63 rules.
+19600 rules inserted. Base: 14687 rules (4842 with conclusion selected). Queue: 25 rules.
+Starting query not event(ClientAccepts(LEVEL3,h1,sh_35,k_3))
+goal reachable: event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))))
+Abbreviations:
+nc_5 = nc_2[!1 = @sid]
+ns_35 = ns_16[hello_1 = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk_16[hello_1 = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r[pkS_32 = kpk(HYBRID768,ksk_32),sh_32 = (HYBRID768,MLDSA65,V1,PH1,ns_35),!1 = @sid]
+
+Derivation:
+Abbreviations:
+nc_5 = nc_2[!1 = @sid]
+ns_35 = ns_16[hello_1 = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk_16[hello_1 = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r[pkS_32 = kpk(HYBRID768,ksk_32),sh_32 = (HYBRID768,MLDSA65,V1,PH1,ns_35),!1 = @sid]
+
+1. The message (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5) may be sent to the attacker at output {622}.
+attacker((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5)).
+
+2. By 1, the attacker may know (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5).
+Using the function 6-proj-6-tuple the attacker may obtain nc_5.
+attacker(nc_5).
+
+3. Using the function LEVEL3 the attacker may obtain LEVEL3.
+attacker(LEVEL3).
+
+4. Using the function ED25519 the attacker may obtain ED25519.
+attacker(ED25519).
+
+5. Using the function MLDSA65 the attacker may obtain MLDSA65.
+attacker(MLDSA65).
+
+6. Using the function X25519K the attacker may obtain X25519K.
+attacker(X25519K).
+
+7. Using the function HYBRID768 the attacker may obtain HYBRID768.
+attacker(HYBRID768).
+
+8. By 7, the attacker may know HYBRID768.
+By 6, the attacker may know X25519K.
+By 5, the attacker may know MLDSA65.
+By 4, the attacker may know ED25519.
+By 3, the attacker may know LEVEL3.
+By 2, the attacker may know nc_5.
+Using the function 6-tuple the attacker may obtain (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5).
+attacker((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5)).
+
+9. The message (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5) that the attacker may have by 8 may be received at input {318}.
+So the message (HYBRID768,MLDSA65,V1,PH1,ns_35) may be sent to the attacker at output {325}.
+attacker((HYBRID768,MLDSA65,V1,PH1,ns_35)).
+
+10. By 9, the attacker may know (HYBRID768,MLDSA65,V1,PH1,ns_35).
+Using the function 5-proj-5-tuple the attacker may obtain ns_35.
+attacker(ns_35).
+
+11. Using the function PH1 the attacker may obtain PH1.
+attacker(PH1).
+
+12. Using the function V1 the attacker may obtain V1.
+attacker(V1).
+
+13. By 7, the attacker may know HYBRID768.
+By 5, the attacker may know MLDSA65.
+By 12, the attacker may know V1.
+By 11, the attacker may know PH1.
+By 10, the attacker may know ns_35.
+Using the function 5-tuple the attacker may obtain (HYBRID768,MLDSA65,V1,PH1,ns_35).
+attacker((HYBRID768,MLDSA65,V1,PH1,ns_35)).
+
+14. The message (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5) that the attacker may have by 8 may be received at input {318}.
+So the message kpk(HYBRID768,ksk_32) may be sent to the attacker at output {328}.
+attacker(kpk(HYBRID768,ksk_32)).
+
+15. The message (HYBRID768,MLDSA65,V1,PH1,ns_35) that the attacker may have by 13 may be received at input {623}.
+The message kpk(HYBRID768,ksk_32) that the attacker may have by 14 may be received at input {626}.
+So the message kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3) may be sent to the attacker at output {630}.
+attacker(kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3)).
+
+16. The message (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5) that the attacker may have by 8 may be received at input {318}.
+The message kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3) that the attacker may have by 15 may be received at input {329}.
+So the message sign(MLDSA65,sk65[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))) may be sent to the attacker at output {335}.
+attacker(sign(MLDSA65,sk65[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3)))))).
+
+17. The message (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5) that the attacker may have by 8 may be received at input {318}.
+The message kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3) that the attacker may have by 15 may be received at input {329}.
+So the message mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))),sign(MLDSA65,sk65[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3)))))))) may be sent to the attacker at output {338}.
+attacker(mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))),sign(MLDSA65,sk65[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))))))).
+
+18. The message (HYBRID768,MLDSA65,V1,PH1,ns_35) that the attacker may have by 13 may be received at input {623}.
+The message kpk(HYBRID768,ksk_32) that the attacker may have by 14 may be received at input {626}.
+The message sign(MLDSA65,sk65[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))) that the attacker may have by 16 may be received at input {633}.
+The message mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))),sign(MLDSA65,sk65[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3)))))))) that the attacker may have by 17 may be received at input {637}.
+So event ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))) may be executed at {640}.
+event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3)))))).
+
+19. By 18, event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3)))))).
+The goal is reached, represented in the following fact:
+event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3)))))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new sk65: skey creating sk65_3 at {1}
+
+new sk87: skey creating sk87_3 at {2}
+
+new skED: skey creating skED_3 at {3}
+
+out(c, (~M,~M_1,~M_2)) with ~M = spk(MLDSA65,sk65_3), ~M_1 = spk(MLDSA87,sk87_3), ~M_2 = spk(ED25519,skED_3) at {7}
+
+new nc_2: nonce creating nc_6 at {619} in copy a
+
+event ClientOffers((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6)) at {621} in copy a
+
+out(c, (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3)) with ~M_3 = nc_6 at {622} in copy a
+
+in(c, (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3)) with ~M_3 = nc_6 at {318} in copy a_1
+
+event ServerSelects((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),HYBRID768,MLDSA65,V1) at {322} in copy a_1
+
+new ns_16: nonce creating ns_36 at {323} in copy a_1
+
+out(c, (HYBRID768,MLDSA65,V1,PH1,~M_4)) with ~M_4 = ns_36 at {325} in copy a_1
+
+new ksk_16: kemsk creating ksk_33 at {326} in copy a_1
+
+out(c, ~M_5) with ~M_5 = kpk(HYBRID768,ksk_33) at {328} in copy a_1
+
+in(c, (HYBRID768,MLDSA65,V1,PH1,~M_4)) with ~M_4 = ns_36 at {623} in copy a
+
+in(c, ~M_5) with ~M_5 = kpk(HYBRID768,ksk_33) at {626} in copy a
+
+new r: coins creating r_4 at {627} in copy a
+
+out(c, ~M_6) with ~M_6 = kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4) at {630} in copy a
+
+in(c, ~M_6) with ~M_6 = kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4) at {329} in copy a_1
+
+out(c, ~M_7) with ~M_7 = sign(MLDSA65,sk65_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))) at {335} in copy a_1
+
+event ServerFinishedSent((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_33),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))) at {337} in copy a_1
+
+out(c, ~M_8) with ~M_8 = mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,ksk_33),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))),sign(MLDSA65,sk65_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4)))))))) at {338} in copy a_1
+
+in(c, ~M_7) with ~M_7 = sign(MLDSA65,sk65_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))) at {633} in copy a
+
+in(c, ~M_8) with ~M_8 = mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,ksk_33),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))),sign(MLDSA65,sk65_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4)))))))) at {637} in copy a
+
+event ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_33),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))) at {640} in copy a (goal)
+
+The event ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_33),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))) is executed at {640} in copy a.
+A trace has been found.
+RESULT not event(ClientAccepts(LEVEL3,h1,sh_35,k_3)) is false.
+-- Query inj-event(ClientAccepts(LEVEL3,h1,sh_35,k_3)) ==> inj-event(ServerFinishedSent(h1,sh_35,k_3)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 200 rules (131 with conclusion selected). Queue: 4900 rules.
+400 rules inserted. Base: 400 rules (263 with conclusion selected). Queue: 4768 rules.
+600 rules inserted. Base: 600 rules (397 with conclusion selected). Queue: 4634 rules.
+800 rules inserted. Base: 800 rules (529 with conclusion selected). Queue: 4502 rules.
+1000 rules inserted. Base: 1000 rules (663 with conclusion selected). Queue: 4368 rules.
+1200 rules inserted. Base: 1200 rules (795 with conclusion selected). Queue: 4236 rules.
+1400 rules inserted. Base: 1400 rules (931 with conclusion selected). Queue: 4100 rules.
+1600 rules inserted. Base: 1600 rules (1063 with conclusion selected). Queue: 3968 rules.
+1800 rules inserted. Base: 1800 rules (1195 with conclusion selected). Queue: 3836 rules.
+2000 rules inserted. Base: 2000 rules (1329 with conclusion selected). Queue: 3702 rules.
+2200 rules inserted. Base: 2200 rules (1463 with conclusion selected). Queue: 3568 rules.
+2400 rules inserted. Base: 2400 rules (1595 with conclusion selected). Queue: 3436 rules.
+2600 rules inserted. Base: 2600 rules (1731 with conclusion selected). Queue: 3300 rules.
+2800 rules inserted. Base: 2800 rules (1865 with conclusion selected). Queue: 3166 rules.
+3000 rules inserted. Base: 3000 rules (1997 with conclusion selected). Queue: 3034 rules.
+3200 rules inserted. Base: 3200 rules (2131 with conclusion selected). Queue: 2900 rules.
+3400 rules inserted. Base: 3400 rules (2263 with conclusion selected). Queue: 2768 rules.
+3600 rules inserted. Base: 3600 rules (2397 with conclusion selected). Queue: 2634 rules.
+3800 rules inserted. Base: 3800 rules (2529 with conclusion selected). Queue: 2502 rules.
+4000 rules inserted. Base: 4000 rules (2663 with conclusion selected). Queue: 2368 rules.
+4200 rules inserted. Base: 4200 rules (2797 with conclusion selected). Queue: 2234 rules.
+4400 rules inserted. Base: 4400 rules (2931 with conclusion selected). Queue: 2100 rules.
+4600 rules inserted. Base: 4600 rules (3063 with conclusion selected). Queue: 1968 rules.
+4800 rules inserted. Base: 4800 rules (3197 with conclusion selected). Queue: 1834 rules.
+5000 rules inserted. Base: 5000 rules (3331 with conclusion selected). Queue: 1700 rules.
+5200 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+5400 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+5600 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+5800 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6000 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6200 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6400 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6600 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6800 rules inserted. Base: 5086 rules (3370 with conclusion selected). Queue: 3982 rules.
+7000 rules inserted. Base: 5095 rules (3370 with conclusion selected). Queue: 3982 rules.
+7200 rules inserted. Base: 5098 rules (3370 with conclusion selected). Queue: 3982 rules.
+7400 rules inserted. Base: 5122 rules (3375 with conclusion selected). Queue: 7908 rules.
+7600 rules inserted. Base: 5222 rules (3475 with conclusion selected). Queue: 7708 rules.
+7800 rules inserted. Base: 5322 rules (3575 with conclusion selected). Queue: 7508 rules.
+8000 rules inserted. Base: 5422 rules (3675 with conclusion selected). Queue: 7308 rules.
+8200 rules inserted. Base: 5522 rules (3775 with conclusion selected). Queue: 7108 rules.
+8400 rules inserted. Base: 5622 rules (3875 with conclusion selected). Queue: 6908 rules.
+8600 rules inserted. Base: 5722 rules (3975 with conclusion selected). Queue: 6708 rules.
+8800 rules inserted. Base: 5822 rules (4075 with conclusion selected). Queue: 6508 rules.
+9000 rules inserted. Base: 5922 rules (4175 with conclusion selected). Queue: 6308 rules.
+9200 rules inserted. Base: 5981 rules (4231 with conclusion selected). Queue: 6111 rules.
+9400 rules inserted. Base: 6028 rules (4275 with conclusion selected). Queue: 5914 rules.
+9600 rules inserted. Base: 6078 rules (4322 with conclusion selected). Queue: 5717 rules.
+9800 rules inserted. Base: 6135 rules (4379 with conclusion selected). Queue: 5523 rules.
+10000 rules inserted. Base: 6182 rules (4423 with conclusion selected). Queue: 5326 rules.
+10200 rules inserted. Base: 6235 rules (4473 with conclusion selected). Queue: 5129 rules.
+10400 rules inserted. Base: 6295 rules (4530 with conclusion selected). Queue: 4932 rules.
+10600 rules inserted. Base: 6360 rules (4595 with conclusion selected). Queue: 4732 rules.
+10800 rules inserted. Base: 6413 rules (4648 with conclusion selected). Queue: 4532 rules.
+11000 rules inserted. Base: 6479 rules (4711 with conclusion selected). Queue: 4335 rules.
+11200 rules inserted. Base: 6537 rules (4769 with conclusion selected). Queue: 4138 rules.
+11400 rules inserted. Base: 6638 rules (4827 with conclusion selected). Queue: 3987 rules.
+11600 rules inserted. Base: 6838 rules (4827 with conclusion selected). Queue: 3987 rules.
+11800 rules inserted. Base: 7038 rules (4827 with conclusion selected). Queue: 3987 rules.
+12000 rules inserted. Base: 7238 rules (4827 with conclusion selected). Queue: 3987 rules.
+12200 rules inserted. Base: 7438 rules (4827 with conclusion selected). Queue: 3987 rules.
+12400 rules inserted. Base: 7638 rules (4827 with conclusion selected). Queue: 3987 rules.
+12600 rules inserted. Base: 7838 rules (4827 with conclusion selected). Queue: 3987 rules.
+12800 rules inserted. Base: 8038 rules (4827 with conclusion selected). Queue: 3987 rules.
+13000 rules inserted. Base: 8238 rules (4827 with conclusion selected). Queue: 3987 rules.
+13200 rules inserted. Base: 8438 rules (4827 with conclusion selected). Queue: 3987 rules.
+13400 rules inserted. Base: 8637 rules (4827 with conclusion selected). Queue: 3986 rules.
+13600 rules inserted. Base: 8836 rules (4827 with conclusion selected). Queue: 3985 rules.
+13800 rules inserted. Base: 9036 rules (4827 with conclusion selected). Queue: 3985 rules.
+14000 rules inserted. Base: 9235 rules (4827 with conclusion selected). Queue: 3984 rules.
+14200 rules inserted. Base: 9434 rules (4827 with conclusion selected). Queue: 3983 rules.
+14400 rules inserted. Base: 9634 rules (4827 with conclusion selected). Queue: 3983 rules.
+14600 rules inserted. Base: 9833 rules (4827 with conclusion selected). Queue: 3982 rules.
+14800 rules inserted. Base: 10033 rules (4827 with conclusion selected). Queue: 3982 rules.
+15000 rules inserted. Base: 10233 rules (4827 with conclusion selected). Queue: 3982 rules.
+15200 rules inserted. Base: 10431 rules (4827 with conclusion selected). Queue: 3980 rules.
+15400 rules inserted. Base: 10614 rules (4827 with conclusion selected). Queue: 3928 rules.
+15600 rules inserted. Base: 10814 rules (4827 with conclusion selected). Queue: 3728 rules.
+15800 rules inserted. Base: 11014 rules (4827 with conclusion selected). Queue: 3528 rules.
+16000 rules inserted. Base: 11214 rules (4827 with conclusion selected). Queue: 3328 rules.
+16200 rules inserted. Base: 11414 rules (4827 with conclusion selected). Queue: 3128 rules.
+16400 rules inserted. Base: 11614 rules (4827 with conclusion selected). Queue: 2928 rules.
+16600 rules inserted. Base: 11814 rules (4827 with conclusion selected). Queue: 2728 rules.
+16800 rules inserted. Base: 12014 rules (4827 with conclusion selected). Queue: 2528 rules.
+17000 rules inserted. Base: 12214 rules (4827 with conclusion selected). Queue: 2328 rules.
+17200 rules inserted. Base: 12414 rules (4827 with conclusion selected). Queue: 2128 rules.
+17400 rules inserted. Base: 12614 rules (4827 with conclusion selected). Queue: 1928 rules.
+17600 rules inserted. Base: 12814 rules (4827 with conclusion selected). Queue: 1728 rules.
+17800 rules inserted. Base: 13014 rules (4827 with conclusion selected). Queue: 1528 rules.
+18000 rules inserted. Base: 13214 rules (4827 with conclusion selected). Queue: 1328 rules.
+18200 rules inserted. Base: 13414 rules (4827 with conclusion selected). Queue: 1128 rules.
+18400 rules inserted. Base: 13614 rules (4827 with conclusion selected). Queue: 928 rules.
+18600 rules inserted. Base: 13814 rules (4827 with conclusion selected). Queue: 728 rules.
+18800 rules inserted. Base: 14014 rules (4827 with conclusion selected). Queue: 528 rules.
+19000 rules inserted. Base: 14214 rules (4827 with conclusion selected). Queue: 328 rules.
+19200 rules inserted. Base: 14414 rules (4827 with conclusion selected). Queue: 128 rules.
+19400 rules inserted. Base: 14578 rules (4827 with conclusion selected). Queue: 66 rules.
+19600 rules inserted. Base: 14658 rules (4842 with conclusion selected). Queue: 68 rules.
+Starting query inj-event(ClientAccepts(LEVEL3,h1,sh_35,k_3)) ==> inj-event(ServerFinishedSent(h1,sh_35,k_3))
+goal reachable: b-inj-event(ServerFinishedSent((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))),@occ337_1) -> inj-event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))),@occ640_1)
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+nc_5 = nc_2[!1 = @sid]
+ns_35 = ns_16[hello_1 = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk_16[hello_1 = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r[pkS_32 = kpk(HYBRID768,ksk_32),sh_32 = (HYBRID768,MLDSA65,V1,PH1,ns_35),!1 = @sid]
+@occ640_1 = @occ640[sf = mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))),sign(MLDSA65,sk65[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3)))))))),sg_32 = sign(MLDSA65,sk65[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))),pkS_32 = kpk(HYBRID768,ksk_32),sh_32 = (HYBRID768,MLDSA65,V1,PH1,ns_35),!1 = @sid]
+@occ337_1 = @occ337[ct_16 = kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3),hello_1 = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+goal reachable: b-inj-event(ServerFinishedSent((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V2,PH2,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V2,PH2,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))),@occ35_1) -> inj-event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V2,PH2,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V2,PH2,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))),@occ640_1)
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+nc_5 = nc_2[!1 = @sid]
+ns_35 = ns[hello = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk[hello = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r[pkS_32 = kpk(HYBRID768,ksk_32),sh_32 = (HYBRID768,MLDSA65,V2,PH2,ns_35),!1 = @sid]
+@occ640_1 = @occ640[sf = mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V2,PH2,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V2,PH2,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))),sign(MLDSA65,sk65[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V2,PH2,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3)))))))),sg_32 = sign(MLDSA65,sk65[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V2,PH2,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))),pkS_32 = kpk(HYBRID768,ksk_32),sh_32 = (HYBRID768,MLDSA65,V2,PH2,ns_35),!1 = @sid]
+@occ35_1 = @occ35[ct = kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3),hello = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+goal reachable: b-inj-event(ServerFinishedSent((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V1,PH1,ns_35),kdf(kss(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3),h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V1,PH1,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))))),@occ337_1) -> inj-event(ClientAccepts(LEVEL3,(MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V1,PH1,ns_35),kdf(kss(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3),h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V1,PH1,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))))),@occ671_1)
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+nc_5 = nc_3[!1 = @sid]
+ns_35 = ns_16[hello_1 = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk_16[hello_1 = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r_1[pkS_33 = kpk(MLKEM1024,ksk_32),sh_33 = (MLKEM1024,MLDSA87,V1,PH1,ns_35),!1 = @sid]
+@occ671_1 = @occ671[sf_1 = mac(finS(kdf(kss(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3),h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V1,PH1,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))))),h((h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V1,PH1,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))),sign(MLDSA87,sk87[],(AUTHL,h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V1,PH1,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3)))))))),sg_33 = sign(MLDSA87,sk87[],(AUTHL,h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V1,PH1,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))))),pkS_33 = kpk(MLKEM1024,ksk_32),sh_33 = (MLKEM1024,MLDSA87,V1,PH1,ns_35),!1 = @sid]
+@occ337_1 = @occ337[ct_16 = kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3),hello_1 = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+goal reachable: b-inj-event(ServerFinishedSent((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V2,PH2,ns_35),kdf(kss(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3),h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V2,PH2,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))))),@occ35_1) -> inj-event(ClientAccepts(LEVEL3,(MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V2,PH2,ns_35),kdf(kss(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3),h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V2,PH2,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))))),@occ671_1)
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+nc_5 = nc_3[!1 = @sid]
+ns_35 = ns[hello = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk[hello = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r_1[pkS_33 = kpk(MLKEM1024,ksk_32),sh_33 = (MLKEM1024,MLDSA87,V2,PH2,ns_35),!1 = @sid]
+@occ671_1 = @occ671[sf_1 = mac(finS(kdf(kss(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3),h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V2,PH2,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))))),h((h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V2,PH2,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))),sign(MLDSA87,sk87[],(AUTHL,h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V2,PH2,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3)))))))),sg_33 = sign(MLDSA87,sk87[],(AUTHL,h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V2,PH2,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))))),pkS_33 = kpk(MLKEM1024,ksk_32),sh_33 = (MLKEM1024,MLDSA87,V2,PH2,ns_35),!1 = @sid]
+@occ35_1 = @occ35[ct = kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3),hello = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+RESULT inj-event(ClientAccepts(LEVEL3,h1,sh_35,k_3)) ==> inj-event(ServerFinishedSent(h1,sh_35,k_3)) is true.
+-- Query event(ClientAccepts(LEVEL3,h1,(ka,sa,v_3,ph_3,ns_35),k_3)) ==> event(ServerSelects(h1,ka,sa,v_3)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 200 rules (131 with conclusion selected). Queue: 4900 rules.
+400 rules inserted. Base: 400 rules (263 with conclusion selected). Queue: 4768 rules.
+600 rules inserted. Base: 600 rules (397 with conclusion selected). Queue: 4634 rules.
+800 rules inserted. Base: 800 rules (529 with conclusion selected). Queue: 4502 rules.
+1000 rules inserted. Base: 1000 rules (663 with conclusion selected). Queue: 4368 rules.
+1200 rules inserted. Base: 1200 rules (795 with conclusion selected). Queue: 4236 rules.
+1400 rules inserted. Base: 1400 rules (931 with conclusion selected). Queue: 4100 rules.
+1600 rules inserted. Base: 1600 rules (1063 with conclusion selected). Queue: 3968 rules.
+1800 rules inserted. Base: 1800 rules (1195 with conclusion selected). Queue: 3836 rules.
+2000 rules inserted. Base: 2000 rules (1329 with conclusion selected). Queue: 3702 rules.
+2200 rules inserted. Base: 2200 rules (1463 with conclusion selected). Queue: 3568 rules.
+2400 rules inserted. Base: 2400 rules (1595 with conclusion selected). Queue: 3436 rules.
+2600 rules inserted. Base: 2600 rules (1731 with conclusion selected). Queue: 3300 rules.
+2800 rules inserted. Base: 2800 rules (1865 with conclusion selected). Queue: 3166 rules.
+3000 rules inserted. Base: 3000 rules (1997 with conclusion selected). Queue: 3034 rules.
+3200 rules inserted. Base: 3200 rules (2131 with conclusion selected). Queue: 2900 rules.
+3400 rules inserted. Base: 3400 rules (2263 with conclusion selected). Queue: 2768 rules.
+3600 rules inserted. Base: 3600 rules (2397 with conclusion selected). Queue: 2634 rules.
+3800 rules inserted. Base: 3800 rules (2529 with conclusion selected). Queue: 2502 rules.
+4000 rules inserted. Base: 4000 rules (2663 with conclusion selected). Queue: 2368 rules.
+4200 rules inserted. Base: 4200 rules (2797 with conclusion selected). Queue: 2234 rules.
+4400 rules inserted. Base: 4400 rules (2931 with conclusion selected). Queue: 2100 rules.
+4600 rules inserted. Base: 4600 rules (3063 with conclusion selected). Queue: 1968 rules.
+4800 rules inserted. Base: 4800 rules (3197 with conclusion selected). Queue: 1834 rules.
+5000 rules inserted. Base: 5000 rules (3331 with conclusion selected). Queue: 1700 rules.
+5200 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+5400 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+5600 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+5800 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6000 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6200 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6400 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6600 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6800 rules inserted. Base: 5086 rules (3370 with conclusion selected). Queue: 3982 rules.
+7000 rules inserted. Base: 5095 rules (3370 with conclusion selected). Queue: 3982 rules.
+7200 rules inserted. Base: 5098 rules (3370 with conclusion selected). Queue: 3982 rules.
+7400 rules inserted. Base: 5122 rules (3375 with conclusion selected). Queue: 7908 rules.
+7600 rules inserted. Base: 5222 rules (3475 with conclusion selected). Queue: 7708 rules.
+7800 rules inserted. Base: 5322 rules (3575 with conclusion selected). Queue: 7508 rules.
+8000 rules inserted. Base: 5422 rules (3675 with conclusion selected). Queue: 7308 rules.
+8200 rules inserted. Base: 5522 rules (3775 with conclusion selected). Queue: 7108 rules.
+8400 rules inserted. Base: 5622 rules (3875 with conclusion selected). Queue: 6908 rules.
+8600 rules inserted. Base: 5722 rules (3975 with conclusion selected). Queue: 6708 rules.
+8800 rules inserted. Base: 5822 rules (4075 with conclusion selected). Queue: 6508 rules.
+9000 rules inserted. Base: 5922 rules (4175 with conclusion selected). Queue: 6308 rules.
+9200 rules inserted. Base: 5981 rules (4231 with conclusion selected). Queue: 6111 rules.
+9400 rules inserted. Base: 6028 rules (4275 with conclusion selected). Queue: 5914 rules.
+9600 rules inserted. Base: 6078 rules (4322 with conclusion selected). Queue: 5717 rules.
+9800 rules inserted. Base: 6135 rules (4379 with conclusion selected). Queue: 5523 rules.
+10000 rules inserted. Base: 6182 rules (4423 with conclusion selected). Queue: 5326 rules.
+10200 rules inserted. Base: 6235 rules (4473 with conclusion selected). Queue: 5129 rules.
+10400 rules inserted. Base: 6295 rules (4530 with conclusion selected). Queue: 4932 rules.
+10600 rules inserted. Base: 6360 rules (4595 with conclusion selected). Queue: 4732 rules.
+10800 rules inserted. Base: 6413 rules (4648 with conclusion selected). Queue: 4532 rules.
+11000 rules inserted. Base: 6479 rules (4711 with conclusion selected). Queue: 4335 rules.
+11200 rules inserted. Base: 6537 rules (4769 with conclusion selected). Queue: 4138 rules.
+11400 rules inserted. Base: 6638 rules (4827 with conclusion selected). Queue: 3987 rules.
+11600 rules inserted. Base: 6838 rules (4827 with conclusion selected). Queue: 3987 rules.
+11800 rules inserted. Base: 7038 rules (4827 with conclusion selected). Queue: 3987 rules.
+12000 rules inserted. Base: 7238 rules (4827 with conclusion selected). Queue: 3987 rules.
+12200 rules inserted. Base: 7438 rules (4827 with conclusion selected). Queue: 3987 rules.
+12400 rules inserted. Base: 7638 rules (4827 with conclusion selected). Queue: 3987 rules.
+12600 rules inserted. Base: 7838 rules (4827 with conclusion selected). Queue: 3987 rules.
+12800 rules inserted. Base: 8038 rules (4827 with conclusion selected). Queue: 3987 rules.
+13000 rules inserted. Base: 8238 rules (4827 with conclusion selected). Queue: 3987 rules.
+13200 rules inserted. Base: 8438 rules (4827 with conclusion selected). Queue: 3987 rules.
+13400 rules inserted. Base: 8637 rules (4827 with conclusion selected). Queue: 3986 rules.
+13600 rules inserted. Base: 8836 rules (4827 with conclusion selected). Queue: 3985 rules.
+13800 rules inserted. Base: 9036 rules (4827 with conclusion selected). Queue: 3985 rules.
+14000 rules inserted. Base: 9235 rules (4827 with conclusion selected). Queue: 3984 rules.
+14200 rules inserted. Base: 9434 rules (4827 with conclusion selected). Queue: 3983 rules.
+14400 rules inserted. Base: 9634 rules (4827 with conclusion selected). Queue: 3983 rules.
+14600 rules inserted. Base: 9833 rules (4827 with conclusion selected). Queue: 3982 rules.
+14800 rules inserted. Base: 10033 rules (4827 with conclusion selected). Queue: 3982 rules.
+15000 rules inserted. Base: 10233 rules (4827 with conclusion selected). Queue: 3982 rules.
+15200 rules inserted. Base: 10431 rules (4827 with conclusion selected). Queue: 3980 rules.
+15400 rules inserted. Base: 10614 rules (4827 with conclusion selected). Queue: 3928 rules.
+15600 rules inserted. Base: 10814 rules (4827 with conclusion selected). Queue: 3728 rules.
+15800 rules inserted. Base: 11014 rules (4827 with conclusion selected). Queue: 3528 rules.
+16000 rules inserted. Base: 11214 rules (4827 with conclusion selected). Queue: 3328 rules.
+16200 rules inserted. Base: 11414 rules (4827 with conclusion selected). Queue: 3128 rules.
+16400 rules inserted. Base: 11614 rules (4827 with conclusion selected). Queue: 2928 rules.
+16600 rules inserted. Base: 11814 rules (4827 with conclusion selected). Queue: 2728 rules.
+16800 rules inserted. Base: 12014 rules (4827 with conclusion selected). Queue: 2528 rules.
+17000 rules inserted. Base: 12214 rules (4827 with conclusion selected). Queue: 2328 rules.
+17200 rules inserted. Base: 12414 rules (4827 with conclusion selected). Queue: 2128 rules.
+17400 rules inserted. Base: 12614 rules (4827 with conclusion selected). Queue: 1928 rules.
+17600 rules inserted. Base: 12814 rules (4827 with conclusion selected). Queue: 1728 rules.
+17800 rules inserted. Base: 13014 rules (4827 with conclusion selected). Queue: 1528 rules.
+18000 rules inserted. Base: 13214 rules (4827 with conclusion selected). Queue: 1328 rules.
+18200 rules inserted. Base: 13414 rules (4827 with conclusion selected). Queue: 1128 rules.
+18400 rules inserted. Base: 13614 rules (4827 with conclusion selected). Queue: 928 rules.
+18600 rules inserted. Base: 13814 rules (4827 with conclusion selected). Queue: 728 rules.
+18800 rules inserted. Base: 14014 rules (4827 with conclusion selected). Queue: 528 rules.
+19000 rules inserted. Base: 14214 rules (4827 with conclusion selected). Queue: 328 rules.
+19200 rules inserted. Base: 14414 rules (4827 with conclusion selected). Queue: 128 rules.
+19400 rules inserted. Base: 14575 rules (4827 with conclusion selected). Queue: 63 rules.
+19600 rules inserted. Base: 14687 rules (4842 with conclusion selected). Queue: 25 rules.
+Starting query event(ClientAccepts(LEVEL3,h1,(ka,sa,v_3,ph_3,ns_35),k_3)) ==> event(ServerSelects(h1,ka,sa,v_3))
+goal reachable: b-event(ServerSelects((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),HYBRID768,MLDSA65,V1)) -> event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))))
+Abbreviations:
+nc_5 = nc_2[!1 = @sid]
+ns_35 = ns_16[hello_1 = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk_16[hello_1 = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r[pkS_32 = kpk(HYBRID768,ksk_32),sh_32 = (HYBRID768,MLDSA65,V1,PH1,ns_35),!1 = @sid]
+goal reachable: b-event(ServerSelects((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),HYBRID768,MLDSA65,V2)) -> event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V2,PH2,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V2,PH2,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))))
+Abbreviations:
+nc_5 = nc_2[!1 = @sid]
+ns_35 = ns[hello = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk[hello = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r[pkS_32 = kpk(HYBRID768,ksk_32),sh_32 = (HYBRID768,MLDSA65,V2,PH2,ns_35),!1 = @sid]
+goal reachable: b-event(ServerSelects((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),MLKEM1024,MLDSA87,V1)) -> event(ClientAccepts(LEVEL3,(MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V1,PH1,ns_35),kdf(kss(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3),h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V1,PH1,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))))))
+Abbreviations:
+nc_5 = nc_3[!1 = @sid]
+ns_35 = ns_16[hello_1 = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk_16[hello_1 = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r_1[pkS_33 = kpk(MLKEM1024,ksk_32),sh_33 = (MLKEM1024,MLDSA87,V1,PH1,ns_35),!1 = @sid]
+goal reachable: b-event(ServerSelects((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),MLKEM1024,MLDSA87,V2)) -> event(ClientAccepts(LEVEL3,(MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V2,PH2,ns_35),kdf(kss(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3),h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V2,PH2,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))))))
+Abbreviations:
+nc_5 = nc_3[!1 = @sid]
+ns_35 = ns[hello = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk[hello = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r_1[pkS_33 = kpk(MLKEM1024,ksk_32),sh_33 = (MLKEM1024,MLDSA87,V2,PH2,ns_35),!1 = @sid]
+RESULT event(ClientAccepts(LEVEL3,h1,(ka,sa,v_3,ph_3,ns_35),k_3)) ==> event(ServerSelects(h1,ka,sa,v_3)) is true.
+-- Query not attacker_p1(secretPQ[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 200 rules (131 with conclusion selected). Queue: 4891 rules.
+400 rules inserted. Base: 400 rules (263 with conclusion selected). Queue: 4759 rules.
+600 rules inserted. Base: 600 rules (397 with conclusion selected). Queue: 4625 rules.
+800 rules inserted. Base: 800 rules (529 with conclusion selected). Queue: 4493 rules.
+1000 rules inserted. Base: 1000 rules (663 with conclusion selected). Queue: 4359 rules.
+1200 rules inserted. Base: 1200 rules (795 with conclusion selected). Queue: 4227 rules.
+1400 rules inserted. Base: 1400 rules (931 with conclusion selected). Queue: 4091 rules.
+1600 rules inserted. Base: 1600 rules (1063 with conclusion selected). Queue: 3959 rules.
+1800 rules inserted. Base: 1800 rules (1195 with conclusion selected). Queue: 3827 rules.
+2000 rules inserted. Base: 2000 rules (1329 with conclusion selected). Queue: 3693 rules.
+2200 rules inserted. Base: 2200 rules (1463 with conclusion selected). Queue: 3559 rules.
+2400 rules inserted. Base: 2400 rules (1595 with conclusion selected). Queue: 3427 rules.
+2600 rules inserted. Base: 2600 rules (1731 with conclusion selected). Queue: 3291 rules.
+2800 rules inserted. Base: 2800 rules (1865 with conclusion selected). Queue: 3157 rules.
+3000 rules inserted. Base: 3000 rules (1997 with conclusion selected). Queue: 3025 rules.
+3200 rules inserted. Base: 3200 rules (2131 with conclusion selected). Queue: 2891 rules.
+3400 rules inserted. Base: 3400 rules (2263 with conclusion selected). Queue: 2759 rules.
+3600 rules inserted. Base: 3600 rules (2397 with conclusion selected). Queue: 2625 rules.
+3800 rules inserted. Base: 3800 rules (2529 with conclusion selected). Queue: 2493 rules.
+4000 rules inserted. Base: 4000 rules (2663 with conclusion selected). Queue: 2359 rules.
+4200 rules inserted. Base: 4200 rules (2797 with conclusion selected). Queue: 2225 rules.
+4400 rules inserted. Base: 4400 rules (2931 with conclusion selected). Queue: 2091 rules.
+4600 rules inserted. Base: 4600 rules (3063 with conclusion selected). Queue: 1959 rules.
+4800 rules inserted. Base: 4800 rules (3197 with conclusion selected). Queue: 1825 rules.
+5000 rules inserted. Base: 5000 rules (3331 with conclusion selected). Queue: 1691 rules.
+5200 rules inserted. Base: 5071 rules (3370 with conclusion selected). Queue: 3973 rules.
+5400 rules inserted. Base: 5071 rules (3370 with conclusion selected). Queue: 3973 rules.
+5600 rules inserted. Base: 5071 rules (3370 with conclusion selected). Queue: 3973 rules.
+5800 rules inserted. Base: 5071 rules (3370 with conclusion selected). Queue: 3973 rules.
+6000 rules inserted. Base: 5071 rules (3370 with conclusion selected). Queue: 3973 rules.
+6200 rules inserted. Base: 5071 rules (3370 with conclusion selected). Queue: 3973 rules.
+6400 rules inserted. Base: 5071 rules (3370 with conclusion selected). Queue: 3973 rules.
+6600 rules inserted. Base: 5071 rules (3370 with conclusion selected). Queue: 3973 rules.
+6800 rules inserted. Base: 5075 rules (3370 with conclusion selected). Queue: 3973 rules.
+7000 rules inserted. Base: 5081 rules (3370 with conclusion selected). Queue: 3973 rules.
+7200 rules inserted. Base: 5085 rules (3370 with conclusion selected). Queue: 3973 rules.
+7400 rules inserted. Base: 5113 rules (3384 with conclusion selected). Queue: 7881 rules.
+7600 rules inserted. Base: 5213 rules (3484 with conclusion selected). Queue: 7681 rules.
+7800 rules inserted. Base: 5313 rules (3584 with conclusion selected). Queue: 7481 rules.
+8000 rules inserted. Base: 5413 rules (3684 with conclusion selected). Queue: 7281 rules.
+8200 rules inserted. Base: 5513 rules (3784 with conclusion selected). Queue: 7081 rules.
+8400 rules inserted. Base: 5613 rules (3884 with conclusion selected). Queue: 6881 rules.
+8600 rules inserted. Base: 5713 rules (3984 with conclusion selected). Queue: 6681 rules.
+8800 rules inserted. Base: 5813 rules (4084 with conclusion selected). Queue: 6481 rules.
+9000 rules inserted. Base: 5913 rules (4184 with conclusion selected). Queue: 6281 rules.
+9200 rules inserted. Base: 5967 rules (4236 with conclusion selected). Queue: 6083 rules.
+9400 rules inserted. Base: 6011 rules (4278 with conclusion selected). Queue: 5885 rules.
+9600 rules inserted. Base: 6064 rules (4329 with conclusion selected). Queue: 5687 rules.
+9800 rules inserted. Base: 6121 rules (4384 with conclusion selected). Queue: 5493 rules.
+10000 rules inserted. Base: 6163 rules (4426 with conclusion selected). Queue: 5293 rules.
+10200 rules inserted. Base: 6223 rules (4484 with conclusion selected). Queue: 5095 rules.
+10400 rules inserted. Base: 6273 rules (4532 with conclusion selected). Queue: 4897 rules.
+10600 rules inserted. Base: 6339 rules (4598 with conclusion selected). Queue: 4697 rules.
+10800 rules inserted. Base: 6407 rules (4665 with conclusion selected). Queue: 4498 rules.
+11000 rules inserted. Base: 6471 rules (4728 with conclusion selected). Queue: 4301 rules.
+11200 rules inserted. Base: 6524 rules (4781 with conclusion selected). Queue: 4101 rules.
+11400 rules inserted. Base: 6638 rules (4827 with conclusion selected). Queue: 3973 rules.
+11600 rules inserted. Base: 6838 rules (4827 with conclusion selected). Queue: 3973 rules.
+11800 rules inserted. Base: 7038 rules (4827 with conclusion selected). Queue: 3973 rules.
+12000 rules inserted. Base: 7238 rules (4827 with conclusion selected). Queue: 3973 rules.
+12200 rules inserted. Base: 7438 rules (4827 with conclusion selected). Queue: 3973 rules.
+12400 rules inserted. Base: 7638 rules (4827 with conclusion selected). Queue: 3973 rules.
+12600 rules inserted. Base: 7838 rules (4827 with conclusion selected). Queue: 3973 rules.
+12800 rules inserted. Base: 8038 rules (4827 with conclusion selected). Queue: 3973 rules.
+13000 rules inserted. Base: 8238 rules (4827 with conclusion selected). Queue: 3973 rules.
+13200 rules inserted. Base: 8438 rules (4827 with conclusion selected). Queue: 3973 rules.
+13400 rules inserted. Base: 8637 rules (4827 with conclusion selected). Queue: 3972 rules.
+13600 rules inserted. Base: 8836 rules (4827 with conclusion selected). Queue: 3971 rules.
+13800 rules inserted. Base: 9036 rules (4827 with conclusion selected). Queue: 3971 rules.
+14000 rules inserted. Base: 9235 rules (4827 with conclusion selected). Queue: 3970 rules.
+14200 rules inserted. Base: 9434 rules (4827 with conclusion selected). Queue: 3969 rules.
+14400 rules inserted. Base: 9634 rules (4827 with conclusion selected). Queue: 3969 rules.
+14600 rules inserted. Base: 9833 rules (4827 with conclusion selected). Queue: 3968 rules.
+14800 rules inserted. Base: 10033 rules (4827 with conclusion selected). Queue: 3968 rules.
+15000 rules inserted. Base: 10232 rules (4827 with conclusion selected). Queue: 3967 rules.
+15200 rules inserted. Base: 10430 rules (4827 with conclusion selected). Queue: 3965 rules.
+15400 rules inserted. Base: 10619 rules (4827 with conclusion selected). Queue: 3873 rules.
+15600 rules inserted. Base: 10819 rules (4827 with conclusion selected). Queue: 3673 rules.
+15800 rules inserted. Base: 11019 rules (4827 with conclusion selected). Queue: 3473 rules.
+16000 rules inserted. Base: 11219 rules (4827 with conclusion selected). Queue: 3273 rules.
+16200 rules inserted. Base: 11419 rules (4827 with conclusion selected). Queue: 3073 rules.
+16400 rules inserted. Base: 11619 rules (4827 with conclusion selected). Queue: 2873 rules.
+16600 rules inserted. Base: 11819 rules (4827 with conclusion selected). Queue: 2673 rules.
+16800 rules inserted. Base: 12019 rules (4827 with conclusion selected). Queue: 2473 rules.
+17000 rules inserted. Base: 12219 rules (4827 with conclusion selected). Queue: 2273 rules.
+17200 rules inserted. Base: 12419 rules (4827 with conclusion selected). Queue: 2073 rules.
+17400 rules inserted. Base: 12619 rules (4827 with conclusion selected). Queue: 1873 rules.
+17600 rules inserted. Base: 12819 rules (4827 with conclusion selected). Queue: 1673 rules.
+17800 rules inserted. Base: 13019 rules (4827 with conclusion selected). Queue: 1473 rules.
+18000 rules inserted. Base: 13219 rules (4827 with conclusion selected). Queue: 1273 rules.
+18200 rules inserted. Base: 13419 rules (4827 with conclusion selected). Queue: 1073 rules.
+18400 rules inserted. Base: 13619 rules (4827 with conclusion selected). Queue: 873 rules.
+18600 rules inserted. Base: 13819 rules (4827 with conclusion selected). Queue: 673 rules.
+18800 rules inserted. Base: 14019 rules (4827 with conclusion selected). Queue: 473 rules.
+19000 rules inserted. Base: 14219 rules (4827 with conclusion selected). Queue: 273 rules.
+19200 rules inserted. Base: 14419 rules (4827 with conclusion selected). Queue: 73 rules.
+19400 rules inserted. Base: 14542 rules (4837 with conclusion selected). Queue: 36 rules.
+Starting query not attacker_p1(secretPQ[])
+RESULT not attacker_p1(secretPQ[]) is true.
+-- Query event(ClientAccepts(LEVEL3,h1,(ka,sa,v_3,ph_3,ns_35),k_3)) ==> meets_floor(lvl(ka),LEVEL3) = TRUE && meets_floor(lvl(sa),LEVEL3) = TRUE in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 200 rules (131 with conclusion selected). Queue: 4900 rules.
+400 rules inserted. Base: 400 rules (263 with conclusion selected). Queue: 4768 rules.
+600 rules inserted. Base: 600 rules (397 with conclusion selected). Queue: 4634 rules.
+800 rules inserted. Base: 800 rules (529 with conclusion selected). Queue: 4502 rules.
+1000 rules inserted. Base: 1000 rules (663 with conclusion selected). Queue: 4368 rules.
+1200 rules inserted. Base: 1200 rules (795 with conclusion selected). Queue: 4236 rules.
+1400 rules inserted. Base: 1400 rules (931 with conclusion selected). Queue: 4100 rules.
+1600 rules inserted. Base: 1600 rules (1063 with conclusion selected). Queue: 3968 rules.
+1800 rules inserted. Base: 1800 rules (1195 with conclusion selected). Queue: 3836 rules.
+2000 rules inserted. Base: 2000 rules (1329 with conclusion selected). Queue: 3702 rules.
+2200 rules inserted. Base: 2200 rules (1463 with conclusion selected). Queue: 3568 rules.
+2400 rules inserted. Base: 2400 rules (1595 with conclusion selected). Queue: 3436 rules.
+2600 rules inserted. Base: 2600 rules (1731 with conclusion selected). Queue: 3300 rules.
+2800 rules inserted. Base: 2800 rules (1865 with conclusion selected). Queue: 3166 rules.
+3000 rules inserted. Base: 3000 rules (1997 with conclusion selected). Queue: 3034 rules.
+3200 rules inserted. Base: 3200 rules (2131 with conclusion selected). Queue: 2900 rules.
+3400 rules inserted. Base: 3400 rules (2263 with conclusion selected). Queue: 2768 rules.
+3600 rules inserted. Base: 3600 rules (2397 with conclusion selected). Queue: 2634 rules.
+3800 rules inserted. Base: 3800 rules (2529 with conclusion selected). Queue: 2502 rules.
+4000 rules inserted. Base: 4000 rules (2663 with conclusion selected). Queue: 2368 rules.
+4200 rules inserted. Base: 4200 rules (2797 with conclusion selected). Queue: 2234 rules.
+4400 rules inserted. Base: 4400 rules (2931 with conclusion selected). Queue: 2100 rules.
+4600 rules inserted. Base: 4600 rules (3063 with conclusion selected). Queue: 1968 rules.
+4800 rules inserted. Base: 4800 rules (3197 with conclusion selected). Queue: 1834 rules.
+5000 rules inserted. Base: 5000 rules (3331 with conclusion selected). Queue: 1700 rules.
+5200 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+5400 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+5600 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+5800 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6000 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6200 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6400 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6600 rules inserted. Base: 5080 rules (3370 with conclusion selected). Queue: 3982 rules.
+6800 rules inserted. Base: 5086 rules (3370 with conclusion selected). Queue: 3982 rules.
+7000 rules inserted. Base: 5095 rules (3370 with conclusion selected). Queue: 3982 rules.
+7200 rules inserted. Base: 5098 rules (3370 with conclusion selected). Queue: 3982 rules.
+7400 rules inserted. Base: 5122 rules (3375 with conclusion selected). Queue: 7908 rules.
+7600 rules inserted. Base: 5222 rules (3475 with conclusion selected). Queue: 7708 rules.
+7800 rules inserted. Base: 5322 rules (3575 with conclusion selected). Queue: 7508 rules.
+8000 rules inserted. Base: 5422 rules (3675 with conclusion selected). Queue: 7308 rules.
+8200 rules inserted. Base: 5522 rules (3775 with conclusion selected). Queue: 7108 rules.
+8400 rules inserted. Base: 5622 rules (3875 with conclusion selected). Queue: 6908 rules.
+8600 rules inserted. Base: 5722 rules (3975 with conclusion selected). Queue: 6708 rules.
+8800 rules inserted. Base: 5822 rules (4075 with conclusion selected). Queue: 6508 rules.
+9000 rules inserted. Base: 5922 rules (4175 with conclusion selected). Queue: 6308 rules.
+9200 rules inserted. Base: 5981 rules (4231 with conclusion selected). Queue: 6111 rules.
+9400 rules inserted. Base: 6028 rules (4275 with conclusion selected). Queue: 5914 rules.
+9600 rules inserted. Base: 6078 rules (4322 with conclusion selected). Queue: 5717 rules.
+9800 rules inserted. Base: 6135 rules (4379 with conclusion selected). Queue: 5523 rules.
+10000 rules inserted. Base: 6182 rules (4423 with conclusion selected). Queue: 5326 rules.
+10200 rules inserted. Base: 6235 rules (4473 with conclusion selected). Queue: 5129 rules.
+10400 rules inserted. Base: 6295 rules (4530 with conclusion selected). Queue: 4932 rules.
+10600 rules inserted. Base: 6360 rules (4595 with conclusion selected). Queue: 4732 rules.
+10800 rules inserted. Base: 6413 rules (4648 with conclusion selected). Queue: 4532 rules.
+11000 rules inserted. Base: 6479 rules (4711 with conclusion selected). Queue: 4335 rules.
+11200 rules inserted. Base: 6537 rules (4769 with conclusion selected). Queue: 4138 rules.
+11400 rules inserted. Base: 6638 rules (4827 with conclusion selected). Queue: 3987 rules.
+11600 rules inserted. Base: 6838 rules (4827 with conclusion selected). Queue: 3987 rules.
+11800 rules inserted. Base: 7038 rules (4827 with conclusion selected). Queue: 3987 rules.
+12000 rules inserted. Base: 7238 rules (4827 with conclusion selected). Queue: 3987 rules.
+12200 rules inserted. Base: 7438 rules (4827 with conclusion selected). Queue: 3987 rules.
+12400 rules inserted. Base: 7638 rules (4827 with conclusion selected). Queue: 3987 rules.
+12600 rules inserted. Base: 7838 rules (4827 with conclusion selected). Queue: 3987 rules.
+12800 rules inserted. Base: 8038 rules (4827 with conclusion selected). Queue: 3987 rules.
+13000 rules inserted. Base: 8238 rules (4827 with conclusion selected). Queue: 3987 rules.
+13200 rules inserted. Base: 8438 rules (4827 with conclusion selected). Queue: 3987 rules.
+13400 rules inserted. Base: 8637 rules (4827 with conclusion selected). Queue: 3986 rules.
+13600 rules inserted. Base: 8836 rules (4827 with conclusion selected). Queue: 3985 rules.
+13800 rules inserted. Base: 9036 rules (4827 with conclusion selected). Queue: 3985 rules.
+14000 rules inserted. Base: 9235 rules (4827 with conclusion selected). Queue: 3984 rules.
+14200 rules inserted. Base: 9434 rules (4827 with conclusion selected). Queue: 3983 rules.
+14400 rules inserted. Base: 9634 rules (4827 with conclusion selected). Queue: 3983 rules.
+14600 rules inserted. Base: 9833 rules (4827 with conclusion selected). Queue: 3982 rules.
+14800 rules inserted. Base: 10033 rules (4827 with conclusion selected). Queue: 3982 rules.
+15000 rules inserted. Base: 10233 rules (4827 with conclusion selected). Queue: 3982 rules.
+15200 rules inserted. Base: 10431 rules (4827 with conclusion selected). Queue: 3980 rules.
+15400 rules inserted. Base: 10614 rules (4827 with conclusion selected). Queue: 3928 rules.
+15600 rules inserted. Base: 10814 rules (4827 with conclusion selected). Queue: 3728 rules.
+15800 rules inserted. Base: 11014 rules (4827 with conclusion selected). Queue: 3528 rules.
+16000 rules inserted. Base: 11214 rules (4827 with conclusion selected). Queue: 3328 rules.
+16200 rules inserted. Base: 11414 rules (4827 with conclusion selected). Queue: 3128 rules.
+16400 rules inserted. Base: 11614 rules (4827 with conclusion selected). Queue: 2928 rules.
+16600 rules inserted. Base: 11814 rules (4827 with conclusion selected). Queue: 2728 rules.
+16800 rules inserted. Base: 12014 rules (4827 with conclusion selected). Queue: 2528 rules.
+17000 rules inserted. Base: 12214 rules (4827 with conclusion selected). Queue: 2328 rules.
+17200 rules inserted. Base: 12414 rules (4827 with conclusion selected). Queue: 2128 rules.
+17400 rules inserted. Base: 12614 rules (4827 with conclusion selected). Queue: 1928 rules.
+17600 rules inserted. Base: 12814 rules (4827 with conclusion selected). Queue: 1728 rules.
+17800 rules inserted. Base: 13014 rules (4827 with conclusion selected). Queue: 1528 rules.
+18000 rules inserted. Base: 13214 rules (4827 with conclusion selected). Queue: 1328 rules.
+18200 rules inserted. Base: 13414 rules (4827 with conclusion selected). Queue: 1128 rules.
+18400 rules inserted. Base: 13614 rules (4827 with conclusion selected). Queue: 928 rules.
+18600 rules inserted. Base: 13814 rules (4827 with conclusion selected). Queue: 728 rules.
+18800 rules inserted. Base: 14014 rules (4827 with conclusion selected). Queue: 528 rules.
+19000 rules inserted. Base: 14214 rules (4827 with conclusion selected). Queue: 328 rules.
+19200 rules inserted. Base: 14414 rules (4827 with conclusion selected). Queue: 128 rules.
+19400 rules inserted. Base: 14575 rules (4827 with conclusion selected). Queue: 63 rules.
+19600 rules inserted. Base: 14687 rules (4842 with conclusion selected). Queue: 25 rules.
+Starting query event(ClientAccepts(LEVEL3,h1,(ka,sa,v_3,ph_3,ns_35),k_3)) ==> meets_floor(lvl(ka),LEVEL3) = TRUE && meets_floor(lvl(sa),LEVEL3) = TRUE
+goal reachable: event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))))
+Abbreviations:
+nc_5 = nc_2[!1 = @sid]
+ns_35 = ns_16[hello_1 = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk_16[hello_1 = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r[pkS_32 = kpk(HYBRID768,ksk_32),sh_32 = (HYBRID768,MLDSA65,V1,PH1,ns_35),!1 = @sid]
+goal reachable: event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V2,PH2,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V2,PH2,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3))))))
+Abbreviations:
+nc_5 = nc_2[!1 = @sid]
+ns_35 = ns[hello = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk[hello = (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r[pkS_32 = kpk(HYBRID768,ksk_32),sh_32 = (HYBRID768,MLDSA65,V2,PH2,ns_35),!1 = @sid]
+goal reachable: event(ClientAccepts(LEVEL3,(MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V1,PH1,ns_35),kdf(kss(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3),h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V1,PH1,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))))))
+Abbreviations:
+nc_5 = nc_3[!1 = @sid]
+ns_35 = ns_16[hello_1 = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk_16[hello_1 = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r_1[pkS_33 = kpk(MLKEM1024,ksk_32),sh_33 = (MLKEM1024,MLDSA87,V1,PH1,ns_35),!1 = @sid]
+goal reachable: event(ClientAccepts(LEVEL3,(MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V2,PH2,ns_35),kdf(kss(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3),h(((MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),(MLKEM1024,MLDSA87,V2,PH2,ns_35),kpk(MLKEM1024,ksk_32),kct(MLKEM1024,kpk(MLKEM1024,ksk_32),r_3))))))
+Abbreviations:
+nc_5 = nc_3[!1 = @sid]
+ns_35 = ns[hello = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+ksk_32 = ksk[hello = (MLKEM1024,HYBRID768,MLDSA87,MLDSA65,LEVEL3,nc_5),!1 = @sid_1]
+r_3 = r_1[pkS_33 = kpk(MLKEM1024,ksk_32),sh_33 = (MLKEM1024,MLDSA87,V2,PH2,ns_35),!1 = @sid]
+RESULT event(ClientAccepts(LEVEL3,h1,(ka,sa,v_3,ph_3,ns_35),k_3)) ==> meets_floor(lvl(ka),LEVEL3) = TRUE && meets_floor(lvl(sa),LEVEL3) = TRUE is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not event(ClientAccepts(LEVEL3,h1,sh_35,k_3)) is false.
+
+Query inj-event(ClientAccepts(LEVEL3,h1,sh_35,k_3)) ==> inj-event(ServerFinishedSent(h1,sh_35,k_3)) is true.
+
+Query event(ClientAccepts(LEVEL3,h1,(ka,sa,v_3,ph_3,ns_35),k_3)) ==> event(ServerSelects(h1,ka,sa,v_3)) is true.
+
+Query not attacker_p1(secretPQ[]) is true.
+
+Query event(ClientAccepts(LEVEL3,h1,(ka,sa,v_3,ph_3,ns_35),k_3)) ==> meets_floor(lvl(ka),LEVEL3) = TRUE && meets_floor(lvl(sa),LEVEL3) = TRUE is true.
+
+--------------------------------------------------------------
+

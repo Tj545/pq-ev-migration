@@ -1,0 +1,15 @@
+tag: graviton-t4g
+2026-11-12T03:36:50+00:00
+Linux ip-172-31-46-96 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:50:22 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+Architecture:                            aarch64
+CPU(s):                                  2
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+governor: n/a
+ (EC2 instance type)
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+1cd35ba Entry 022: N8 staged migration, N9 composite Ed25519+ML-DSA-65 signature (+A11/A12, ProVerif hedge model), N10 phase timing + worker pool, capacity, run_suite
+[*] liboqs at /home/ubuntu/.local (0.15.0)

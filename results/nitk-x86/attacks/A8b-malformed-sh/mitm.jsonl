@@ -1,0 +1,7 @@
+{"event": "relay-listening", "listen": 9820, "upstream": "127.0.0.1:9819", "mode": "malformed-sh", "t": 1794420489.202171}
+{"dir": "c2s", "modified": false, "type": "CLIENT_HELLO", "len": 50, "sha256": "34481119652d0664", "hello": {"min": 3, "stage": 1, "kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["ML-DSA-65", "ML-DSA-87", "Ed25519"]}, "t": 1794420489.589528}
+{"dir": "s2c", "modified": true, "type": "SERVER_HELLO", "len": 73, "sha256": "8e91ef4d3c6dcb5c", "server_hello": {"kem": null, "sig": null, "level": 66, "policy_version": 1111638594}, "t": 1794420489.590792}
+{"dir": "c2s", "modified": false, "type": "ALERT", "len": 1, "sha256": "dbc1b4c900ffe48d", "alert": 2, "t": 1794420489.590896}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794420489.590925}
+{"dir": "s2c", "modified": false, "type": "SERVER_KEX", "len": 1568, "sha256": "84a5d5cc6f6389e3", "t": 1794420489.590959}
+{"dir": "s2c", "event": "closed", "why": "[Errno 32] Broken pipe", "t": 1794420489.590995}

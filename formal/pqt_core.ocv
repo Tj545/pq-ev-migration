@@ -1,0 +1,99 @@
+(*
+ * pqt_core.ocv -- CryptoVerif (computational) model of the PQC core of the
+ * v1 handshake. Thejas Rao, NITK.
+ *
+ * Scope: the pure ML-KEM + ML-DSA path of code/server.c and code/client.c,
+ * with one fixed algorithm pair. Algorithm negotiation, classical fallback
+ * and the quantum adversary are covered symbolically by ProVerif
+ * (formal/pqt_v1.pvt); here we prove the cryptographic core under standard
+ * computational assumptions:
+ *   ML-KEM  : IND-CCA2 KEM                (IND_CCA2_KEM)
+ *   ML-DSA  : UF-CMA signature            (UF_CMA_proba_signature)
+ *   HKDF    : random oracle               (ROM_hash_2)
+ *
+ *   C -> S : nc                          (CLIENT_HELLO nonce)
+ *   S -> C : ns, epk                     (SERVER_HELLO nonce, ephemeral ML-KEM key)
+ *   C -> S : ct      with (ss, ct) = Encap(epk)
+ *   S -> C : sig = Sign(sk_S, th),  th = (nc, ns, epk, ct)
+ *   k = H(ss, th)
+ *
+ * Queries: secrecy of the client's session key; injective authentication of
+ * the server to the client (agreement on nc, ns, epk, ct and k).
+ *)
+
+param NC, NS.
+
+(* ML-DSA *)
+type keyseed [large, fixed].
+type pkey [bounded].
+type skey [bounded].
+type signature [bounded].
+proba Psign.
+proba Psigncoll.
+expand UF_CMA_proba_signature(keyseed, pkey, skey, bitstring, signature, skgen, pkgen, sign, check, Psign, Psigncoll).
+
+(* ML-KEM *)
+type kemseed [large, fixed].
+type kempkey [bounded].
+type kemskey [bounded].
+type kemsec [large, fixed].
+type kemct [bounded].
+type kemout [bounded].
+proba Penc.
+proba Pkemkeycoll.
+proba Pctxtcoll.
+expand IND_CCA2_KEM(kemseed, kempkey, kemskey, kemsec, kemct, kemout, kpkgen, kskgen, encap, kempair, decap, kinjbot, Penc, Pkemkeycoll, Pctxtcoll).
+
+(* key derivation as a random oracle *)
+type hashkey [fixed].
+type key [large, fixed].
+expand ROM_hash_2(hashkey, kemsec, bitstring, key, H, H_oracle, qH).
+
+(* transcript *)
+type nonce [large, fixed].
+fun conc4(nonce, nonce, kempkey, kemct): bitstring [data].
+
+event ClientAccept(nonce, nonce, kempkey, kemct, key).
+event ServerAccept(nonce, nonce, kempkey, kemct, key).
+
+query secret kC.
+
+query xnc: nonce, xns: nonce, xepk: kempkey, xct: kemct, xk: key;
+  inj-event(ClientAccept(xnc, xns, xepk, xct, xk)) ==> inj-event(ServerAccept(xnc, xns, xepk, xct, xk)).
+
+let Client(hk: hashkey, spk: pkey) =
+  foreach iC <= NC do
+  OC1() :=
+    nc <-R nonce;
+    return(nc);
+  OC2(ns: nonce, epk: kempkey) :=
+    let kempair(ssC: kemsec, ct: kemct) = encap(epk) in
+    return(ct);
+  OC3(sg: signature) :=
+    let th = conc4(nc, ns, epk, ct) in
+    if check(th, spk, sg) then
+    kC: key <- H(hk, ssC, th);
+    event ClientAccept(nc, ns, epk, ct, kC);
+    return().
+
+let Server(hk: hashkey, sseed: keyseed) =
+  foreach iS <= NS do
+  OS1(ncS: nonce) :=
+    ns <-R nonce;
+    eseed <-R kemseed;
+    let epkS = kpkgen(eseed) in
+    return(ns, epkS);
+  OS2(ctS: kemct) :=
+    let kinjbot(ssS: kemsec) = decap(ctS, kskgen(eseed)) in
+    let thS = conc4(ncS, ns, epkS, ctS) in
+    kS: key <- H(hk, ssS, thS);
+    event ServerAccept(ncS, ns, epkS, ctS, kS);
+    return(sign(thS, skgen(sseed))).
+
+process
+  Ostart() :=
+    hk <-R hashkey;
+    sseed <-R keyseed;
+    let spk = pkgen(sseed) in
+    return(spk);
+    (run Client(hk, spk) | run Server(hk, sseed) | run H_oracle(hk))

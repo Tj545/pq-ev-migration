@@ -1,0 +1,4 @@
+variant	Q0_reach	Q1_agreement	Q2_downgrade	Q3_secrecy_fs	Q4_client_floor	Q5_policy_rollback	Q6a_presign_hyb	Q6b_presign_1024	Q2L_true_link	seconds
+FULL	false	true	true	true	true	true	false	false	true	33.36
+BUDGET	false	true	true	true	true	true	false	false	false	88.98
+original ProVerif.pv: 5 true, 1 false (RESULT lines)

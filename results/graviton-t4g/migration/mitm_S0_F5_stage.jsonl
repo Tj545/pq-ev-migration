@@ -1,0 +1,7 @@
+{"event": "relay-listening", "listen": 9650, "upstream": "127.0.0.1:9600", "mode": "stage", "t": 1794456790.893002}
+{"dir": "c2s", "modified": true, "type": "CLIENT_HELLO", "len": 40, "sha256": "b7c5fa4e1f805a5a", "hello": {"min": 0, "stage": 0, "kems": ["X25519"], "sigs": ["Ed25519"]}, "t": 1794456791.15308}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 73, "sha256": "f342da3d0d2eea0e", "server_hello": {"kem": "X25519", "sig": "Ed25519", "level": 0, "policy_version": 100}, "t": 1794456791.154182}
+{"dir": "s2c", "modified": false, "type": "SERVER_KEX", "len": 32, "sha256": "92a01fc9ad4e8214", "t": 1794456791.154385}
+{"dir": "c2s", "modified": false, "type": "ALERT", "len": 1, "sha256": "4bf5122f344554c5", "alert": 1, "t": 1794456791.154742}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794456791.154817}
+{"dir": "s2c", "event": "closed", "why": "peer closed", "t": 1794456791.155068}

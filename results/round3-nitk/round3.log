@@ -1,0 +1,43 @@
+[10:06:21] build
+[10:06:22] tests
+==> /home/rao/Downloads/update_29th-20261111T160029Z-1-001/update_29th/trans/results/round3/tests/ctest-asan.txt <==
+
+Total Test time (real) =   0.26 sec
+
+==> /home/rao/Downloads/update_29th-20261111T160029Z-1-001/update_29th/trans/results/round3/tests/ctest-rel.txt <==
+
+Total Test time (real) =   0.13 sec
+[10:06:23] attacks (27 cases, ASan)
+    A4c: server did NOT sign (residual closed)
+B0e-early-confirm     none (honest), early client confirmation      policy.json            0            ACCEPTED+transfer-ok                                    
+A4c-replay-client-ec  replay client flight, server --early-confirm  policy.json            -            other:(no real client; see mitm.jsonl)                  
+A4d-ec-mismatch       client --early-confirm, server without        policy.json            1            rejected:bad server finished                            
+[10:06:50] proverif (6 variants incl. Q5)
+variant                                               Q0_reach  Q1_agreement  Q2_downgrade  Q3_secrecy_fs  Q4_client_floor  Q5_policy_rollback  seconds
+FULL                                                  false     true          true          true           true             true                22.99
+NO_OFFER_BINDING                                      false     false         false         true           true             false               25.77
+NO_PINNING                                            false     false         false         false          true             false               25.01
+NO_CLIENT_FLOOR                                       false     false         false         false          false            true                27.95
+NO_CLIENT_FLOOR+NO_QUANTUM                            false     true          true          true           true             true                29.59
+NO_POLICY_CHECK                                       false     true          true          true           true             false               20.82
+original ProVerif.pv: 5 true, 1 false (RESULT lines)                                                                                            
+[10:09:23] migration
+SAFE-detected 60
+SAFE-same 12
+no downgrade in any stage/client/attack
+[10:09:48] links: plc + plcmin (n=200)
+[10:15:23] links: ltem (n=100)
+[10:21:19] links: nbiot (n=20)
+[10:33:45] cpulimit
+client  10         HYB     100/100  0.330      8.462 
+client  10         CLS     100/100  0.333      8.810 
+client  10         HYBS    100/100  0.488      8.668 
+[10:34:37] energy (RAPL)
+HYB     2    4000        4000  0.287    34.4871  120.27     8621.8     7896.9              
+HYB     3    4000        4000  0.289    34.5630  119.75     8640.8     7911.2              
+CLS     1    4000        4000  0.266    27.4784  103.43     6869.6     6198.1              
+CLS     2    4000        4000  0.267    29.1333  109.25     7283.3     6609.2              
+CLS     3    4000        4000  0.270    29.8678  110.69     7466.9     6784.9              
+HYBS    1    4000        4000  0.394    47.0526  119.49     11763.1    10767.8             
+HYBS    2    4000        4000  0.379    44.7813  118.01     11195.3    10236.1             
+HYBS    3    4000        4000  0.378    44.8035  118.56     11200.9    10245.7             

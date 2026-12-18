@@ -1,0 +1,65 @@
+Listening on port 9604...
+Client connected.
+
+=== Received Frame ===
+Type   : 1
+Length : 1024
+
+Migration Stage Detected
+Client: HYBRID (mid-migration)
+Server: HYBRID (mid-migration)
+Negotiated Migration Mode: HYBRID
+
+========== Policy Loaded ==========
+Preferred KEM       : ML-KEM-1024
+Preferred Signature : ML-DSA-87
+Minimum Level       : 3
+Fallback Allowed    : No
+
+========== ADE Result ==========
+Selected KEM          : ML-KEM-768
+Selected Signature    : ML-DSA-65
+===============================
+
+===== CLIENT HELLO =====
+Minimum Security Level : 3
+Nonce : 123456789
+
+Supported KEMs
+  ML-KEM-768
+  X25519
+
+Supported Signatures
+  ML-DSA-65
+  ECDSA-P256
+
+SERVER_HELLO sent.
+
+Negotiated KEM : ML-KEM-768
+
+========== ML-KEM ==========
+Key Pair Generated Successfully
+Public Key : 1184 bytes
+Secret Key : 2400 bytes
+ML-KEM key pair generated.
+DEBUG: Sending public key frame. Type=3, Length=1188, Key=1184 bytes
+ML-KEM Public Key sent (1184 bytes).
+DEBUG: Waiting for ciphertext...
+DEBUG: Ciphertext frame received. Type=4, Length=1092
+DEBUG: Ciphertext length field = 1088
+
+Received Ciphertext
+Length : 1088 bytes
+Decapsulation successful.
+ML-KEM decapsulation successful.
+Shared secret bound into transcript.
+
+Server Transcript Hash:
+
+Transcript SHAKE-256:
+92C95F2EE8D32248E674B1E8706DFC6122A3A0922AB29B08F7EDCD70AE75BD2D
+Loaded persistent ML-DSA identity.
+Signature public key sent (1952 bytes).
+Transcript signed successfully.
+Signature Length : 3309 bytes
+Transcript signature sent.

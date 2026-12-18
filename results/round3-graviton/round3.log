@@ -1,0 +1,24 @@
+[04:48:42] build
+[04:48:54] tests
+==> /home/ubuntu/trans/results/round3/tests/ctest-asan.txt <==
+
+Total Test time (real) =   1.16 sec
+
+==> /home/ubuntu/trans/results/round3/tests/ctest-rel.txt <==
+
+Total Test time (real) =   0.33 sec
+[04:48:55] attacks (27 cases, ASan)
+    A4c: server did NOT sign (residual closed)
+B0e-early-confirm     none (honest), early client confirmation      policy.json            0            ACCEPTED+transfer-ok                                    
+A4c-replay-client-ec  replay client flight, server --early-confirm  policy.json            -            other:(no real client; see mitm.jsonl)                  
+A4d-ec-mismatch       client --early-confirm, server without        policy.json            1            rejected:bad server finished                            
+[04:49:24] proverif (6 variants incl. Q5)
+proverif not on PATH (try: eval $(opam env))
+[04:49:24] migration
+SAFE-same 12
+SAFE-detected 60
+no downgrade in any stage/client/attack
+[04:49:51] links: plc + plcmin (n=200)
+[04:55:25] links: ltem (n=100)
+[05:01:20] links: nbiot (n=20)
+[05:13:42] cpulimit

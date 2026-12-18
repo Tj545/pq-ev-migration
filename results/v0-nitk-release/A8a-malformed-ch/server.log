@@ -1,0 +1,8 @@
+Listening on port 9714...
+Client connected.
+
+=== Received Frame ===
+Type   : 1
+Length : 1024
+*** buffer overflow detected ***: terminated
+timeout: the monitored command dumped core

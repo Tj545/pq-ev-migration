@@ -1,0 +1,4 @@
+[100%] Built target fuzz_hello
+"\004\000\000\000\000\000\000\000" # Uses: 4072036
+###### End of recommended dictionary. ######
+Done 268290432 runs in 301 second(s)

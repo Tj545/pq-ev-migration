@@ -1,0 +1,11 @@
+Listening on port 9561...
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=459ccc1fec27d226 hs_ms=2.938
+TRANSFER OK bytes=0 total_ms=2.989
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=459ccc1fec27d226 hs_ms=1.792
+TRANSFER OK bytes=0 total_ms=1.818
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=459ccc1fec27d226 hs_ms=1.565
+TRANSFER OK bytes=0 total_ms=1.603
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=459ccc1fec27d226 hs_ms=1.542
+TRANSFER OK bytes=0 total_ms=1.585
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=459ccc1fec27d226 hs_ms=1.478
+TRANSFER OK bytes=0 total_ms=1.517

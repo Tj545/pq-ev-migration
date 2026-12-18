@@ -1,0 +1,12 @@
+{
+  "organization": "Migration experiment S3: PQC-only, level 5",
+  "policy_version": "4.0",
+  "allowed_kems": ["ML-KEM-1024"],
+  "allowed_signatures": ["ML-DSA-87"],
+  "minimum_security_level": 5,
+  "allow_classical_fallback": false,
+  "prefer_hybrid": false,
+  "preferred_kem": "ML-KEM-1024",
+  "preferred_signature": "ML-DSA-87",
+  "priority": "security"
+}

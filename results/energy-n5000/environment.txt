@@ -1,0 +1,8 @@
+date: 2026-11-12T15:32:54+05:30
+host: nitk
+CPU(s):                                  20
+Model name:                              12th Gen Intel(R) Core(TM) i7-12700
+CPU(s) scaling MHz:                      31%
+governor: performance
+rapl: package-0  N=5000  P=8
+cfb0daf Restore current trans.md (an older download overwrote it)

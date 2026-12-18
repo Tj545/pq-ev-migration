@@ -1,0 +1,10 @@
+date: 2026-11-12T03:41:54+00:00
+host: ip-172-31-46-96
+Linux ip-172-31-46-96 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:50:22 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+Architecture:                            aarch64
+CPU(s):                                  2
+Model name:                              Neoverse-N1
+governor: n/a
+server_host: local
+repeats: 200  transfer_bytes: 1048576
+1cd35ba Entry 022: N8 staged migration, N9 composite Ed25519+ML-DSA-65 signature (+A11/A12, ProVerif hedge model), N10 phase timing + worker pool, capacity, run_suite

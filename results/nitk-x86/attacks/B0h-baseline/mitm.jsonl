@@ -1,0 +1,16 @@
+{"event": "relay-listening", "listen": 9835, "upstream": "127.0.0.1:9834", "mode": "pass", "t": 1794420504.002751}
+{"dir": "c2s", "modified": false, "type": "CLIENT_HELLO", "len": 52, "sha256": "ffb17deea322dead", "hello": {"min": 3, "stage": 1, "kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["Ed25519+ML-DSA-65", "ML-DSA-65", "ML-DSA-87", "Ed25519"]}, "t": 1794420504.388483}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 73, "sha256": "8f067c67c8704e4b", "server_hello": {"kem": "X25519+ML-KEM-768", "sig": "Ed25519+ML-DSA-65", "level": 3, "policy_version": 200}, "t": 1794420504.389901}
+{"dir": "s2c", "modified": false, "type": "SERVER_KEX", "len": 1216, "sha256": "36ef77eeb0fe0c43", "t": 1794420504.390116}
+{"dir": "c2s", "modified": false, "type": "CLIENT_KEX", "len": 1120, "sha256": "edf7aec14864a9e1", "t": 1794420504.390692}
+{"dir": "s2c", "modified": false, "type": "SERVER_AUTH", "len": 3381, "sha256": "93ae414acc60de9b", "t": 1794420504.391684}
+{"dir": "s2c", "modified": false, "type": "SERVER_FINISHED", "len": 32, "sha256": "1376c07000b8e3af", "t": 1794420504.391727}
+{"dir": "c2s", "modified": false, "type": "CLIENT_FINISHED", "len": 32, "sha256": "d497a046a82aa288", "t": 1794420504.392104}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "e60ec8ae88b5f6ae", "t": 1794420504.392132}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "dd1d827c5c173e6b", "t": 1794420504.392163}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "d0f5e4c79e00c7a5", "t": 1794420504.39219}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "00a78cf2ef7a69dd", "t": 1794420504.392215}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16, "sha256": "27bd84efeaa93839", "t": 1794420504.392254}
+{"dir": "s2c", "modified": false, "type": "APP_DATA", "len": 56, "sha256": "4239ab8e556a8d59", "t": 1794420504.39231}
+{"dir": "s2c", "event": "closed", "why": "peer closed", "t": 1794420504.392325}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794420504.392389}

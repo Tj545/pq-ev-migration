@@ -1,0 +1,18 @@
+{"event": "relay-listening", "listen": 9845, "upstream": "127.0.0.1:9844", "mode": "pass", "t": 1794464300.692002}
+{"dir": "c2s", "modified": false, "type": "CLIENT_HELLO", "len": 50, "sha256": "23327ca382e2540e", "hello": {"min": 3, "stage": 1, "kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["ML-DSA-65", "ML-DSA-87", "Ed25519"]}, "t": 1794464301.068859}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 73, "sha256": "0543f60ed7325e68", "server_hello": {"kem": "ML-KEM-1024", "sig": "ML-DSA-87", "level": 5, "policy_version": 100}, "t": 1794464301.069705}
+{"dir": "s2c", "modified": false, "type": "SERVER_KEX", "len": 1568, "sha256": "70e78d600a3fa022", "t": 1794464301.069776}
+{"dir": "c2s", "modified": false, "type": "CLIENT_KEX", "len": 1568, "sha256": "9b804262018d601f", "t": 1794464301.069942}
+{"dir": "c2s", "modified": false, "type": "CLIENT_CONFIRM", "len": 32, "sha256": "e5f3b5a1d8e3541f", "t": 1794464301.070049}
+{"dir": "s2c", "modified": false, "type": "SERVER_AUTH", "len": 4635, "sha256": "8b66814562ba00ac", "t": 1794464301.070472}
+{"dir": "s2c", "modified": false, "type": "SERVER_FINISHED", "len": 32, "sha256": "cabbd0995cb43f3c", "t": 1794464301.070522}
+{"dir": "c2s", "modified": false, "type": "CLIENT_FINISHED", "len": 32, "sha256": "1ae5b8d710af2b01", "t": 1794464301.070786}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "4b21ed5db69711bf", "t": 1794464301.07085}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "b26dc1fa7c9fb231", "t": 1794464301.070925}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "dc565fae984a6c37", "t": 1794464301.071007}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "adf1c2dc5c626f67", "t": 1794464301.071108}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16, "sha256": "6a8f569500991c9f", "t": 1794464301.071204}
+{"dir": "s2c", "modified": false, "type": "APP_DATA", "len": 56, "sha256": "147feba4afe76a21", "t": 1794464301.071306}
+{"dir": "s2c", "event": "closed", "why": "peer closed", "t": 1794464301.071331}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794464301.071411}
+{"event": "recorded", "file": "/home/rao/Downloads/update_29th-20261111T160029Z-1-001/update_29th/trans/results/attacks-r4/flight-ec.json", "frames": 14, "t": 1794464301.071876}

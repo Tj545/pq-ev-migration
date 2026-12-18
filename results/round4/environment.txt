@@ -1,0 +1,3 @@
+date: 2026-11-12T11:47:23+05:30
+Linux nitk 7.0.0-28-generic #28~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Jul  1 15:50:57 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+b988ad3 Round 4: transport-aware ADE (N13), latency-shaping bound (N14), cert-chain cost projection (N15), pool handshake deadline (A8e); trans.md made self-contained (Part C)

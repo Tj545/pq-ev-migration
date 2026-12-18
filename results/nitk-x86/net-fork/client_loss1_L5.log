@@ -1,0 +1,5 @@
+HANDSHAKE OK kem=ML-KEM-1024 sig=ML-DSA-87 level=5 policy=2.00 hs_ms=62.724 tx=1678 rx=6340
+RUNS ok=200/200
+HANDSHAKE OK kem=ML-KEM-1024 sig=ML-DSA-87 level=5 policy=2.00 hs_ms=63.386 tx=1678 rx=6340
+TRANSFER OK bytes=1048576 ms=346.369 MBps=3.03 sha256_match=yes
+RUNS ok=5/5

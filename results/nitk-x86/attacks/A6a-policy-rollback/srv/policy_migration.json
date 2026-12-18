@@ -1,0 +1,30 @@
+{
+  "organization": "Adaptive PQC Framework",
+  "policy_version": "2.0",
+  "comment": "Migration-period policy: hybrid preferred, classical fallback only for legacy peers that ask for no floor.",
+
+  "allowed_kems": [
+    "X25519+ML-KEM-768",
+    "ML-KEM-768",
+    "ML-KEM-1024",
+    "X25519"
+  ],
+
+  "allowed_signatures": [
+    "ML-DSA-65",
+    "ML-DSA-87",
+    "Ed25519"
+  ],
+
+  "minimum_security_level": 3,
+
+  "allow_classical_fallback": true,
+
+  "prefer_hybrid": true,
+
+  "preferred_kem": "X25519+ML-KEM-768",
+
+  "preferred_signature": "ML-DSA-65",
+
+  "priority": "security"
+}

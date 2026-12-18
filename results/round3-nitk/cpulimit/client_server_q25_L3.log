@@ -1,0 +1,2 @@
+HANDSHAKE OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 hs_ms=1.972 tx=1188 rx=4638
+RUNS ok=100/100

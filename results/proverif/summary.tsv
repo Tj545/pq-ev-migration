@@ -1,0 +1,7 @@
+variant	Q0_reach	Q1_agreement	Q2_downgrade	Q3_secrecy_fs	Q4_client_floor	seconds
+FULL	false	true	true	true	true	18.35
+NO_OFFER_BINDING	false	false	RESULT (even event(ClientAccepts(LEVEL3,h1,sh_35,k_3)) ==> event(ServerFinishedSent(h1,sh_35,k_3)) is false.)	false	true	true	24.74
+NO_PINNING	false	false	RESULT (even event(ClientAccepts(LEVEL3,h1,sh_35,k_3)) ==> event(ServerFinishedSent(h1,sh_35,k_3)) is false.)	false	false	true	19.83
+NO_CLIENT_FLOOR	false	false	RESULT (even event(ClientAccepts(LEVEL3,h1,sh_35,k_3)) ==> event(ServerFinishedSent(h1,sh_35,k_3)) is false.)	false	false	false	20.35
+NO_CLIENT_FLOOR+NO_QUANTUM	false	true	true	true	true	21.93
+original ProVerif.pv: 5 true, 1 false (RESULT lines)

@@ -1,0 +1,372 @@
+=================== NO_CLIENT_FLOOR : secrecy
+attacker(mac(finS(kdf(kss(X25519K,pkS_35,r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(X25519K,ED25519,v_3,ph_3,ns_35),pkS_35,kct(X25519K,pkS_35,r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(X25519K,ED25519,v_3,ph_3,ns_35),pkS_35,kct(X25519K,pkS_35,r_3))),sign(ED25519,skED[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(X25519K,ED25519,v_3,ph_3,ns_35),pkS_35,kct(X25519K,pkS_35,r_3))))))))).
+
+29. The message (X25519K,ED25519,v_3,ph_3,ns_35) that the attacker may have by 6 may be received at input {623}.
+The message pkS_35 that the attacker may have by 7 may be received at input {626}.
+The message sign(ED25519,skED[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(X25519K,ED25519,v_3,ph_3,ns_35),pkS_35,kct(X25519K,pkS_35,r_3))))) that the attacker may have by 24 may be received at input {633}.
+The message mac(finS(kdf(kss(X25519K,pkS_35,r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(X25519K,ED25519,v_3,ph_3,ns_35),pkS_35,kct(X25519K,pkS_35,r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(X25519K,ED25519,v_3,ph_3,ns_35),pkS_35,kct(X25519K,pkS_35,r_3))),sign(ED25519,skED[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(X25519K,ED25519,v_3,ph_3,ns_35),pkS_35,kct(X25519K,pkS_35,r_3)))))))) that the attacker may have by 28 may be received at input {637}.
+So the message senc(secretPQ[],kdf(kss(X25519K,pkS_35,r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(X25519K,ED25519,v_3,ph_3,ns_35),pkS_35,kct(X25519K,pkS_35,r_3))))) may be sent to the attacker at output {642}.
+attacker(senc(secretPQ[],kdf(kss(X25519K,pkS_35,r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(X25519K,ED25519,v_3,ph_3,ns_35),pkS_35,kct(X25519K,pkS_35,r_3)))))).
+
+30. By 29, the attacker may know senc(secretPQ[],kdf(kss(X25519K,pkS_35,r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(X25519K,ED25519,v_3,ph_3,ns_35),pkS_35,kct(X25519K,pkS_35,r_3))))).
+By 18, the attacker may know kdf(kss(X25519K,pkS_35,r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(X25519K,ED25519,v_3,ph_3,ns_35),pkS_35,kct(X25519K,pkS_35,r_3)))).
+Using the function sdec the attacker may obtain secretPQ[].
+attacker(secretPQ[]).
+
+31. By 30, the attacker may know secretPQ[].
+So the attacker may know secretPQ[] in phase 1.
+attacker_p1(secretPQ[]).
+
+32. By 31, attacker_p1(secretPQ[]).
+The goal is reached, represented in the following fact:
+attacker_p1(secretPQ[]).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new sk65: skey creating sk65_3 at {1}
+
+new sk87: skey creating sk87_3 at {2}
+
+new skED: skey creating skED_3 at {3}
+
+out(c, (~M,~M_1,~M_2)) with ~M = spk(MLDSA65,sk65_3), ~M_1 = spk(MLDSA87,sk87_3), ~M_2 = spk(ED25519,skED_3) at {7}
+
+new nc_2: nonce creating nc_6 at {619} in copy a
+
+event ClientOffers((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6)) at {621} in copy a
+
+out(c, (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3)) with ~M_3 = nc_6 at {622} in copy a
+
+in(c, (X25519K,ED25519,a_1,a_2,a_3)) at {623} in copy a
+
+in(c, a_4) at {626} in copy a
+
+new r: coins creating r_4 at {627} in copy a
+
+out(c, ~M_4) with ~M_4 = kct(X25519K,a_4,r_4) at {630} in copy a
+
+in(c, sign(ED25519,qbreak_sig(~M_2),(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(X25519K,ED25519,a_1,a_2,a_3),a_4,~M_4))))) with sign(ED25519,qbreak_sig(~M_2),(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(X25519K,ED25519,a_1,a_2,a_3),a_4,~M_4)))) = sign(ED25519,skED_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(X25519K,ED25519,a_1,a_2,a_3),a_4,kct(X25519K,a_4,r_4))))) at {633} in copy a
+
+in(c, mac(finS(kdf(qbreak_kem(~M_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(X25519K,ED25519,a_1,a_2,a_3),a_4,~M_4)))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(X25519K,ED25519,a_1,a_2,a_3),a_4,~M_4)),sign(ED25519,qbreak_sig(~M_2),(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(X25519K,ED25519,a_1,a_2,a_3),a_4,~M_4)))))))) with mac(finS(kdf(qbreak_kem(~M_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(X25519K,ED25519,a_1,a_2,a_3),a_4,~M_4)))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(X25519K,ED25519,a_1,a_2,a_3),a_4,~M_4)),sign(ED25519,qbreak_sig(~M_2),(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(X25519K,ED25519,a_1,a_2,a_3),a_4,~M_4))))))) = mac(finS(kdf(kss(X25519K,a_4,r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(X25519K,ED25519,a_1,a_2,a_3),a_4,kct(X25519K,a_4,r_4))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(X25519K,ED25519,a_1,a_2,a_3),a_4,kct(X25519K,a_4,r_4))),sign(ED25519,skED_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(X25519K,ED25519,a_1,a_2,a_3),a_4,kct(X25519K,a_4,r_4)))))))) at {637} in copy a
+
+event ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(X25519K,ED25519,a_1,a_2,a_3),kdf(kss(X25519K,a_4,r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(X25519K,ED25519,a_1,a_2,a_3),a_4,kct(X25519K,a_4,r_4))))) at {640} in copy a
+
+out(c, ~M_5) with ~M_5 = mac(finC(kdf(kss(X25519K,a_4,r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(X25519K,ED25519,a_1,a_2,a_3),a_4,kct(X25519K,a_4,r_4))))),h((h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(X25519K,ED25519,a_1,a_2,a_3),a_4,kct(X25519K,a_4,r_4))),sign(ED25519,skED_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(X25519K,ED25519,a_1,a_2,a_3),a_4,kct(X25519K,a_4,r_4))))))),mac(finS(kdf(kss(X25519K,a_4,r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(X25519K,ED25519,a_1,a_2,a_3),a_4,kct(X25519K,a_4,r_4))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(X25519K,ED25519,a_1,a_2,a_3),a_4,kct(X25519K,a_4,r_4))),sign(ED25519,skED_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(X25519K,ED25519,a_1,a_2,a_3),a_4,kct(X25519K,a_4,r_4))))))))))) at {641} in copy a
+
+out(c, ~M_6) with ~M_6 = senc(secretPQ,kdf(kss(X25519K,a_4,r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(X25519K,ED25519,a_1,a_2,a_3),a_4,kct(X25519K,a_4,r_4))))) at {642} in copy a
+
+The attacker has the message sdec(~M_6,kdf(qbreak_kem(~M_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(X25519K,ED25519,a_1,a_2,a_3),a_4,~M_4)))) = secretPQ in phase 1.
+A trace has been found.
+RESULT not attacker_p1(secretPQ[]) is false.
+=================== NO_CLIENT_FLOOR : downgrade
+
+27. By 26, the attacker may know kss(HYBRID768,kpk(HYBRID768,sk_32),r_3).
+By 17, the attacker may know h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))).
+Using the function kdf the attacker may obtain kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))).
+attacker(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))).
+
+28. By 27, the attacker may know kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))).
+Using the function finS the attacker may obtain finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))).
+attacker(finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))).
+
+29. By 28, the attacker may know finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))).
+By 25, the attacker may know h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))),sign(ED25519,skED[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))))).
+Using the function mac the attacker may obtain mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))),sign(ED25519,skED[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))))).
+attacker(mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))),sign(ED25519,skED[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))))))).
+
+30. The message (HYBRID768,ED25519,v_3,ph_3,ns_35) that the attacker may have by 6 may be received at input {623}.
+The message kpk(HYBRID768,sk_32) that the attacker may have by 8 may be received at input {626}.
+The message sign(ED25519,skED[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))) that the attacker may have by 23 may be received at input {633}.
+The message mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))),sign(ED25519,skED[],(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))))) that the attacker may have by 29 may be received at input {637}.
+So event ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))) may be executed at {640}.
+event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))).
+
+31. By 30, event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))).
+The goal is reached, represented in the following fact:
+event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,ED25519,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new sk65: skey creating sk65_3 at {1}
+
+new sk87: skey creating sk87_3 at {2}
+
+new skED: skey creating skED_3 at {3}
+
+out(c, (~M,~M_1,~M_2)) with ~M = spk(MLDSA65,sk65_3), ~M_1 = spk(MLDSA87,sk87_3), ~M_2 = spk(ED25519,skED_3) at {7}
+
+new nc_2: nonce creating nc_6 at {619} in copy a
+
+event ClientOffers((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6)) at {621} in copy a
+
+out(c, (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3)) with ~M_3 = nc_6 at {622} in copy a
+
+in(c, (HYBRID768,ED25519,a_1,a_2,a_3)) at {623} in copy a
+
+in(c, kpk(HYBRID768,a_4)) at {626} in copy a
+
+new r: coins creating r_4 at {627} in copy a
+
+out(c, ~M_4) with ~M_4 = kct(HYBRID768,kpk(HYBRID768,a_4),r_4) at {630} in copy a
+
+in(c, sign(ED25519,qbreak_sig(~M_2),(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4))))) with sign(ED25519,qbreak_sig(~M_2),(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))) = sign(ED25519,skED_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))) at {633} in copy a
+
+in(c, mac(finS(kdf(kdec(HYBRID768,a_4,~M_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)),sign(ED25519,qbreak_sig(~M_2),(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))))))) with mac(finS(kdf(kdec(HYBRID768,a_4,~M_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)),sign(ED25519,qbreak_sig(~M_2),(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4))))))) = mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,a_4),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))),sign(ED25519,skED_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4)))))))) at {637} in copy a
+
+event ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,ED25519,a_1,a_2,a_3),kdf(kss(HYBRID768,kpk(HYBRID768,a_4),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))) at {640} in copy a (goal)
+
+The event ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,ED25519,a_1,a_2,a_3),kdf(kss(HYBRID768,kpk(HYBRID768,a_4),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,ED25519,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))) is executed at {640} in copy a.
+A trace has been found.
+RESULT event(ClientAccepts(LEVEL3,h1,(ka,sa,v_3,ph_3,ns_35),k_3)) ==> event(ServerSelects(h1,ka,sa,v_3)) is false.
+=================== NO_OFFER_BINDING : secrecy
+11000 rules inserted. Base: 6594 rules (4580 with conclusion selected). Queue: 3601 rules.
+11200 rules inserted. Base: 6794 rules (4580 with conclusion selected). Queue: 3601 rules.
+11400 rules inserted. Base: 6994 rules (4580 with conclusion selected). Queue: 3601 rules.
+11600 rules inserted. Base: 7194 rules (4580 with conclusion selected). Queue: 3601 rules.
+11800 rules inserted. Base: 7394 rules (4580 with conclusion selected). Queue: 3601 rules.
+12000 rules inserted. Base: 7594 rules (4580 with conclusion selected). Queue: 3601 rules.
+12200 rules inserted. Base: 7794 rules (4580 with conclusion selected). Queue: 3601 rules.
+12400 rules inserted. Base: 7994 rules (4580 with conclusion selected). Queue: 3601 rules.
+12600 rules inserted. Base: 8194 rules (4580 with conclusion selected). Queue: 3601 rules.
+12800 rules inserted. Base: 8393 rules (4580 with conclusion selected). Queue: 3600 rules.
+13000 rules inserted. Base: 8592 rules (4580 with conclusion selected). Queue: 3599 rules.
+13200 rules inserted. Base: 8792 rules (4580 with conclusion selected). Queue: 3599 rules.
+13400 rules inserted. Base: 8991 rules (4580 with conclusion selected). Queue: 3598 rules.
+13600 rules inserted. Base: 9191 rules (4580 with conclusion selected). Queue: 3598 rules.
+13800 rules inserted. Base: 9390 rules (4580 with conclusion selected). Queue: 3597 rules.
+14000 rules inserted. Base: 9590 rules (4580 with conclusion selected). Queue: 3597 rules.
+14200 rules inserted. Base: 9679 rules (4580 with conclusion selected). Queue: 3932 rules.
+14400 rules inserted. Base: 9765 rules (4580 with conclusion selected). Queue: 4076 rules.
+14600 rules inserted. Base: 9965 rules (4580 with conclusion selected). Queue: 3876 rules.
+14800 rules inserted. Base: 10165 rules (4580 with conclusion selected). Queue: 3676 rules.
+15000 rules inserted. Base: 10365 rules (4580 with conclusion selected). Queue: 3476 rules.
+15200 rules inserted. Base: 10565 rules (4580 with conclusion selected). Queue: 3276 rules.
+15400 rules inserted. Base: 10765 rules (4580 with conclusion selected). Queue: 3076 rules.
+15600 rules inserted. Base: 10965 rules (4580 with conclusion selected). Queue: 2876 rules.
+15800 rules inserted. Base: 11165 rules (4580 with conclusion selected). Queue: 2676 rules.
+16000 rules inserted. Base: 11365 rules (4580 with conclusion selected). Queue: 2476 rules.
+16200 rules inserted. Base: 11565 rules (4580 with conclusion selected). Queue: 2276 rules.
+16400 rules inserted. Base: 11765 rules (4580 with conclusion selected). Queue: 2076 rules.
+16600 rules inserted. Base: 11965 rules (4580 with conclusion selected). Queue: 1876 rules.
+16800 rules inserted. Base: 12165 rules (4580 with conclusion selected). Queue: 1676 rules.
+17000 rules inserted. Base: 12365 rules (4580 with conclusion selected). Queue: 1476 rules.
+17200 rules inserted. Base: 12565 rules (4580 with conclusion selected). Queue: 1276 rules.
+17400 rules inserted. Base: 12765 rules (4580 with conclusion selected). Queue: 1076 rules.
+17600 rules inserted. Base: 12965 rules (4580 with conclusion selected). Queue: 876 rules.
+17800 rules inserted. Base: 13051 rules (4580 with conclusion selected). Queue: 796 rules.
+18000 rules inserted. Base: 13061 rules (4580 with conclusion selected). Queue: 796 rules.
+18200 rules inserted. Base: 13077 rules (4588 with conclusion selected). Queue: 756 rules.
+18400 rules inserted. Base: 13129 rules (4638 with conclusion selected). Queue: 610 rules.
+18600 rules inserted. Base: 13183 rules (4688 with conclusion selected). Queue: 468 rules.
+18800 rules inserted. Base: 13245 rules (4748 with conclusion selected). Queue: 332 rules.
+19000 rules inserted. Base: 13351 rules (4804 with conclusion selected). Queue: 270 rules.
+19200 rules inserted. Base: 13531 rules (4804 with conclusion selected). Queue: 360 rules.
+19400 rules inserted. Base: 13724 rules (4804 with conclusion selected). Queue: 415 rules.
+19600 rules inserted. Base: 13909 rules (4804 with conclusion selected). Queue: 484 rules.
+19800 rules inserted. Base: 14109 rules (4804 with conclusion selected). Queue: 575 rules.
+20000 rules inserted. Base: 14309 rules (4804 with conclusion selected). Queue: 672 rules.
+20200 rules inserted. Base: 14421 rules (4804 with conclusion selected). Queue: 724 rules.
+20400 rules inserted. Base: 14521 rules (4804 with conclusion selected). Queue: 791 rules.
+20600 rules inserted. Base: 14622 rules (4804 with conclusion selected). Queue: 858 rules.
+20800 rules inserted. Base: 14715 rules (4804 with conclusion selected). Queue: 872 rules.
+21000 rules inserted. Base: 14811 rules (4804 with conclusion selected). Queue: 876 rules.
+21200 rules inserted. Base: 14897 rules (4804 with conclusion selected). Queue: 885 rules.
+21400 rules inserted. Base: 14983 rules (4804 with conclusion selected). Queue: 877 rules.
+21600 rules inserted. Base: 15107 rules (4804 with conclusion selected). Queue: 740 rules.
+21800 rules inserted. Base: 15247 rules (4804 with conclusion selected). Queue: 628 rules.
+22000 rules inserted. Base: 15378 rules (4804 with conclusion selected). Queue: 511 rules.
+22200 rules inserted. Base: 15500 rules (4804 with conclusion selected). Queue: 385 rules.
+22400 rules inserted. Base: 15667 rules (4804 with conclusion selected). Queue: 204 rules.
+22600 rules inserted. Base: 15867 rules (4804 with conclusion selected). Queue: 4 rules.
+Starting query not attacker_p1(secretPQ[])
+RESULT not attacker_p1(secretPQ[]) is true.
+=================== NO_OFFER_BINDING : downgrade
+event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3)))))).
+
+18. By 17, event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3)))))).
+The goal is reached, represented in the following fact:
+event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,V1,PH1,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_32),r_3),h(((HYBRID768,MLDSA65,V1,PH1,ns_35),kpk(HYBRID768,ksk_32),kct(HYBRID768,kpk(HYBRID768,ksk_32),r_3)))))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new sk65: skey creating sk65_3 at {1}
+
+new sk87: skey creating sk87_3 at {2}
+
+new skED: skey creating skED_3 at {3}
+
+out(c, (~M,~M_1,~M_2)) with ~M = spk(MLDSA65,sk65_3), ~M_1 = spk(MLDSA87,sk87_3), ~M_2 = spk(ED25519,skED_3) at {7}
+
+new nc_2: nonce creating nc_7 at {619} in copy a
+
+event ClientOffers((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_7)) at {621} in copy a
+
+out(c, (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3)) with ~M_3 = nc_7 at {622} in copy a
+
+in(c, (a_1,HYBRID768,a_2,MLDSA65,LEVEL0,a_3)) at {318} in copy a_4
+
+event ServerSelects((a_1,HYBRID768,a_2,MLDSA65,LEVEL0,a_3),HYBRID768,MLDSA65,V1) at {413} in copy a_4
+
+new ns_21: nonce creating ns_36 at {414} in copy a_4
+
+out(c, (HYBRID768,MLDSA65,V1,PH1,~M_4)) with ~M_4 = ns_36 at {416} in copy a_4
+
+new ksk_21: kemsk creating ksk_33 at {417} in copy a_4
+
+out(c, ~M_5) with ~M_5 = kpk(HYBRID768,ksk_33) at {419} in copy a_4
+
+in(c, (HYBRID768,MLDSA65,V1,PH1,~M_4)) with ~M_4 = ns_36 at {623} in copy a
+
+in(c, ~M_5) with ~M_5 = kpk(HYBRID768,ksk_33) at {627} in copy a
+
+new r: coins creating r_4 at {628} in copy a
+
+out(c, ~M_6) with ~M_6 = kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4) at {631} in copy a
+
+in(c, ~M_6) with ~M_6 = kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4) at {420} in copy a_4
+
+out(c, ~M_7) with ~M_7 = sign(MLDSA65,sk65_3,(AUTHL,h(((HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))) at {426} in copy a_4
+
+event ServerFinishedSent((a_1,HYBRID768,a_2,MLDSA65,LEVEL0,a_3),(HYBRID768,MLDSA65,V1,PH1,ns_36),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_33),r_4),h(((HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))) at {428} in copy a_4
+
+out(c, ~M_8) with ~M_8 = mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,ksk_33),r_4),h(((HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))),h((h(((HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))),sign(MLDSA65,sk65_3,(AUTHL,h(((HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4)))))))) at {429} in copy a_4
+
+in(c, ~M_7) with ~M_7 = sign(MLDSA65,sk65_3,(AUTHL,h(((HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))) at {634} in copy a
+
+in(c, ~M_8) with ~M_8 = mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,ksk_33),r_4),h(((HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))),h((h(((HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))),sign(MLDSA65,sk65_3,(AUTHL,h(((HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4)))))))) at {638} in copy a
+
+event ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_7),(HYBRID768,MLDSA65,V1,PH1,ns_36),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_33),r_4),h(((HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))) at {641} in copy a (goal)
+
+The event ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_7),(HYBRID768,MLDSA65,V1,PH1,ns_36),kdf(kss(HYBRID768,kpk(HYBRID768,ksk_33),r_4),h(((HYBRID768,MLDSA65,V1,PH1,ns_36),kpk(HYBRID768,ksk_33),kct(HYBRID768,kpk(HYBRID768,ksk_33),r_4))))) is executed at {641} in copy a.
+A trace has been found.
+RESULT event(ClientAccepts(LEVEL3,h1,(ka,sa,v_3,ph_3,ns_35),k_3)) ==> event(ServerSelects(h1,ka,sa,v_3)) is false.
+=================== NO_PINNING : secrecy
+attacker(mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))),sign(MLDSA65,k_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))))))).
+
+30. The message (HYBRID768,MLDSA65,v_3,ph_3,ns_35) that the attacker may have by 6 may be received at input {623}.
+The message kpk(HYBRID768,sk_32) that the attacker may have by 8 may be received at input {627}.
+The message (spk(MLDSA65,k_3),sign(MLDSA65,k_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))) that the attacker may have by 25 may be received at input {634}.
+The message mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))),sign(MLDSA65,k_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))))) that the attacker may have by 29 may be received at input {638}.
+So the message senc(secretPQ[],kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))) may be sent to the attacker at output {643}.
+attacker(senc(secretPQ[],kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))).
+
+31. By 30, the attacker may know senc(secretPQ[],kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))).
+By 19, the attacker may know kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))).
+Using the function sdec the attacker may obtain secretPQ[].
+attacker(secretPQ[]).
+
+32. By 31, the attacker may know secretPQ[].
+So the attacker may know secretPQ[] in phase 1.
+attacker_p1(secretPQ[]).
+
+33. By 32, attacker_p1(secretPQ[]).
+The goal is reached, represented in the following fact:
+attacker_p1(secretPQ[]).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new sk65: skey creating sk65_3 at {1}
+
+new sk87: skey creating sk87_3 at {2}
+
+new skED: skey creating skED_3 at {3}
+
+out(c, (~M,~M_1,~M_2)) with ~M = spk(MLDSA65,sk65_3), ~M_1 = spk(MLDSA87,sk87_3), ~M_2 = spk(ED25519,skED_3) at {7}
+
+new nc_2: nonce creating nc_6 at {619} in copy a
+
+event ClientOffers((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6)) at {621} in copy a
+
+out(c, (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3)) with ~M_3 = nc_6 at {622} in copy a
+
+in(c, (HYBRID768,MLDSA65,a_1,a_2,a_3)) at {623} in copy a
+
+in(c, kpk(HYBRID768,a_4)) at {627} in copy a
+
+new r: coins creating r_4 at {628} in copy a
+
+out(c, ~M_4) with ~M_4 = kct(HYBRID768,kpk(HYBRID768,a_4),r_4) at {631} in copy a
+
+in(c, (spk(MLDSA65,a_5),sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))))) with sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))) = sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))) at {634} in copy a
+
+in(c, mac(finS(kdf(kdec(HYBRID768,a_4,~M_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)),sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))))))) with mac(finS(kdf(kdec(HYBRID768,a_4,~M_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)),sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4))))))) = mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,a_4),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))),sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4)))))))) at {638} in copy a
+
+event ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kdf(kss(HYBRID768,kpk(HYBRID768,a_4),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))) at {641} in copy a
+
+out(c, ~M_5) with ~M_5 = mac(finC(kdf(kss(HYBRID768,kpk(HYBRID768,a_4),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))),h((h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))),sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))))),mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,a_4),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))),sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))))))))) at {642} in copy a
+
+out(c, ~M_6) with ~M_6 = senc(secretPQ,kdf(kss(HYBRID768,kpk(HYBRID768,a_4),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))) at {643} in copy a
+
+The attacker has the message sdec(~M_6,kdf(kdec(HYBRID768,a_4,~M_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))) = secretPQ in phase 1.
+A trace has been found.
+RESULT not attacker_p1(secretPQ[]) is false.
+=================== NO_PINNING : downgrade
+
+27. By 26, the attacker may know kss(HYBRID768,kpk(HYBRID768,sk_32),r_3).
+By 17, the attacker may know h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))).
+Using the function kdf the attacker may obtain kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))).
+attacker(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))).
+
+28. By 27, the attacker may know kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))).
+Using the function finS the attacker may obtain finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))).
+attacker(finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))).
+
+29. By 28, the attacker may know finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))).
+By 25, the attacker may know h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))),sign(MLDSA65,k_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))))).
+Using the function mac the attacker may obtain mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))),sign(MLDSA65,k_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))))).
+attacker(mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))),sign(MLDSA65,k_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))))))).
+
+30. The message (HYBRID768,MLDSA65,v_3,ph_3,ns_35) that the attacker may have by 6 may be received at input {623}.
+The message kpk(HYBRID768,sk_32) that the attacker may have by 8 may be received at input {627}.
+The message (spk(MLDSA65,k_3),sign(MLDSA65,k_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))) that the attacker may have by 23 may be received at input {634}.
+The message mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))),sign(MLDSA65,k_3,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))))) that the attacker may have by 29 may be received at input {638}.
+So event ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3))))) may be executed at {641}.
+event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))).
+
+31. By 30, event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))).
+The goal is reached, represented in the following fact:
+event(ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kdf(kss(HYBRID768,kpk(HYBRID768,sk_32),r_3),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_5),(HYBRID768,MLDSA65,v_3,ph_3,ns_35),kpk(HYBRID768,sk_32),kct(HYBRID768,kpk(HYBRID768,sk_32),r_3)))))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new sk65: skey creating sk65_3 at {1}
+
+new sk87: skey creating sk87_3 at {2}
+
+new skED: skey creating skED_3 at {3}
+
+out(c, (~M,~M_1,~M_2)) with ~M = spk(MLDSA65,sk65_3), ~M_1 = spk(MLDSA87,sk87_3), ~M_2 = spk(ED25519,skED_3) at {7}
+
+new nc_2: nonce creating nc_6 at {619} in copy a
+
+event ClientOffers((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6)) at {621} in copy a
+
+out(c, (HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3)) with ~M_3 = nc_6 at {622} in copy a
+
+in(c, (HYBRID768,MLDSA65,a_1,a_2,a_3)) at {623} in copy a
+
+in(c, kpk(HYBRID768,a_4)) at {627} in copy a
+
+new r: coins creating r_4 at {628} in copy a
+
+out(c, ~M_4) with ~M_4 = kct(HYBRID768,kpk(HYBRID768,a_4),r_4) at {631} in copy a
+
+in(c, (spk(MLDSA65,a_5),sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))))) with sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))) = sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))) at {634} in copy a
+
+in(c, mac(finS(kdf(kdec(HYBRID768,a_4,~M_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)),sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))))))) with mac(finS(kdf(kdec(HYBRID768,a_4,~M_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4)),sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,~M_3),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),~M_4))))))) = mac(finS(kdf(kss(HYBRID768,kpk(HYBRID768,a_4),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))),h((h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))),sign(MLDSA65,a_5,(AUTHL,h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4)))))))) at {638} in copy a
+
+event ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kdf(kss(HYBRID768,kpk(HYBRID768,a_4),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))) at {641} in copy a (goal)
+
+The event ClientAccepts(LEVEL3,(HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kdf(kss(HYBRID768,kpk(HYBRID768,a_4),r_4),h(((HYBRID768,X25519K,MLDSA65,ED25519,LEVEL3,nc_6),(HYBRID768,MLDSA65,a_1,a_2,a_3),kpk(HYBRID768,a_4),kct(HYBRID768,kpk(HYBRID768,a_4),r_4))))) is executed at {641} in copy a.
+A trace has been found.
+RESULT event(ClientAccepts(LEVEL3,h1,(ka,sa,v_3,ph_3,ns_35),k_3)) ==> event(ServerSelects(h1,ka,sa,v_3)) is false.

@@ -1,0 +1,7 @@
+date: 2026-11-12T04:49:24+00:00
+host: ip-172-31-46-96
+Linux ip-172-31-46-96 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:50:22 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+Architecture:                            aarch64
+Model name:                              Neoverse-N1
+server_host: local  repeats: 50
+440371c Entry 028: ADE tie-break, early client confirmation (+A4c/A4d), ProVerif Q5 + NO_POLICY_CHECK, link/cpulimit/energy experiments, run_round3

@@ -1,0 +1,14 @@
+{"dir": "c2s-replayed", "type": "CLIENT_HELLO", "len": 50, "sha256": "450eaa45e0b6c6e9", "hello": {"min": 3, "stage": 1, "kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["ML-DSA-65", "ML-DSA-87", "Ed25519"]}, "t": 1794464276.095049}
+{"dir": "s2c", "type": "SERVER_HELLO", "len": 73, "sha256": "004dfdd4fbe51056", "server_hello": {"kem": "ML-KEM-1024", "sig": "ML-DSA-87", "level": 5, "policy_version": 100}, "t": 1794464276.095599}
+{"dir": "s2c", "type": "SERVER_KEX", "len": 1568, "sha256": "c73181cd290b5f93", "t": 1794464276.095621}
+{"dir": "c2s-replayed", "type": "CLIENT_KEX", "len": 1568, "sha256": "ba64e1b873388e00", "t": 1794464276.095638}
+{"dir": "s2c", "type": "SERVER_AUTH", "len": 4635, "sha256": "805feef04d216d5b", "t": 1794464276.095954}
+{"dir": "s2c", "type": "SERVER_FINISHED", "len": 32, "sha256": "99baf8240c4608d7", "t": 1794464276.095987}
+{"dir": "c2s-replayed", "type": "CLIENT_FINISHED", "len": 32, "sha256": "5f1de073c312fbe9", "t": 1794464276.096002}
+{"dir": "c2s-replayed", "type": "APP_DATA", "len": 16400, "sha256": "82ce519b2903f4d3", "t": 1794464276.096019}
+{"dir": "c2s-replayed", "type": "APP_DATA", "len": 16400, "sha256": "4c0b874c74268b02", "t": 1794464276.096055}
+{"dir": "c2s-replayed", "type": "APP_DATA", "len": 16400, "sha256": "0dd5b26c72844a49", "t": 1794464276.096074}
+{"dir": "c2s-replayed", "type": "APP_DATA", "len": 16400, "sha256": "ea0dbaefe8246d95", "t": 1794464276.096092}
+{"dir": "c2s-replayed", "type": "APP_DATA", "len": 16, "sha256": "378bf94ca2cef0ad", "t": 1794464276.096097}
+{"dir": "s2c", "type": "ALERT", "len": 1, "sha256": "084fed08b978af4d", "alert": 3, "t": 1794464276.096108}
+{"event": "replay-client-result", "server_signed": true, "frames": ["SERVER_HELLO", "SERVER_KEX", "SERVER_AUTH", "SERVER_FINISHED", "ALERT"], "t": 1794464276.096115}

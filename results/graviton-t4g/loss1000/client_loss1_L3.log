@@ -1,0 +1,5 @@
+HANDSHAKE OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 hs_ms=64.580 tx=1198 rx=4638
+RUNS ok=1000/1000
+HANDSHAKE OK kem=ML-KEM-768 sig=ML-DSA-65 level=3 policy=2.00 hs_ms=92.409 tx=1198 rx=4638
+TRANSFER OK bytes=65536 ms=40.344 MBps=1.62 sha256_match=yes
+RUNS ok=5/5

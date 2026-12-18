@@ -1,0 +1,12 @@
+{"event": "relay-listening", "listen": 9650, "upstream": "127.0.0.1:9601", "mode": "floor", "t": 1794458370.358217}
+{"dir": "c2s", "modified": false, "type": "CLIENT_HELLO", "len": 40, "sha256": "51519b8823893852", "hello": {"min": 0, "stage": 0, "kems": ["X25519"], "sigs": ["Ed25519"]}, "t": 1794458370.639435}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 73, "sha256": "1fe69f36bb9ddf16", "server_hello": {"kem": "X25519", "sig": "Ed25519", "level": 0, "policy_version": 200}, "t": 1794458370.662115}
+{"dir": "s2c", "modified": false, "type": "SERVER_KEX", "len": 32, "sha256": "866b4fe299f2523c", "t": 1794458370.662193}
+{"dir": "c2s", "modified": false, "type": "CLIENT_KEX", "len": 32, "sha256": "448acf315257ddd1", "t": 1794458370.662492}
+{"dir": "s2c", "modified": false, "type": "SERVER_AUTH", "len": 72, "sha256": "97d4d920174df75d", "t": 1794458370.66294}
+{"dir": "s2c", "modified": false, "type": "SERVER_FINISHED", "len": 32, "sha256": "f95bcaebaeaa025a", "t": 1794458370.662981}
+{"dir": "c2s", "modified": false, "type": "CLIENT_FINISHED", "len": 32, "sha256": "66dd37f02d7951a9", "t": 1794458370.663244}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16, "sha256": "d1ccc21b283f55a0", "t": 1794458370.663287}
+{"dir": "s2c", "modified": false, "type": "APP_DATA", "len": 56, "sha256": "12024285a9afbdbb", "t": 1794458370.663398}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794458370.663483}
+{"dir": "s2c", "event": "closed", "why": "peer closed", "t": 1794458370.663571}

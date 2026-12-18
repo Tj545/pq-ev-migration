@@ -1,0 +1,72 @@
+Listening on port 9706...
+Client connected.
+
+=== Received Frame ===
+Type   : 1
+Length : 1024
+
+Migration Stage Detected
+Client: HYBRID (mid-migration)
+Server: HYBRID (mid-migration)
+Negotiated Migration Mode: HYBRID
+
+========== Policy Loaded ==========
+Preferred KEM       : ML-KEM-1024
+Preferred Signature : ML-DSA-87
+Minimum Level       : 3
+Fallback Allowed    : No
+
+========== ADE Result ==========
+Selected KEM          : X25519+ML-KEM-768
+Selected Signature    : ECDSA-P256+ML-DSA-65
+===============================
+
+===== CLIENT HELLO =====
+Minimum Security Level : 1
+Nonce : 123456789
+
+Supported KEMs
+  X25519+ML-KEM-768
+  ML-KEM-768
+  ML-KEM-1024
+  X25519
+
+Supported Signatures
+  ECDSA-P256+ML-DSA-65
+  ML-DSA-65
+  ML-DSA-87
+  ECDSA-P256
+
+SERVER_HELLO sent.
+
+Negotiated KEM : ML-KEM-768
+
+========== ML-KEM ==========
+Key Pair Generated Successfully
+Public Key : 1184 bytes
+Secret Key : 2400 bytes
+ML-KEM key pair generated.
+DEBUG: Sending public key frame. Type=3, Length=1188, Key=1184 bytes
+ML-KEM Public Key sent (1184 bytes).
+DEBUG: Waiting for ciphertext...
+DEBUG: Ciphertext frame received. Type=4, Length=1092
+DEBUG: Ciphertext length field = 1088
+
+Received Ciphertext
+Length : 1088 bytes
+Decapsulation successful.
+ML-KEM decapsulation successful.
+
+Hybrid mode: performing a classical X25519 exchange with the client over the network.
+Hybrid shared secret combined (ML-KEM + X25519, 32 bytes).
+Shared secret bound into transcript.
+
+Server Transcript Hash:
+
+Transcript SHAKE-256:
+AF5075269E41A864EBC2FA265A08E3CB01FCF60820ECC9A13D3BDB147F869466
+Loaded persistent ML-DSA identity.
+Signature public key sent (1952 bytes).
+Transcript signed successfully.
+Signature Length : 3309 bytes
+Transcript signature sent.

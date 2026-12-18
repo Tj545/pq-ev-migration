@@ -1,0 +1,17 @@
+{"event": "relay-listening", "listen": 9802, "upstream": "127.0.0.1:9801", "mode": "pass", "t": 1794420481.678962}
+{"dir": "c2s", "modified": false, "type": "CLIENT_HELLO", "len": 50, "sha256": "679f293af20cee45", "hello": {"min": 3, "stage": 1, "kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["ML-DSA-65", "ML-DSA-87", "Ed25519"]}, "t": 1794420482.061556}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 73, "sha256": "012c7705ff72d1f1", "server_hello": {"kem": "ML-KEM-1024", "sig": "ML-DSA-87", "level": 5, "policy_version": 100}, "t": 1794420482.062908}
+{"dir": "s2c", "modified": false, "type": "SERVER_KEX", "len": 1568, "sha256": "6ea428a91d04b2ab", "t": 1794420482.062964}
+{"dir": "c2s", "modified": false, "type": "CLIENT_KEX", "len": 1568, "sha256": "af33f2cee320ef2e", "t": 1794420482.063182}
+{"dir": "s2c", "modified": false, "type": "SERVER_AUTH", "len": 4635, "sha256": "f71752e47bfc06f2", "t": 1794420482.063843}
+{"dir": "s2c", "modified": false, "type": "SERVER_FINISHED", "len": 32, "sha256": "07d21c8ba8009962", "t": 1794420482.063867}
+{"dir": "c2s", "modified": false, "type": "CLIENT_FINISHED", "len": 32, "sha256": "12491cc02389ce0c", "t": 1794420482.064037}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "aa13a955346f561b", "t": 1794420482.064099}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "c44f671ab976b373", "t": 1794420482.064138}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "cda2b81a78c769ce", "t": 1794420482.06418}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "1a9216ad7f925e1d", "t": 1794420482.064223}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16, "sha256": "d4c0947d007fdc0e", "t": 1794420482.064253}
+{"dir": "s2c", "modified": false, "type": "APP_DATA", "len": 56, "sha256": "7f366a724a015f9a", "t": 1794420482.064282}
+{"dir": "s2c", "event": "closed", "why": "peer closed", "t": 1794420482.064297}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794420482.064459}
+{"event": "recorded", "file": "/home/rao/Downloads/update_29th-20261111T160029Z-1-001/update_29th/trans/results/nitk-x86/attacks/flight.json", "frames": 13, "t": 1794420482.064853}

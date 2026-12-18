@@ -1,0 +1,13 @@
+config	role	peak_rss_KB	exit_native	massif_peak_heap_stack_B	exit_valgrind
+L1	server	6792	0	399952	0
+L1	client	6692	0	343256	0
+L3	server	6496	0	432688	0
+L3	client	6644	0	347000	0
+L5	server	6860	0	469720	0
+L5	client	6664	0	354040	0
+HYB	server	6524	0	456808	0
+HYB	client	6496	0	371136	0
+CLS	server	6272	0	380272	0
+CLS	client	6084	0	358296	0
+HYBS	server	6840	0	465240	0
+HYBS	client	6848	0	379536	0

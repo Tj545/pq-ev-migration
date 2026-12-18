@@ -1,0 +1,14 @@
+{"event": "relay-listening", "listen": 9826, "upstream": "127.0.0.1:9825", "mode": "tamper-app", "t": 1794464274.416656}
+{"dir": "c2s", "modified": false, "type": "CLIENT_HELLO", "len": 50, "sha256": "6835f88574fe124f", "hello": {"min": 3, "stage": 1, "kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["ML-DSA-65", "ML-DSA-87", "Ed25519"]}, "t": 1794464274.799442}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 73, "sha256": "3b5ace53cbd4899d", "server_hello": {"kem": "ML-KEM-1024", "sig": "ML-DSA-87", "level": 5, "policy_version": 100}, "t": 1794464274.800188}
+{"dir": "s2c", "modified": false, "type": "SERVER_KEX", "len": 1568, "sha256": "fca5b2d2fa4dbd6d", "t": 1794464274.800269}
+{"dir": "c2s", "modified": false, "type": "CLIENT_KEX", "len": 1568, "sha256": "8655b3ec547fb2d6", "t": 1794464274.800468}
+{"dir": "s2c", "modified": false, "type": "SERVER_AUTH", "len": 4635, "sha256": "369e26cba20d0fd8", "t": 1794464274.800979}
+{"dir": "s2c", "modified": false, "type": "SERVER_FINISHED", "len": 32, "sha256": "51c8746dc1171ea8", "t": 1794464274.801038}
+{"dir": "c2s", "modified": false, "type": "CLIENT_FINISHED", "len": 32, "sha256": "912d8a2081a121fe", "t": 1794464274.801317}
+{"dir": "c2s", "modified": true, "type": "APP_DATA", "len": 16400, "sha256": "08fa41775b1ac3da", "t": 1794464274.801406}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "5da05aa11efcb961", "t": 1794464274.80144}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "ad04f492de5d3357", "t": 1794464274.801466}
+{"dir": "c2s", "event": "closed", "why": "[Errno 104] Connection reset by peer", "t": 1794464274.801483}
+{"dir": "s2c", "modified": false, "type": "ALERT", "len": 1, "sha256": "084fed08b978af4d", "alert": 3, "t": 1794464274.801635}
+{"dir": "s2c", "event": "closed", "why": "[Errno 32] Broken pipe", "t": 1794464274.801667}

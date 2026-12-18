@@ -1,0 +1,4 @@
+policy v2.00 floor=3 fallback=no prefer_hybrid=yes caps=all identities=5
+Listening on port 9836...
+SESSION OK kem=X25519+ML-KEM-768 sig=Ed25519+ML-DSA-65 level=3 policy=2.00 key=d69d59562e2504ba hs_ms=2.860
+TRANSFER OK bytes=65536 total_ms=3.085

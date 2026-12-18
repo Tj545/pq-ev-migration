@@ -1,0 +1,17 @@
+N15 certificate-chain projection (pinned keys = 0 chain bytes; model: Dt = bytes*8/rate)
+
+signature  depth chain bytes   PLC 4.92Mbit    PLC 256kbit  LTE-M 300kbit  NB-IoT 26kbit
+Ed25519    1     396            +    0.6 ms    +   12.4 ms    +   10.6 ms    +  121.8 ms
+Ed25519    2     792            +    1.3 ms    +   24.8 ms    +   21.1 ms    +  243.7 ms
+Ed25519    3     1188           +    1.9 ms    +   37.1 ms    +   31.7 ms    +  365.5 ms
+ML-DSA-65  1     5561           +    9.0 ms    +  173.8 ms    +  148.3 ms    + 1711.1 ms
+ML-DSA-65  2     11122          +   18.1 ms    +  347.6 ms    +  296.6 ms    + 3422.2 ms
+ML-DSA-65  3     16683          +   27.1 ms    +  521.3 ms    +  444.9 ms    + 5133.2 ms
+ML-DSA-87  1     7519           +   12.2 ms    +  235.0 ms    +  200.5 ms    + 2313.5 ms
+ML-DSA-87  2     15038          +   24.5 ms    +  469.9 ms    +  401.0 ms    + 4627.1 ms
+ML-DSA-87  3     22557          +   36.7 ms    +  704.9 ms    +  601.5 ms    + 6940.6 ms
+
+Read: added handshake time vs the v1 pinned-key baseline, per extra
+certificate in the chain. A 2-deep ML-DSA-65 chain on NB-IoT adds
+3.42 s; the same chain on the 4.92 Mbit/s power line adds
+18 ms. Pinned keys avoid all of it, which is why v1 pins.

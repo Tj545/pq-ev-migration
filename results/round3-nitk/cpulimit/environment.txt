@@ -1,0 +1,10 @@
+date: 2026-11-12T10:33:45+05:30
+host: nitk
+Linux nitk 7.0.0-28-generic #28~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Jul  1 15:50:57 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+CPU(s):                                  20
+Model name:                              12th Gen Intel(R) Core(TM) i7-12700
+CPU(s) scaling MHz:                      36%
+governor: performance
+pinned cpu: 3  quotas: 100 50 25 10  repeats: 100
+systemd 255 (255.4-1ubuntu8.17)
+440371c Entry 028: ADE tie-break, early client confirmation (+A4c/A4d), ProVerif Q5 + NO_POLICY_CHECK, link/cpulimit/energy experiments, run_round3

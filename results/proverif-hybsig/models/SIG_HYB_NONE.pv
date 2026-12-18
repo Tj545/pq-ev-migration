@@ -1,0 +1,101 @@
+
+
+
+
+
+
+
+
+
+
+
+(*
+ * pqt_hybsig.pvt -- N9: hedging with the composite signature (entry 022)
+ * Thejas Rao, NITK.  Expanded by run_proverif_hybsig.sh into 12 variants:
+ *   SIG_MLDSA | SIG_ED | 1      (server authentication algorithm)
+ *   x  adversary: none | QUANTUM | LATTICE | QUANTUM+LATTICE
+ * QUANTUM  = a quantum computer breaks X25519 and Ed25519;
+ * LATTICE  = a (hypothetical) cryptanalytic break of ML-KEM / ML-DSA.
+ * The KEM is always the hybrid X25519+ML-KEM-768 (secret if either half
+ * holds). The composite signature is Ed25519 || ML-DSA-65 over
+ * (COMPOSITE label, message). Worst case for non-separability: in the
+ * 1 variants the SAME two keys also serve stand-alone Ed25519 and
+ * ML-DSA-65 signing oracles over the plain (AUTH, th) format, so the
+ * adversary can try to assemble or strip composite halves. (The code uses
+ * independent key pairs, which is strictly easier to prove.)
+ * Negotiation is fixed here on purpose: this model isolates the
+ * signature hedge; downgrade is covered by pqt_v1.pvt.
+ *)
+type skey. type pkey. type kemsk. type coins. type key. type nonce.
+free c: channel.
+fun AUTHL(): bitstring [data].
+fun COMPL(): bitstring [data].
+
+fun h(bitstring): bitstring.
+fun kdf(bitstring, bitstring): key.
+fun mac(key, bitstring): bitstring.
+fun senc(bitstring, key): bitstring.
+reduc forall m: bitstring, k: key; sdec(senc(m, k), k) = m.
+
+(* signatures: ED = Ed25519, Q = ML-DSA-65 *)
+fun pkE(skey): pkey.  fun sgE(skey, bitstring): bitstring.
+fun pkQ(skey): pkey.  fun sgQ(skey, bitstring): bitstring.
+reduc forall k: skey, m: bitstring; vE(pkE(k), m, sgE(k, m)) = true.
+reduc forall k: skey, m: bitstring; vQ(pkQ(k), m, sgQ(k, m)) = true.
+
+(* hybrid KEM: X25519 part and ML-KEM part, combined secret *)
+fun xpk(kemsk): bitstring.  fun xct(bitstring, coins): bitstring.  fun xss(bitstring, coins): bitstring.
+reduc forall s: kemsk, r: coins; xdec(s, xct(xpk(s), r)) = xss(xpk(s), r).
+fun mpk(kemsk): bitstring.  fun mct(bitstring, coins): bitstring.  fun mss(bitstring, coins): bitstring.
+reduc forall s: kemsk, r: coins; mdec(s, mct(mpk(s), r)) = mss(mpk(s), r).
+
+
+event ServerDone(bitstring, key).
+event ClientAccepts(bitstring, key).
+free secretData: bitstring [private].
+
+query n: bitstring, k: key; inj-event(ClientAccepts(n, k)) ==> inj-event(ServerDone(n, k)).
+query attacker(secretData).
+
+(* server authentication for algorithm SIG *)
+letfun authsig(skE: skey, skQ: skey, th: bitstring) =
+  (sgE(skE, (COMPL, AUTHL, th)), sgQ(skQ, (COMPL, AUTHL, th))).
+
+let Server(skE: skey, skQ: skey) =
+  in(c, nc: nonce);
+  new ns: nonce;
+  new s1: kemsk; new s2: kemsk;
+  out(c, (ns, xpk(s1), mpk(s2)));
+  in(c, (c1: bitstring, c2: bitstring));
+  let th = h((nc, ns, xpk(s1), mpk(s2), c1, c2)) in
+  let k = kdf((xdec(s1, c1), mdec(s2, c2)), th) in
+  out(c, authsig(skE, skQ, th));
+  event ServerDone(th, k);
+  out(c, mac(k, th)).
+
+let Client(pE: pkey, pQ: pkey) =
+  new nc: nonce;
+  out(c, nc);
+  in(c, (ns: nonce, px: bitstring, pm: bitstring));
+  new r1: coins; new r2: coins;
+  let c1 = xct(px, r1) in let c2 = mct(pm, r2) in
+  out(c, (c1, c2));
+  let th = h((nc, ns, px, pm, c1, c2)) in
+  let k = kdf((xss(px, r1), mss(pm, r2)), th) in
+  in(c, sg: bitstring);
+  let (g1: bitstring, g2: bitstring) = sg in
+  if vE(pE, (COMPL, AUTHL, th), g1) = true then
+  if vQ(pQ, (COMPL, AUTHL, th), g2) = true then
+  in(c, f: bitstring);
+  if f = mac(k, th) then
+  event ClientAccepts(th, k);
+  out(c, senc(secretData, k)).
+
+(* stand-alone use of the same keys with the plain format (key reuse) *)
+let PlainE(sk: skey) = in(c, th: bitstring); out(c, sgE(sk, (AUTHL, th))).
+let PlainQ(sk: skey) = in(c, th: bitstring); out(c, sgQ(sk, (AUTHL, th))).
+
+process
+  new skE: skey; new skQ: skey;
+  out(c, (pkE(skE), pkQ(skQ)));
+  ( !Server(skE, skQ) | !Client(pkE(skE), pkQ(skQ)) | !PlainE(skE) | !PlainQ(skQ) )

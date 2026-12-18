@@ -1,0 +1,57 @@
+[23:35:42] governor powersave -> performance
+[23:35:44] build
+[23:36:09] setup_node failed
+[23:37:55] governor powersave -> performance
+[23:37:57] build
+[23:37:59] tests
+==> /home/rao/Downloads/update_29th-20261111T160029Z-1-001/update_29th/trans/results/nitk-x86/tests/ctest-asan.txt <==
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.27 sec
+
+==> /home/rao/Downloads/update_29th-20261111T160029Z-1-001/update_29th/trans/results/nitk-x86/tests/ctest-rel.txt <==
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.13 sec
+[23:37:59] e1 primitives (pinned to CPU 1)
+[23:38:01] attacks (ASan)
+
+case                 attack                                    policy                 client_exit  client_result                                      
+B0-baseline          none (honest)                             policy.json            0            ACCEPTED+transfer-ok                               
+B0m-baseline         none (honest), migration policy           policy_migration.json  0            ACCEPTED+transfer-ok                               
+A1-strip             strip hybrid+strongest from offer         policy_migration.json  1            rejected:bad signature (transcript mismatch or forg
+A2-floor             lower client min level 3->0               policy_migration.json  1            rejected:bad signature (transcript mismatch or forg
+A3a-stage            spoof classical-only stage                policy.json            1            rejected:server alert handshake_failure            
+A3b-stage            spoof classical-only stage (fallback on)  policy_migration.json  1            rejected:selection below our floor 3               
+A7a-tamper-ct        flip 1 byte of client KEX                 policy.json            1            rejected:bad signature (transcript mismatch or forg
+A7b-tamper-sig       flip 1 byte of server signature           policy.json            1            rejected:bad signature (transcript mismatch or forg
+A8a-malformed-ch     CLIENT_HELLO nkem=255, truncated          policy.json            1            rejected:server alert decode_error                 
+A8b-malformed-sh     SERVER_HELLO junk                         policy.json            1            rejected:unknown algorithm in server hello         
+A8c-frag             frames in 64-byte TCP pieces              policy.json            0            ACCEPTED+transfer-ok                               
+A9-force87           offer only ML-DSA-87                      policy.json            1            rejected:bad signature (transcript mismatch or forg
+A10-tamper-app       flip 1 byte of first APP_DATA record      policy.json            1            handshake-ok:no valid acknowledgement from server  
+A9b-after-attack     honest client, direct, after A9           policy.json            0            ACCEPTED+transfer-ok                               
+A4a-replay-server    replay recorded server flight             policy.json            1            rejected:bad signature (transcript mismatch or forg
+A4b-replay-client    replay recorded client flight             policy.json            -            other:(no real client; see mitm.jsonl)             
+A5-impersonate       rogue server, own ML-DSA keys             policy.json            1            rejected:pinned-key mismatch                       
+A6a-policy-rollback  old policy v1.0 vs client min v2.0        policy.json            1            rejected:server policy v1.00 below required v2.00 (
+A6b-policy-current   policy v2.0 vs client min v2.0            policy_migration.json  0            ACCEPTED+transfer-ok                               
+A8d-slowloris        one idle TCP connection (forking server)  policy.json            0            ACCEPTED+transfer-ok                               
+B0h-baseline         none (honest), composite signature        hybsig_l3.json         0            ACCEPTED+transfer-ok                               
+A11-strip-hsig       remove composite signature from offer     hybsig_l3.json         1            rejected:server alert handshake_failure            
+A12a-tamper-ed       flip byte in Ed25519 half of composite    hybsig_l3.json         1            rejected:bad signature (transcript mismatch or forg
+A12b-tamper-pq       flip byte in ML-DSA half of composite     hybsig_l3.json         1            rejected:bad signature (transcript mismatch or forg
+[23:38:26] net-fork (netem; sudo)
+[23:52:35] net-pool
+[23:52:38] loss1000 (netem; sudo)
+[23:52:54] governor performance -> performance
+[23:52:56] loss1000 (netem; sudo)
+[00:01:05] governor performance -> performance
+[00:01:07] loss1000 (netem; sudo)
+[00:13:01] capacity, fork per connection
+[00:13:18] capacity, pre-forked pool of 20
+[00:13:27] migration experiment
+== attacks ==
+SAFE-detected 60
+SAFE-same 12
+no downgrade in any stage/client/attack

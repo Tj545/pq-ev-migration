@@ -1,0 +1,3 @@
+policy v1.00 floor=3 fallback=no prefer_hybrid=no caps=hybrid identities=3
+Listening on port 9829...
+REJECT: bad client finished (no key confirmation)

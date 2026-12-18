@@ -1,0 +1,2 @@
+HANDSHAKE OK kem=X25519 sig=Ed25519 level=0 policy=2.00 hs_ms=4.727 tx=128 rx=241
+RUNS ok=100/100

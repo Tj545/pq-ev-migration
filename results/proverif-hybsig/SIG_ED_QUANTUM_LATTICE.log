@@ -1,0 +1,390 @@
+Process 0 (that is, the initial process):
+{1}new skE: skey;
+{2}new skQ: skey;
+{3}out(c, (pkE(skE),pkQ(skQ)));
+(
+    {4}!
+    {5}let skE_1: skey = skE in
+    {6}let skQ_1: skey = skQ in
+    {7}in(c, nc: nonce);
+    {8}new ns: nonce;
+    {9}new s1: kemsk;
+    {10}new s2: kemsk;
+    {11}out(c, (ns,xpk(s1),mpk(s2)));
+    {12}in(c, (c1: bitstring,c2: bitstring));
+    {13}let th: bitstring = h((nc,ns,xpk(s1),mpk(s2),c1,c2)) in
+    {14}let k: key = kdf((xdec(s1,c1),mdec(s2,c2)),th) in
+    {15}out(c, sgE(skE_1,(AUTHL,th)));
+    {16}event ServerDone(th,k);
+    {17}out(c, mac(k,th))
+) | (
+    {18}!
+    {19}let pE: pkey = pkE(skE) in
+    {20}let pQ: pkey = pkQ(skQ) in
+    {21}new nc_1: nonce;
+    {22}out(c, nc_1);
+    {23}in(c, (ns_1: nonce,px: bitstring,pm: bitstring));
+    {24}new r1: coins;
+    {25}new r2: coins;
+    {26}let c1_1: bitstring = xct(px,r1) in
+    {27}let c2_1: bitstring = mct(pm,r2) in
+    {28}out(c, (c1_1,c2_1));
+    {29}let th_1: bitstring = h((nc_1,ns_1,px,pm,c1_1,c2_1)) in
+    {30}let k_1: key = kdf((xss(px,r1),mss(pm,r2)),th_1) in
+    {31}in(c, sg: bitstring);
+    {32}if (vE(pE,(AUTHL,th_1),sg) = true) then
+    {33}in(c, f: bitstring);
+    {34}if (f = mac(k_1,th_1)) then
+    {35}event ClientAccepts(th_1,k_1);
+    {36}out(c, senc(secretData,k_1))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new skE: skey;
+{2}new skQ: skey;
+{3}out(c, (pkE(skE),pkQ(skQ)));
+(
+    {4}!
+    {7}in(c, nc: nonce);
+    {8}new ns: nonce;
+    {9}new s1: kemsk;
+    {10}new s2: kemsk;
+    {11}out(c, (ns,xpk(s1),mpk(s2)));
+    {12}in(c, (c1: bitstring,c2: bitstring));
+    {13}let th: bitstring = h((nc,ns,xpk(s1),mpk(s2),c1,c2)) in
+    {14}let k: key = kdf((xdec(s1,c1),mdec(s2,c2)),th) in
+    {5}let skE_1: skey = skE in
+    {15}out(c, sgE(skE_1,(AUTHL,th)));
+    {16}event ServerDone(th,k);
+    {17}out(c, mac(k,th))
+) | (
+    {18}!
+    {21}new nc_1: nonce;
+    {22}out(c, nc_1);
+    {23}in(c, (ns_1: nonce,px: bitstring,pm: bitstring));
+    {24}new r1: coins;
+    {25}new r2: coins;
+    {27}let c2_1: bitstring = mct(pm,r2) in
+    {26}let c1_1: bitstring = xct(px,r1) in
+    {28}out(c, (c1_1,c2_1));
+    {31}in(c, sg: bitstring);
+    {29}let th_1: bitstring = h((nc_1,ns_1,px,pm,c1_1,c2_1)) in
+    {19}let pE: pkey = pkE(skE) in
+    {32}if (vE(pE,(AUTHL,th_1),sg) = true) then
+    {33}in(c, f: bitstring);
+    {30}let k_1: key = kdf((xss(px,r1),mss(pm,r2)),th_1) in
+    {34}if (f = mac(k_1,th_1)) then
+    {35}event ClientAccepts(th_1,k_1);
+    {36}out(c, senc(secretData,k_1))
+)
+
+-- Query inj-event(ClientAccepts(n,k_2)) ==> inj-event(ServerDone(n,k_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query inj-event(ClientAccepts(n,k_2)) ==> inj-event(ServerDone(n,k_2))
+goal reachable: attacker(ns_2) && attacker(px_1) && attacker(pm_1) -> inj-event(ClientAccepts(h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))),kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))),@occ35_1)
+Abbreviations:
+nc_2 = nc_1[!1 = @sid]
+r1_1 = r1[pm = pm_1,px = px_1,ns_1 = ns_2,!1 = @sid]
+r2_1 = r2[pm = pm_1,px = px_1,ns_1 = ns_2,!1 = @sid]
+@occ35_1 = @occ35[f = mac(kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))),sg = sgE(skE[],(AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))),pm = pm_1,px = px_1,ns_1 = ns_2,!1 = @sid]
+
+Derivation:
+Abbreviations:
+nc_2 = nc_1[!1 = @sid]
+r1_1 = r1[pm = pm_1,px = px_1,ns_1 = ns_2,!1 = @sid]
+r2_1 = r2[pm = pm_1,px = px_1,ns_1 = ns_2,!1 = @sid]
+@occ35_1 = @occ35[f = mac(kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))),sg = sgE(skE[],(AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))),pm = pm_1,px = px_1,ns_1 = ns_2,!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(pm_1).
+
+2. We assume as hypothesis that
+attacker(px_1).
+
+3. We assume as hypothesis that
+attacker(ns_2).
+
+4. By 3, the attacker may know ns_2.
+By 2, the attacker may know px_1.
+By 1, the attacker may know pm_1.
+Using the function 3-tuple the attacker may obtain (ns_2,px_1,pm_1).
+attacker((ns_2,px_1,pm_1)).
+
+5. The message (ns_2,px_1,pm_1) that the attacker may have by 4 may be received at input {23}.
+So the message (xct(px_1,r1_1),mct(pm_1,r2_1)) may be sent to the attacker at output {28}.
+attacker((xct(px_1,r1_1),mct(pm_1,r2_1))).
+
+6. By 5, the attacker may know (xct(px_1,r1_1),mct(pm_1,r2_1)).
+Using the function 2-proj-2-tuple the attacker may obtain mct(pm_1,r2_1).
+attacker(mct(pm_1,r2_1)).
+
+7. By 5, the attacker may know (xct(px_1,r1_1),mct(pm_1,r2_1)).
+Using the function 1-proj-2-tuple the attacker may obtain xct(px_1,r1_1).
+attacker(xct(px_1,r1_1)).
+
+8. The message nc_2 may be sent to the attacker at output {22}.
+attacker(nc_2).
+
+9. By 8, the attacker may know nc_2.
+By 3, the attacker may know ns_2.
+By 2, the attacker may know px_1.
+By 1, the attacker may know pm_1.
+By 7, the attacker may know xct(px_1,r1_1).
+By 6, the attacker may know mct(pm_1,r2_1).
+Using the function 6-tuple the attacker may obtain (nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)).
+attacker((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))).
+
+10. By 9, the attacker may know (nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)).
+Using the function h the attacker may obtain h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))).
+attacker(h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))).
+
+11. Using the function AUTHL the attacker may obtain AUTHL.
+attacker(AUTHL).
+
+12. By 11, the attacker may know AUTHL.
+By 10, the attacker may know h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))).
+Using the function 2-tuple the attacker may obtain (AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))).
+attacker((AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))).
+
+13. The message (pkE(skE[]),pkQ(skQ[])) may be sent to the attacker at output {3}.
+attacker((pkE(skE[]),pkQ(skQ[]))).
+
+14. By 13, the attacker may know (pkE(skE[]),pkQ(skQ[])).
+Using the function 1-proj-2-tuple the attacker may obtain pkE(skE[]).
+attacker(pkE(skE[])).
+
+15. By 14, the attacker may know pkE(skE[]).
+Using the function breakE the attacker may obtain skE[].
+attacker(skE[]).
+
+16. By 15, the attacker may know skE[].
+By 12, the attacker may know (AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))).
+Using the function sgE the attacker may obtain sgE(skE[],(AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))).
+attacker(sgE(skE[],(AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))))).
+
+17. By 6, the attacker may know mct(pm_1,r2_1).
+Using the function breakM the attacker may obtain mss(pm_1,r2_1).
+attacker(mss(pm_1,r2_1)).
+
+18. By 7, the attacker may know xct(px_1,r1_1).
+Using the function breakX the attacker may obtain xss(px_1,r1_1).
+attacker(xss(px_1,r1_1)).
+
+19. By 18, the attacker may know xss(px_1,r1_1).
+By 17, the attacker may know mss(pm_1,r2_1).
+Using the function 2-tuple the attacker may obtain (xss(px_1,r1_1),mss(pm_1,r2_1)).
+attacker((xss(px_1,r1_1),mss(pm_1,r2_1))).
+
+20. By 19, the attacker may know (xss(px_1,r1_1),mss(pm_1,r2_1)).
+By 10, the attacker may know h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))).
+Using the function kdf the attacker may obtain kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))).
+attacker(kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))).
+
+21. By 20, the attacker may know kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))).
+By 10, the attacker may know h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))).
+Using the function mac the attacker may obtain mac(kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))).
+attacker(mac(kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))).
+
+22. The message (ns_2,px_1,pm_1) that the attacker may have by 4 may be received at input {23}.
+The message sgE(skE[],(AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))) that the attacker may have by 16 may be received at input {31}.
+The message mac(kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))) that the attacker may have by 21 may be received at input {33}.
+So event ClientAccepts(h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))),kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))) may be executed at {35} in session @sid.
+inj-event(ClientAccepts(h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))),kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))),@occ35_1).
+
+23. By 22, inj-event(ClientAccepts(h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))),kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))),@occ35_1).
+The goal is reached, represented in the following fact:
+inj-event(ClientAccepts(h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))),kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))),@occ35_1).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skE: skey creating skE_2 at {1}
+
+new skQ: skey creating skQ_2 at {2}
+
+out(c, (~M,~M_1)) with ~M = pkE(skE_2), ~M_1 = pkQ(skQ_2) at {3}
+
+new nc_1: nonce creating nc_3 at {21} in copy a
+
+out(c, ~M_2) with ~M_2 = nc_3 at {22} in copy a
+
+in(c, (a_1,a_2,a_3)) at {23} in copy a
+
+new r1: coins creating r1_2 at {24} in copy a
+
+new r2: coins creating r2_2 at {25} in copy a
+
+out(c, (~M_3,~M_4)) with ~M_3 = xct(a_2,r1_2), ~M_4 = mct(a_3,r2_2) at {28} in copy a
+
+in(c, sgE(breakE(~M),(AUTHL,h((~M_2,a_1,a_2,a_3,~M_3,~M_4))))) with sgE(breakE(~M),(AUTHL,h((~M_2,a_1,a_2,a_3,~M_3,~M_4)))) = sgE(skE_2,(AUTHL,h((nc_3,a_1,a_2,a_3,xct(a_2,r1_2),mct(a_3,r2_2))))) at {31} in copy a
+
+in(c, mac(kdf((breakX(~M_3),breakM(~M_4)),h((~M_2,a_1,a_2,a_3,~M_3,~M_4))),h((~M_2,a_1,a_2,a_3,~M_3,~M_4)))) with mac(kdf((breakX(~M_3),breakM(~M_4)),h((~M_2,a_1,a_2,a_3,~M_3,~M_4))),h((~M_2,a_1,a_2,a_3,~M_3,~M_4))) = mac(kdf((xss(a_2,r1_2),mss(a_3,r2_2)),h((nc_3,a_1,a_2,a_3,xct(a_2,r1_2),mct(a_3,r2_2)))),h((nc_3,a_1,a_2,a_3,xct(a_2,r1_2),mct(a_3,r2_2)))) at {33} in copy a
+
+event ClientAccepts(h((nc_3,a_1,a_2,a_3,xct(a_2,r1_2),mct(a_3,r2_2))),kdf((xss(a_2,r1_2),mss(a_3,r2_2)),h((nc_3,a_1,a_2,a_3,xct(a_2,r1_2),mct(a_3,r2_2))))) at {35} in copy a (goal)
+
+The event ClientAccepts(h((nc_3,a_1,a_2,a_3,xct(a_2,r1_2),mct(a_3,r2_2))),kdf((xss(a_2,r1_2),mss(a_3,r2_2)),h((nc_3,a_1,a_2,a_3,xct(a_2,r1_2),mct(a_3,r2_2))))) is executed at {35} in copy a.
+A trace has been found.
+RESULT inj-event(ClientAccepts(n,k_2)) ==> inj-event(ServerDone(n,k_2)) is false.
+RESULT (even event(ClientAccepts(n,k_2)) ==> event(ServerDone(n,k_2)) is false.)
+-- Query not attacker(secretData[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not attacker(secretData[])
+goal reachable: attacker(secretData[])
+
+Derivation:
+Abbreviations:
+r1_1 = r1[pm = pm_1,px = px_1,ns_1 = ns_2,!1 = @sid]
+r2_1 = r2[pm = pm_1,px = px_1,ns_1 = ns_2,!1 = @sid]
+nc_2 = nc_1[!1 = @sid]
+
+1. The attacker has some term pm_1.
+attacker(pm_1).
+
+2. The attacker has some term px_1.
+attacker(px_1).
+
+3. The attacker has some term ns_2.
+attacker(ns_2).
+
+4. By 3, the attacker may know ns_2.
+By 2, the attacker may know px_1.
+By 1, the attacker may know pm_1.
+Using the function 3-tuple the attacker may obtain (ns_2,px_1,pm_1).
+attacker((ns_2,px_1,pm_1)).
+
+5. The message (ns_2,px_1,pm_1) that the attacker may have by 4 may be received at input {23}.
+So the message (xct(px_1,r1_1),mct(pm_1,r2_1)) may be sent to the attacker at output {28}.
+attacker((xct(px_1,r1_1),mct(pm_1,r2_1))).
+
+6. By 5, the attacker may know (xct(px_1,r1_1),mct(pm_1,r2_1)).
+Using the function 2-proj-2-tuple the attacker may obtain mct(pm_1,r2_1).
+attacker(mct(pm_1,r2_1)).
+
+7. By 5, the attacker may know (xct(px_1,r1_1),mct(pm_1,r2_1)).
+Using the function 1-proj-2-tuple the attacker may obtain xct(px_1,r1_1).
+attacker(xct(px_1,r1_1)).
+
+8. The message nc_2 may be sent to the attacker at output {22}.
+attacker(nc_2).
+
+9. By 8, the attacker may know nc_2.
+By 3, the attacker may know ns_2.
+By 2, the attacker may know px_1.
+By 1, the attacker may know pm_1.
+By 7, the attacker may know xct(px_1,r1_1).
+By 6, the attacker may know mct(pm_1,r2_1).
+Using the function 6-tuple the attacker may obtain (nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)).
+attacker((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))).
+
+10. By 9, the attacker may know (nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)).
+Using the function h the attacker may obtain h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))).
+attacker(h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))).
+
+11. By 6, the attacker may know mct(pm_1,r2_1).
+Using the function breakM the attacker may obtain mss(pm_1,r2_1).
+attacker(mss(pm_1,r2_1)).
+
+12. By 7, the attacker may know xct(px_1,r1_1).
+Using the function breakX the attacker may obtain xss(px_1,r1_1).
+attacker(xss(px_1,r1_1)).
+
+13. By 12, the attacker may know xss(px_1,r1_1).
+By 11, the attacker may know mss(pm_1,r2_1).
+Using the function 2-tuple the attacker may obtain (xss(px_1,r1_1),mss(pm_1,r2_1)).
+attacker((xss(px_1,r1_1),mss(pm_1,r2_1))).
+
+14. By 13, the attacker may know (xss(px_1,r1_1),mss(pm_1,r2_1)).
+By 10, the attacker may know h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))).
+Using the function kdf the attacker may obtain kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))).
+attacker(kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))).
+
+15. Using the function AUTHL the attacker may obtain AUTHL.
+attacker(AUTHL).
+
+16. By 15, the attacker may know AUTHL.
+By 10, the attacker may know h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))).
+Using the function 2-tuple the attacker may obtain (AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))).
+attacker((AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))).
+
+17. The message (pkE(skE[]),pkQ(skQ[])) may be sent to the attacker at output {3}.
+attacker((pkE(skE[]),pkQ(skQ[]))).
+
+18. By 17, the attacker may know (pkE(skE[]),pkQ(skQ[])).
+Using the function 1-proj-2-tuple the attacker may obtain pkE(skE[]).
+attacker(pkE(skE[])).
+
+19. By 18, the attacker may know pkE(skE[]).
+Using the function breakE the attacker may obtain skE[].
+attacker(skE[]).
+
+20. By 19, the attacker may know skE[].
+By 16, the attacker may know (AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))).
+Using the function sgE the attacker may obtain sgE(skE[],(AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))).
+attacker(sgE(skE[],(AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))))).
+
+21. By 14, the attacker may know kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))).
+By 10, the attacker may know h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))).
+Using the function mac the attacker may obtain mac(kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))).
+attacker(mac(kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))).
+
+22. The message (ns_2,px_1,pm_1) that the attacker may have by 4 may be received at input {23}.
+The message sgE(skE[],(AUTHL,h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))) that the attacker may have by 20 may be received at input {31}.
+The message mac(kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))) that the attacker may have by 21 may be received at input {33}.
+So the message senc(secretData[],kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))) may be sent to the attacker at output {36}.
+attacker(senc(secretData[],kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))))).
+
+23. By 22, the attacker may know senc(secretData[],kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1))))).
+By 14, the attacker may know kdf((xss(px_1,r1_1),mss(pm_1,r2_1)),h((nc_2,ns_2,px_1,pm_1,xct(px_1,r1_1),mct(pm_1,r2_1)))).
+Using the function sdec the attacker may obtain secretData[].
+attacker(secretData[]).
+
+24. By 23, attacker(secretData[]).
+The goal is reached, represented in the following fact:
+attacker(secretData[]).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skE: skey creating skE_2 at {1}
+
+new skQ: skey creating skQ_2 at {2}
+
+out(c, (~M,~M_1)) with ~M = pkE(skE_2), ~M_1 = pkQ(skQ_2) at {3}
+
+new nc_1: nonce creating nc_3 at {21} in copy a
+
+out(c, ~M_2) with ~M_2 = nc_3 at {22} in copy a
+
+in(c, (a_1,a_2,a_3)) at {23} in copy a
+
+new r1: coins creating r1_2 at {24} in copy a
+
+new r2: coins creating r2_2 at {25} in copy a
+
+out(c, (~M_3,~M_4)) with ~M_3 = xct(a_2,r1_2), ~M_4 = mct(a_3,r2_2) at {28} in copy a
+
+in(c, sgE(breakE(~M),(AUTHL,h((~M_2,a_1,a_2,a_3,~M_3,~M_4))))) with sgE(breakE(~M),(AUTHL,h((~M_2,a_1,a_2,a_3,~M_3,~M_4)))) = sgE(skE_2,(AUTHL,h((nc_3,a_1,a_2,a_3,xct(a_2,r1_2),mct(a_3,r2_2))))) at {31} in copy a
+
+in(c, mac(kdf((breakX(~M_3),breakM(~M_4)),h((~M_2,a_1,a_2,a_3,~M_3,~M_4))),h((~M_2,a_1,a_2,a_3,~M_3,~M_4)))) with mac(kdf((breakX(~M_3),breakM(~M_4)),h((~M_2,a_1,a_2,a_3,~M_3,~M_4))),h((~M_2,a_1,a_2,a_3,~M_3,~M_4))) = mac(kdf((xss(a_2,r1_2),mss(a_3,r2_2)),h((nc_3,a_1,a_2,a_3,xct(a_2,r1_2),mct(a_3,r2_2)))),h((nc_3,a_1,a_2,a_3,xct(a_2,r1_2),mct(a_3,r2_2)))) at {33} in copy a
+
+event ClientAccepts(h((nc_3,a_1,a_2,a_3,xct(a_2,r1_2),mct(a_3,r2_2))),kdf((xss(a_2,r1_2),mss(a_3,r2_2)),h((nc_3,a_1,a_2,a_3,xct(a_2,r1_2),mct(a_3,r2_2))))) at {35} in copy a
+
+out(c, ~M_5) with ~M_5 = senc(secretData,kdf((xss(a_2,r1_2),mss(a_3,r2_2)),h((nc_3,a_1,a_2,a_3,xct(a_2,r1_2),mct(a_3,r2_2))))) at {36} in copy a
+
+The attacker has the message sdec(~M_5,kdf((breakX(~M_3),breakM(~M_4)),h((~M_2,a_1,a_2,a_3,~M_3,~M_4)))) = secretData.
+A trace has been found.
+RESULT not attacker(secretData[]) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query inj-event(ClientAccepts(n,k_2)) ==> inj-event(ServerDone(n,k_2)) is false.
+
+Query not attacker(secretData[]) is false.
+
+--------------------------------------------------------------
+

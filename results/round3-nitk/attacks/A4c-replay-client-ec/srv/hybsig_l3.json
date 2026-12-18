@@ -1,0 +1,12 @@
+{
+  "organization": "Adaptive PQC Framework (experiment HYBS: hybrid KEM + composite hybrid signature)",
+  "policy_version": "2.0",
+  "allowed_kems": ["X25519+ML-KEM-768"],
+  "allowed_signatures": ["Ed25519+ML-DSA-65"],
+  "minimum_security_level": 3,
+  "allow_classical_fallback": false,
+  "prefer_hybrid": true,
+  "preferred_kem": "X25519+ML-KEM-768",
+  "preferred_signature": "Ed25519+ML-DSA-65",
+  "priority": "security"
+}

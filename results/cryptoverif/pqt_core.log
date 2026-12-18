@@ -1,0 +1,4070 @@
+Doing expand get, insert and prove unique annotations... No change.
+Doing simplify (non-expanded game)... No change.
+Doing expand... Done.
+Doing remove assignments of findcond... Done.
+Doing simplify... Run simplify 1 time(s). Fixpoint reached.
+No change.
+Doing move all binders... Done.
+Doing SA rename new without array accesses and remove assignments of findcond... No change.
+Doing merge branches... No change.
+Proof of (one-session) secrecy of kC failed:
+  kC is not defined only by restrictions or assignments.
+Proof of forall xk: key, xct: kemct, xepk: kempkey, xns, xnc: nonce; inj-event(ClientAccept(xnc, xns, xepk, xct, xk)) ==> inj-event(ServerAccept(xnc, xns, xepk, xct, xk)) failed:
+  Found ClientAccept(nc, ns_1, epk, ct, kC) at 62
+  but could not prove inj-event(ServerAccept(xnc, xns, xepk, xct, xk))
+Trying equivalence rom(H)... Transf. OK Proba. computed Transf. done Succeeded.
+Doing simplify (non-expanded game)... Eliminated collisions between nc and nc Probability: 0.5 / |nonce| * NC * NC
+Applied collision r_1 <-R kemseed; forall Y: kempkey; return((kpkgen(r_1) = Y)) <=(Pkemkeycoll)=> return(false) if Y independent-of r_1 with r_1 -> eseed, Y -> kpkgen(eseed[ri_4]) Probability: Pkemkeycoll * NS * NS
+Done.
+Doing expand... Done.
+Doing remove assignments of findcond... Done.
+Doing simplify... Doing global dependency analysis on ns_2 inside simplify... At 162, returned message ns_2 depends on ns_2.
+No change
+Doing global dependency analysis on eseed inside simplify... At 164, returned message epkS depends on eseed.
+No change
+Doing global dependency analysis on nc inside simplify... At 14, returned message nc depends on nc.
+No change
+Doing global dependency analysis on ns_2 inside simplify... At 175, returned message ns_2 depends on ns_2.
+No change
+Doing global dependency analysis on eseed inside simplify... At 177, returned message epkS depends on eseed.
+No change
+Doing global dependency analysis on nc inside simplify... At 14, returned message nc depends on nc.
+No change
+Run simplify 2 time(s). Fixpoint reached.
+Done.
+Doing move all binders... Done.
+Doing SA rename new without array accesses and remove assignments of findcond... Done.
+Doing merge branches... No change.
+Proof of (one-session) secrecy of kC failed:
+  kC is defined from r_2; at 367, bad usage(s) of r_2.
+Proof of forall xk: key, xct: kemct, xepk: kempkey, xns, xnc: nonce; inj-event(ClientAccept(xnc, xns, xepk, xct, xk)) ==> inj-event(ServerAccept(xnc, xns, xepk, xct, xk)) failed:
+  Found ClientAccept(nc, ns_1, epk, ct, r_3[u_6]) at 123
+  but could not prove inj-event(ServerAccept(xnc, xns, xepk, xct, xk))
+Trying equivalence rom(H)... Failed.
+Trying equivalence ind_cca2(encap)... Transf. OK Proba. computed Transf. done Succeeded.
+Doing simplify (non-expanded game)... No change.
+Doing expand... Applied collision r_1 <-R kemseed; forall Y: kempkey; return((kpkgen(r_1) = Y)) <=(Pkemkeycoll)=> return(false) if Y independent-of r_1 with r_1 -> eseed_1[i2_65], Y -> pkgen2_1(eseed_1[i2_64]) Probability: Pkemkeycoll * NS * NS
+Done.
+Doing remove assignments of findcond... Done.
+Doing simplify... Doing global dependency analysis on ns_2 inside simplify... At 349, returned message ns_2 depends on ns_2.
+No change
+Doing global dependency analysis on eseed_1 inside simplify... At 351, returned message epkS depends on eseed_1.
+No change
+Doing global dependency analysis on nc inside simplify... At 14, returned message nc depends on nc.
+No change
+Doing global dependency analysis on k1_1 inside simplify... At 52, returned message ct depends on k1_1.
+No change
+Applied collision r_1 <-R kemseed; forall Y: kempkey; return((kpkgen(r_1) = Y)) <=(Pkemkeycoll)=> return(false) if Y independent-of r_1 with r_1 -> eseed_1[i2_118], Y -> pkgen2_1(eseed_1[ri_7]) Probability: Pkemkeycoll * NS * NS
+Applied collision r_1 <-R kemseed; forall Y: kempkey; return((kpkgen(r_1) = Y)) <=(Pkemkeycoll)=> return(false) if Y independent-of r_1 with r_1 -> eseed_1[ri_7], Y -> epk Probability: Pkemkeycoll * NS * NC
+Doing global dependency analysis on ns_2 inside simplify... At 305, returned message ns_2 depends on ns_2.
+No change
+Doing global dependency analysis on eseed_1 inside simplify... At 307, returned message epkS depends on eseed_1.
+No change
+Doing global dependency analysis on nc inside simplify... At 14, returned message nc depends on nc.
+No change
+Doing global dependency analysis on k1_1 inside simplify... At 209, returned message ct depends on k1_1.
+No change
+Run simplify 2 time(s). Maximum reached.
+Done.
+Doing SA rename v_3... Done.
+Doing SA rename new without array accesses and remove assignments of findcond... Done.
+Doing simplify... Doing global dependency analysis on ns_2 inside simplify... At 283, returned message ns_2 depends on ns_2.
+No change
+Doing global dependency analysis on eseed_1 inside simplify... At 285, returned message epkS depends on eseed_1.
+No change
+Doing global dependency analysis on nc inside simplify... At 14, returned message nc depends on nc.
+No change
+Doing global dependency analysis on k1_1 inside simplify... At 215, the term ((ssC = x1[ri_6]) && (th = x2[ri_6])) depends on k1_1
+No change
+Run simplify 1 time(s). Fixpoint reached.
+No change.
+Doing SA rename ssC... Done.
+Doing SA rename new without array accesses and remove assignments of findcond... Done.
+Doing simplify... Doing global dependency analysis on ns_2 inside simplify... At 282, returned message ns_2 depends on ns_2.
+No change
+Doing global dependency analysis on eseed_1 inside simplify... At 284, returned message epkS depends on eseed_1.
+No change
+Doing global dependency analysis on nc inside simplify... At 14, returned message nc depends on nc.
+No change
+Doing global dependency analysis on k1_1 inside simplify... At 526, the term ((ssS = x1[ri_3]) && (thS = x2[ri_3])) depends on k1_1
+No change
+Run simplify 1 time(s). Fixpoint reached.
+No change.
+Doing SA rename ssS... Done.
+Doing SA rename new without array accesses and remove assignments of findcond... Done.
+Doing simplify... Doing global dependency analysis on ns_2 inside simplify... At 282, returned message ns_2 depends on ns_2.
+No change
+Doing global dependency analysis on eseed_1 inside simplify... At 284, returned message epkS depends on eseed_1.
+No change
+Doing global dependency analysis on k1_1 inside simplify... Done. Restarting simplify
+Eliminated collisions between k1_1 and x1[ri_6] Probability: qH * NC / |kemsec|
+(k1_1 collides with a value independent of k1_1[...] with probability at most 1 / |kemsec|;
+ x1[ri_6] does not depend on k1_1[...])
+Doing global dependency analysis on ns_2 inside simplify... At 246, returned message ns_2 depends on ns_2.
+No change
+Doing global dependency analysis on eseed_1 inside simplify... At 248, returned message epkS depends on eseed_1.
+No change
+Doing global dependency analysis on nc inside simplify... At 14, returned message nc depends on nc.
+No change
+Doing global dependency analysis on ns_2 inside simplify... At 248, returned message ns_2 depends on ns_2.
+No change
+Doing global dependency analysis on eseed_1 inside simplify... At 250, returned message epkS depends on eseed_1.
+No change
+Doing global dependency analysis on nc inside simplify... At 14, returned message nc depends on nc.
+No change
+Run simplify 2 time(s). Fixpoint reached.
+Done.
+Doing SA rename ssC... No change.
+Doing SA rename v_3... No change.
+Doing simplify... Doing global dependency analysis on ns_2 inside simplify... At 248, returned message ns_2 depends on ns_2.
+No change
+Doing global dependency analysis on eseed_1 inside simplify... At 250, returned message epkS depends on eseed_1.
+No change
+Doing global dependency analysis on nc inside simplify... At 14, returned message nc depends on nc.
+No change
+Run simplify 1 time(s). Fixpoint reached.
+No change.
+Doing move all binders... Done.
+Doing SA rename new without array accesses and remove assignments of findcond... Done.
+Doing merge branches... No change.
+Proof of (one-session) secrecy of kC failed:
+  kC is defined from r_3; at 565, bad usage(s) of r_3.
+Proof of forall xk: key, xct: kemct, xepk: kempkey, xns, xnc: nonce; inj-event(ClientAccept(xnc, xns, xepk, xct, xk)) ==> inj-event(ServerAccept(xnc, xns, xepk, xct, xk)) failed:
+  Found ClientAccept(nc, ns_1, epk, ctxt, r_1) at 114
+  but could not prove inj-event(ServerAccept(xnc, xns, xepk, xct, xk))
+Trying equivalence rom(H)... Failed.
+Trying equivalence ind_cca2(encap)... Failed.
+Trying equivalence uf_cma(sign)... Failed.
+Doing remove assignments of binder spk... Done.
+Doing SA rename sk... Done.
+Doing SA rename new without array accesses and remove assignments of findcond... No change.
+Doing simplify... Doing global dependency analysis on ns_2 inside simplify... At 243, returned message ns_2 depends on ns_2.
+No change
+Doing global dependency analysis on eseed_1 inside simplify... At 245, returned message epkS depends on eseed_1.
+No change
+Doing global dependency analysis on nc inside simplify... At 12, returned message nc depends on nc.
+No change
+Run simplify 1 time(s). Fixpoint reached.
+No change.
+Trying equivalence uf_cma(sign) with sseed_1... Failed.
+Doing remove assignments of binder sk_5... Done.
+Doing remove assignments of binder sk_3... Done.
+Doing remove assignments of binder sk_4... Done.
+Doing remove assignments of binder sk_2... Done.
+Doing remove assignments of binder sk_1... Done.
+Trying equivalence uf_cma(sign) with sseed_1... Transf. OK Proba. computed Transf. done Succeeded.
+Doing simplify (non-expanded game)... Eliminated collisions between nc and nc Probability: 0.5 / |nonce| * NC * NC
+Applied collision r_1 <-R kemseed; k <-R encapseed; forall Y: kemct; return((2-proj-kempair(encap_r(kpkgen(r_1), k)) = Y)) <=(Pctxtcoll)=> return(false) if Y independent-of k with k -> kseed_2, r_1 -> eseed_1[ri_11], Y -> 2-proj-kempair(encap_r2(pkgen2_1(eseed_1[ri_11]), kseed_3[i2_527])) Probability: Pctxtcoll * NC * NC * NS
+Applied collision r_1 <-R kemseed; k <-R encapseed; forall Y: kemct; return((2-proj-kempair(encap_r(kpkgen(r_1), k)) = Y)) <=(Pctxtcoll)=> return(false) if Y independent-of k with k -> kseed_3, r_1 -> eseed_1[ri_16], Y -> 2-proj-kempair(encap_r2(pkgen2_1(eseed_1[ri_16]), kseed_3[i2_523])) Probability: Pctxtcoll * NC * NC * NS
+Applied collision r_1 <-R kemseed; forall Y: kempkey; return((kpkgen(r_1) = Y)) <=(Pkemkeycoll)=> return(false) if Y independent-of r_1 with r_1 -> eseed_1[i2_516], Y -> pkgen2_1(eseed_1[ri_16]) Probability: Pkemkeycoll * NS * NS
+Done.
+Doing expand... Applied collision r_1 <-R kemseed; k <-R encapseed; forall Y: kemct; return((2-proj-kempair(encap_r(kpkgen(r_1), k)) = Y)) <=(Pctxtcoll)=> return(false) if Y independent-of k with k -> kseed_3, r_1 -> eseed_1[i2_606], Y -> ctS[ri_18] Probability: Pctxtcoll * NC * NS * NS
+Applied collision r_1 <-R kemseed; k <-R encapseed; forall Y: kemct; return((2-proj-kempair(encap_r(kpkgen(r_1), k)) = Y)) <=(Pctxtcoll)=> return(false) if Y independent-of k with k -> kseed_3[i2_602], r_1 -> eseed_1[i2_601], Y -> 2-proj-kempair(encap_r2(pkgen2_1(eseed_1[i2_599]), kseed_3)) Probability: Pctxtcoll * NC * NS * NC * NS
+Applied collision r_1 <-R kemseed; forall Y: kempkey; return((kpkgen(r_1) = Y)) <=(Pkemkeycoll)=> return(false) if Y independent-of r_1 with r_1 -> eseed_1[i2_576], Y -> pkgen2_1(eseed_1[i2_577]) Probability: Pkemkeycoll * NS * NS
+Applied collision r_1 <-R kemseed; forall Y: kempkey; return((kpkgen(r_1) = Y)) <=(Pkemkeycoll)=> return(false) if Y independent-of r_1 with r_1 -> eseed_1[ri_13], Y -> epk Probability: Pkemkeycoll * NS * NC
+Done.
+Doing remove assignments of findcond... Done.
+Doing simplify... Doing global dependency analysis on ns_2 inside simplify... At 157, returned message ns_2 depends on ns_2.
+No change
+Doing global dependency analysis on eseed_1 inside simplify... At 159, returned message epkS depends on eseed_1.
+No change
+Doing global dependency analysis on nc inside simplify... At 12, returned message nc depends on nc.
+No change
+Applied collision r_1 <-R kemseed; k <-R encapseed; forall Y: kemct; return((2-proj-kempair(encap_r(kpkgen(r_1), k)) = Y)) <=(Pctxtcoll)=> return(false) if Y independent-of k with k -> kseed_3[ri_5], r_1 -> eseed_1[i2_663], Y -> ctS Probability: Pctxtcoll * NC * NS * NS
+Applied collision r_1 <-R kemseed; k <-R encapseed; forall Y: kemct; return((2-proj-kempair(encap_r(kpkgen(r_1), k)) = Y)) <=(Pctxtcoll)=> return(false) if Y independent-of k with k -> kseed_3[ri_5], r_1 -> eseed_1[i2_660], Y -> 2-proj-kempair(encap_r2(pkgen2_1(eseed_1[i2_661]), kseed_3[i2_662])) Probability: Pctxtcoll * NC * NS * NC * NS
+Applied collision r_1 <-R kemseed; forall Y: kempkey; return((kpkgen(r_1) = Y)) <=(Pkemkeycoll)=> return(false) if Y independent-of r_1 with r_1 -> eseed_1[i2_659], Y -> pkgen2_1(eseed_1[i2_656]) Probability: Pkemkeycoll * NS * NS
+Doing global dependency analysis on ns_2 inside simplify... At 159, returned message ns_2 depends on ns_2.
+No change
+Doing global dependency analysis on eseed_1 inside simplify... At 161, returned message epkS depends on eseed_1.
+No change
+Doing global dependency analysis on nc inside simplify... At 12, returned message nc depends on nc.
+No change
+Run simplify 2 time(s). Maximum reached.
+Done.
+Doing move all binders... No change.
+Doing SA rename new without array accesses and remove assignments of findcond... Done.
+Doing merge branches... No change.
+Eliminated collisions between nc and nc Probability: 0.5 / |nonce| * NC * NC
+Proved one-session secrecy of kC up to probability 0.5 * NC^2 / |nonce|
+Eliminated collisions between nc and nc Probability: 0.5 / |nonce| * NC * NC
+Proved secrecy of kC up to probability 0.5 * NC^2 / |nonce|
+Proved query forall xk: key, xct: kemct, xepk: kempkey, xns, xnc: nonce; inj-event(ClientAccept(xnc, xns, xepk, xct, xk)) ==> inj-event(ServerAccept(xnc, xns, xepk, xct, xk))
+===================== Proof starts =======================
+Initial state
+Game 1 is
+     Ostart() :=
+     hk_1 <-R hashkey;
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+ {18}  let kempair(ssC: kemsec, ct: kemct) = (pk: kempkey <- epk; kseed <-R encapseed; encap_r(pk, kseed)) in
+       return(ct);
+       OC3(sg: signature) :=
+       th: bitstring <- conc4(nc, ns_1, epk, ct);
+       if check(th, spk, sg) then
+       kC: key <- H(hk_1, ssC, th);
+       event ClientAccept(nc, ns_1, epk, ct, kC);
+       return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed <-R kemseed;
+       epkS: kempkey <- kpkgen(eseed);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       let kinjbot(ssS: kemsec) = decap(ctS, kskgen(eseed)) in
+       thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+       kS: key <- H(hk_1, ssS, thS);
+       event ServerAccept(ncS, ns_2, epkS, ctS, kS);
+       return((m: bitstring <- thS; sk: skey <- skgen(sseed_1); r <-R sign_seed; sign_r(m, sk, r)))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       return(H(hk_1, x1, x2))
+     ))
+
+
+Applying expand
+  - Expand if/find/let
+    - Simplify pattern kempair(ssC: kemsec, ct: kemct) (bijective tuple expanded) at 18
+yields
+
+Game 2 is
+     Ostart() :=
+     hk_1 <-R hashkey;
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       pk: kempkey <- epk;
+       kseed <-R encapseed;
+       v_3: kemout <- encap_r(pk, kseed);
+       ct: kemct <- 2-proj-kempair(v_3);
+       ssC: kemsec <- 1-proj-kempair(v_3);
+       return(ct);
+       OC3(sg: signature) :=
+       th: bitstring <- conc4(nc, ns_1, epk, ct);
+       if check(th, spk, sg) then
+       kC: key <- H(hk_1, ssC, th);
+       event ClientAccept(nc, ns_1, epk, ct, kC);
+       return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed <-R kemseed;
+       epkS: kempkey <- kpkgen(eseed);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       let kinjbot(ssS: kemsec) = decap(ctS, kskgen(eseed)) in
+       thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+       kS: key <- H(hk_1, ssS, thS);
+       event ServerAccept(ncS, ns_2, epkS, ctS, kS);
+       m: bitstring <- thS;
+       sk: skey <- skgen(sseed_1);
+       r <-R sign_seed;
+       return(sign_r(m, sk, r))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       return(H(hk_1, x1, x2))
+     ))
+
+
+Applying remove assignments of findcond
+  - Remove assignments on m (definition removed, all usages removed)
+  - Remove assignments on pk (definition removed, all usages removed)
+yields
+
+Game 3 is
+     Ostart() :=
+     hk_1 <-R hashkey;
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed <-R encapseed;
+       v_3: kemout <- encap_r(epk, kseed);
+       ct: kemct <- 2-proj-kempair(v_3);
+       ssC: kemsec <- 1-proj-kempair(v_3);
+       return(ct);
+       OC3(sg: signature) :=
+       th: bitstring <- conc4(nc, ns_1, epk, ct);
+       if check(th, spk, sg) then
+       kC: key <- H(hk_1, ssC, th);
+       event ClientAccept(nc, ns_1, epk, ct, kC);
+       return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed <-R kemseed;
+       epkS: kempkey <- kpkgen(eseed);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       let kinjbot(ssS: kemsec) = decap(ctS, kskgen(eseed)) in
+       thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+       kS: key <- H(hk_1, ssS, thS);
+       event ServerAccept(ncS, ns_2, epkS, ctS, kS);
+       sk: skey <- skgen(sseed_1);
+       r <-R sign_seed;
+       return(sign_r(thS, sk, r))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       return(H(hk_1, x1, x2))
+     ))
+
+
+Applying move all binders
+  - Move assignment to ssC
+yields
+
+Game 4 is
+     Ostart() :=
+     hk_1 <-R hashkey;
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed <-R encapseed;
+       v_3: kemout <- encap_r(epk, kseed);
+       ct: kemct <- 2-proj-kempair(v_3);
+       return(ct);
+       OC3(sg: signature) :=
+       th: bitstring <- conc4(nc, ns_1, epk, ct);
+       if check(th, spk, sg) then
+       ssC: kemsec <- 1-proj-kempair(v_3);
+       kC: key <- H(hk_1, ssC, th);
+       event ClientAccept(nc, ns_1, epk, ct, kC);
+       return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed <-R kemseed;
+       epkS: kempkey <- kpkgen(eseed);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       let kinjbot(ssS: kemsec) = decap(ctS, kskgen(eseed)) in
+       thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+       kS: key <- H(hk_1, ssS, thS);
+       event ServerAccept(ncS, ns_2, epkS, ctS, kS);
+       sk: skey <- skgen(sseed_1);
+       r <-R sign_seed;
+       return(sign_r(thS, sk, r))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       return(H(hk_1, x1, x2))
+     ))
+
+
+Applying equivalence rom(H)
+  - Equivalence rom(H) with variables: hk_1 -> hk_2
+yields
+
+Game 5 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed <-R encapseed;
+       v_3: kemout <- encap_r(epk, kseed);
+       ct: kemct <- 2-proj-kempair(v_3);
+       return(ct);
+       OC3(sg: signature) :=
+       th: bitstring <- conc4(nc, ns_1, epk, ct);
+       if check(th, spk, sg) then
+       ssC: kemsec <- 1-proj-kempair(v_3);
+       kC: key <- (x_O_1: kemsec <- ssC; x_O: bitstring <- th; {60}find [unique] u_8 = ri_8 <= NC suchthat defined(x_O_1[ri_8], x_O[ri_8], r_1[ri_8]) && {64}((x_O_1 = x_O_1[ri_8]) && (x_O = x_O[ri_8])) then r_1[u_8] orfind u_7 = ri_7 <= NS suchthat defined(x_O_3[ri_7], x_O_2[ri_7], r_2[ri_7]) && (x_O_1 = x_O_3[ri_7]) && (x_O = x_O_2[ri_7]) then r_2[u_7] orfind u_6 = ri_6 <= qH suchthat defined(x_O_5[ri_6], x_O_4[ri_6], r_3[ri_6]) && (x_O_1 = x_O_5[ri_6]) && (x_O = x_O_4[ri_6]) then r_3[u_6] else r_1 <-R key; r_1);
+       event ClientAccept(nc, ns_1, epk, ct, kC);
+       return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed <-R kemseed;
+       epkS: kempkey <- kpkgen(eseed);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       let kinjbot(ssS: kemsec) = decap(ctS, kskgen(eseed)) in
+       thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+       kS: key <- (x_O_3: kemsec <- ssS; x_O_2: bitstring <- thS; {175}find [unique] u_5 = ri_5 <= NC suchthat defined(x_O_1[ri_5], x_O[ri_5], r_1[ri_5]) && (x_O_3 = x_O_1[ri_5]) && (x_O_2 = x_O[ri_5]) then r_1[u_5] orfind u_4 = ri_4 <= NS suchthat defined(x_O_3[ri_4], x_O_2[ri_4], r_2[ri_4]) && {196}((x_O_3 = x_O_3[ri_4]) && (x_O_2 = x_O_2[ri_4])) then r_2[u_4] orfind u_3 = ri_3 <= qH suchthat defined(x_O_5[ri_3], x_O_4[ri_3], r_3[ri_3]) && (x_O_3 = x_O_5[ri_3]) && (x_O_2 = x_O_4[ri_3]) then r_3[u_3] else r_2 <-R key; r_2);
+       event ServerAccept(ncS, ns_2, epkS, ctS, kS);
+       sk: skey <- skgen(sseed_1);
+       r <-R sign_seed;
+       return(sign_r(thS, sk, r))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       return((x_O_5: kemsec <- x1; x_O_4: bitstring <- x2; find [unique] u_2 = ri_2 <= NC suchthat defined(x_O_1[ri_2], x_O[ri_2], r_1[ri_2]) && (x_O_5 = x_O_1[ri_2]) && (x_O_4 = x_O[ri_2]) then r_1[u_2] orfind u_1 = ri_1 <= NS suchthat defined(x_O_3[ri_1], x_O_2[ri_1], r_2[ri_1]) && (x_O_5 = x_O_3[ri_1]) && (x_O_4 = x_O_2[ri_1]) then r_2[u_1] orfind u = ri <= qH suchthat defined(x_O_5[ri], x_O_4[ri], r_3[ri]) && (x_O_5 = x_O_5[ri]) && (x_O_4 = x_O_4[ri]) then r_3[u] else r_3 <-R key; r_3))
+     ))
+
+
+Applying simplify (non-expanded game) [probability 0.5 * NC^2 / |nonce| + NS^2 * Pkemkeycoll]
+  - Simplification pass
+    - Replaced ((x_O_1 = x_O_1[ri_8]) && (x_O = x_O[ri_8])) with false at 64
+    - Remove branch 1 in find at 60
+    - Replaced ((x_O_3 = x_O_3[ri_4]) && (x_O_2 = x_O_2[ri_4])) with false at 196
+    - Remove branch 2 in find at 175
+yields
+
+Game 6 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed <-R encapseed;
+       v_3: kemout <- encap_r(epk, kseed);
+       ct: kemct <- 2-proj-kempair(v_3);
+       return(ct);
+       OC3(sg: signature) :=
+       th: bitstring <- conc4(nc, ns_1, epk, ct);
+       if check(th, spk, sg) then
+       ssC: kemsec <- 1-proj-kempair(v_3);
+       kC: key <- (x_O_1: kemsec <- ssC; x_O: bitstring <- th; find [unique] u_7 = ri_7 <= NS suchthat defined(x_O_3[ri_7], x_O_2[ri_7], r_2[ri_7]) && (x_O_1 = x_O_3[ri_7]) && (x_O = x_O_2[ri_7]) then r_2[u_7] orfind u_6 = ri_6 <= qH suchthat defined(x_O_5[ri_6], x_O_4[ri_6], r_3[ri_6]) && (x_O_1 = x_O_5[ri_6]) && (x_O = x_O_4[ri_6]) then r_3[u_6] else r_1 <-R key; r_1);
+       event ClientAccept(nc, ns_1, epk, ct, kC);
+       return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed <-R kemseed;
+       epkS: kempkey <- kpkgen(eseed);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       let kinjbot(ssS: kemsec) = decap(ctS, kskgen(eseed)) in
+       thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+       kS: key <- (x_O_3: kemsec <- ssS; x_O_2: bitstring <- thS; find [unique] u_5 = ri_5 <= NC suchthat defined(x_O_1[ri_5], x_O[ri_5], r_1[ri_5]) && (x_O_3 = x_O_1[ri_5]) && (x_O_2 = x_O[ri_5]) then r_1[u_5] orfind u_3 = ri_3 <= qH suchthat defined(x_O_5[ri_3], x_O_4[ri_3], r_3[ri_3]) && (x_O_3 = x_O_5[ri_3]) && (x_O_2 = x_O_4[ri_3]) then r_3[u_3] else r_2 <-R key; r_2);
+       event ServerAccept(ncS, ns_2, epkS, ctS, kS);
+       sk: skey <- skgen(sseed_1);
+       r <-R sign_seed;
+       return(sign_r(thS, sk, r))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       return((x_O_5: kemsec <- x1; x_O_4: bitstring <- x2; find [unique] u_2 = ri_2 <= NC suchthat defined(x_O_1[ri_2], x_O[ri_2], r_1[ri_2]) && (x_O_5 = x_O_1[ri_2]) && (x_O_4 = x_O[ri_2]) then r_1[u_2] orfind u_1 = ri_1 <= NS suchthat defined(x_O_3[ri_1], x_O_2[ri_1], r_2[ri_1]) && (x_O_5 = x_O_3[ri_1]) && (x_O_4 = x_O_2[ri_1]) then r_2[u_1] orfind u = ri <= qH suchthat defined(x_O_5[ri], x_O_4[ri], r_3[ri]) && (x_O_5 = x_O_5[ri]) && (x_O_4 = x_O_4[ri]) then r_3[u] else r_3 <-R key; r_3))
+     ))
+
+
+Applying expand
+  - Expand if/find/let
+yields
+
+Game 7 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed <-R encapseed;
+       v_3: kemout <- encap_r(epk, kseed);
+       ct: kemct <- 2-proj-kempair(v_3);
+       return(ct);
+       OC3(sg: signature) :=
+       th: bitstring <- conc4(nc, ns_1, epk, ct);
+       if check(th, spk, sg) then
+       ssC: kemsec <- 1-proj-kempair(v_3);
+       x_O_1: kemsec <- ssC;
+       x_O: bitstring <- th;
+       find [unique] u_7 = ri_7 <= NS suchthat defined(x_O_3[ri_7], x_O_2[ri_7], r_2[ri_7]) && (x_O_1 = x_O_3[ri_7]) && (x_O = x_O_2[ri_7]) then
+         kC: key <- r_2[u_7];
+         event ClientAccept(nc, ns_1, epk, ct, kC);
+         return()
+       orfind u_6 = ri_6 <= qH suchthat defined(x_O_5[ri_6], x_O_4[ri_6], r_3[ri_6]) && (x_O_1 = x_O_5[ri_6]) && (x_O = x_O_4[ri_6]) then
+         kC: key <- r_3[u_6];
+         event ClientAccept(nc, ns_1, epk, ct, kC);
+         return()
+       else
+         r_1 <-R key;
+         kC: key <- r_1;
+         event ClientAccept(nc, ns_1, epk, ct, kC);
+         return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed <-R kemseed;
+       epkS: kempkey <- kpkgen(eseed);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       let kinjbot(ssS: kemsec) = decap(ctS, kskgen(eseed)) in
+       thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+       x_O_3: kemsec <- ssS;
+       x_O_2: bitstring <- thS;
+       find [unique] u_5 = ri_5 <= NC suchthat defined(x_O_1[ri_5], x_O[ri_5], r_1[ri_5]) && (x_O_3 = x_O_1[ri_5]) && (x_O_2 = x_O[ri_5]) then
+         kS: key <- r_1[u_5];
+         event ServerAccept(ncS, ns_2, epkS, ctS, kS);
+         sk: skey <- skgen(sseed_1);
+         r <-R sign_seed;
+         return(sign_r(thS, sk, r))
+       orfind u_3 = ri_3 <= qH suchthat defined(x_O_5[ri_3], x_O_4[ri_3], r_3[ri_3]) && (x_O_3 = x_O_5[ri_3]) && (x_O_2 = x_O_4[ri_3]) then
+         kS: key <- r_3[u_3];
+         event ServerAccept(ncS, ns_2, epkS, ctS, kS);
+         sk: skey <- skgen(sseed_1);
+         r <-R sign_seed;
+         return(sign_r(thS, sk, r))
+       else
+         r_2 <-R key;
+         kS: key <- r_2;
+         event ServerAccept(ncS, ns_2, epkS, ctS, kS);
+         sk: skey <- skgen(sseed_1);
+         r <-R sign_seed;
+         return(sign_r(thS, sk, r))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       x_O_5: kemsec <- x1;
+       x_O_4: bitstring <- x2;
+       find [unique] u_2 = ri_2 <= NC suchthat defined(x_O_1[ri_2], x_O[ri_2], r_1[ri_2]) && (x_O_5 = x_O_1[ri_2]) && (x_O_4 = x_O[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(x_O_3[ri_1], x_O_2[ri_1], r_2[ri_1]) && (x_O_5 = x_O_3[ri_1]) && (x_O_4 = x_O_2[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(x_O_5[ri], x_O_4[ri], r_3[ri]) && (x_O_5 = x_O_5[ri]) && (x_O_4 = x_O_4[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying remove assignments of findcond
+  - Remove assignments on x_O_5 (definition point kept, all usages removed)
+  - Remove assignments on x_O_4 (definition removed, all usages removed)
+  - Remove assignments on x_O_3 (definition removed, all usages removed)
+  - Remove assignments on x_O_2 (definition removed, all usages removed)
+  - Remove assignments on kS (definition removed, all usages removed)
+  - Remove assignments on kS (definition removed, all usages removed)
+  - Remove assignments on kS (definition removed, all usages removed)
+  - Remove assignments on x_O_1 (definition removed, all usages removed)
+  - Remove assignments on x_O (definition removed, all usages removed)
+  - Remove assignments on kC (definition kept, all usages removed)
+  - Remove assignments on kC (definition kept, all usages removed)
+  - Remove assignments on kC (definition kept, all usages removed)
+yields
+
+Game 8 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed <-R encapseed;
+       v_3: kemout <- encap_r(epk, kseed);
+       ct: kemct <- 2-proj-kempair(v_3);
+       return(ct);
+       OC3(sg: signature) :=
+       th: bitstring <- conc4(nc, ns_1, epk, ct);
+       if check(th, spk, sg) then
+       ssC: kemsec <- 1-proj-kempair(v_3);
+ {53}  find [unique] u_7 = ri_7 <= NS suchthat defined(ssS[ri_7], thS[ri_7], r_2[ri_7]) && {57}((ssC = ssS[ri_7]) && (th = thS[ri_7])) then
+         kC: key <- r_2[u_7];
+         event ClientAccept(nc, ns_1, epk, ct, r_2[u_7]);
+         return()
+       orfind u_6 = ri_6 <= qH suchthat defined(x1[ri_6], x2[ri_6], x_O_5[ri_6], r_3[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+         kC: key <- r_3[u_6];
+         event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+         return()
+       else
+         r_1 <-R key;
+         kC: key <- r_1;
+         event ClientAccept(nc, ns_1, epk, ct, r_1);
+         return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed <-R kemseed;
+       epkS: kempkey <- kpkgen(eseed);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       let kinjbot(ssS: kemsec) = decap(ctS, kskgen(eseed)) in
+       thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+{184}  find [unique] u_5 = ri_5 <= NC suchthat defined(th[ri_5], ssC[ri_5], r_1[ri_5]) && {188}((ssS = ssC[ri_5]) && (thS = th[ri_5])) then
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+         sk: skey <- skgen(sseed_1);
+         r <-R sign_seed;
+         return(sign_r(thS, sk, r))
+       orfind u_3 = ri_3 <= qH suchthat defined(x1[ri_3], x2[ri_3], x_O_5[ri_3], r_3[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+         sk: skey <- skgen(sseed_1);
+         r <-R sign_seed;
+         return(sign_r(thS, sk, r))
+       else
+         r_2 <-R key;
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+         sk: skey <- skgen(sseed_1);
+         r <-R sign_seed;
+         return(sign_r(thS, sk, r))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       x_O_5: kemsec <- cst_kemsec;
+{308}  find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC[ri_2], r_1[ri_2]) && (x1 = ssC[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(x1[ri], x2[ri], x_O_5[ri], r_3[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Replaced defined condition x1[ri], x2[ri], x_O_5[ri], r_3[ri] with r_3[ri], x2[ri], x1[ri] in find at 308
+    - Replaced defined condition x1[ri_3], x2[ri_3], x_O_5[ri_3], r_3[ri_3] with r_3[ri_3], x2[ri_3], x1[ri_3] in find at 184
+    - Replaced ((ssS = ssC[ri_5]) && (thS = th[ri_5])) with ((ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5])) at 188
+    - Replaced defined condition th[ri_5], ssC[ri_5], r_1[ri_5] with r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5] in find at 184
+    - Replaced defined condition x1[ri_6], x2[ri_6], x_O_5[ri_6], r_3[ri_6] with r_3[ri_6], x2[ri_6], x1[ri_6] in find at 53
+    - Replaced ((ssC = ssS[ri_7]) && (th = thS[ri_7])) with ((nc = ncS[ri_7]) && (ns_1 = ns_2[ri_7]) && (epk = epkS[ri_7]) && (ct = ctS[ri_7])) at 57
+    - Replaced defined condition ssS[ri_7], thS[ri_7], r_2[ri_7] with r_2[ri_7], ctS[ri_7], epkS[ri_7], ns_2[ri_7], ncS[ri_7] in find at 53
+yields
+
+Game 9 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed <-R encapseed;
+       v_3: kemout <- encap_r(epk, kseed);
+       ct: kemct <- 2-proj-kempair(v_3);
+       return(ct);
+       OC3(sg: signature) :=
+       th: bitstring <- conc4(nc, ns_1, epk, ct);
+       if check(th, spk, sg) then
+       ssC: kemsec <- 1-proj-kempair(v_3);
+       find [unique] u_7 = ri_7 <= NS suchthat defined(r_2[ri_7], ctS[ri_7], epkS[ri_7], ns_2[ri_7], ncS[ri_7]) && (nc = ncS[ri_7]) && (ns_1 = ns_2[ri_7]) && (epk = epkS[ri_7]) && (ct = ctS[ri_7]) then
+         kC: key <- r_2[u_7];
+         event ClientAccept(nc, ns_1, epk, ct, r_2[u_7]);
+         return()
+       orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+         kC: key <- r_3[u_6];
+         event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+         return()
+       else
+         r_1 <-R key;
+         kC: key <- r_1;
+         event ClientAccept(nc, ns_1, epk, ct, r_1);
+         return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed <-R kemseed;
+       epkS: kempkey <- kpkgen(eseed);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       let kinjbot(ssS: kemsec) = decap(ctS, kskgen(eseed)) in
+       thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+       find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+         sk: skey <- skgen(sseed_1);
+         r <-R sign_seed;
+         return(sign_r(thS, sk, r))
+       orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+         sk: skey <- skgen(sseed_1);
+         r <-R sign_seed;
+         return(sign_r(thS, sk, r))
+       else
+         r_2 <-R key;
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+         sk: skey <- skgen(sseed_1);
+         r <-R sign_seed;
+         return(sign_r(thS, sk, r))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       x_O_5: kemsec <- cst_kemsec;
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC[ri_2], r_1[ri_2]) && (x1 = ssC[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying move all binders
+  - Move assignment to x_O_5
+yields
+
+Game 10 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed <-R encapseed;
+       v_3: kemout <- encap_r(epk, kseed);
+       ct: kemct <- 2-proj-kempair(v_3);
+       return(ct);
+       OC3(sg: signature) :=
+       th: bitstring <- conc4(nc, ns_1, epk, ct);
+       if check(th, spk, sg) then
+       ssC: kemsec <- 1-proj-kempair(v_3);
+       find [unique] u_7 = ri_7 <= NS suchthat defined(r_2[ri_7], ctS[ri_7], epkS[ri_7], ns_2[ri_7], ncS[ri_7]) && (nc = ncS[ri_7]) && (ns_1 = ns_2[ri_7]) && (epk = epkS[ri_7]) && (ct = ctS[ri_7]) then
+         kC: key <- r_2[u_7];
+         event ClientAccept(nc, ns_1, epk, ct, r_2[u_7]);
+         return()
+       orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+         kC: key <- r_3[u_6];
+         event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+         return()
+       else
+         r_1 <-R key;
+         kC: key <- r_1;
+         event ClientAccept(nc, ns_1, epk, ct, r_1);
+         return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed <-R kemseed;
+       epkS: kempkey <- kpkgen(eseed);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       let kinjbot(ssS: kemsec) = decap(ctS, kskgen(eseed)) in
+       thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+       find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+         sk: skey <- skgen(sseed_1);
+         r <-R sign_seed;
+         return(sign_r(thS, sk, r))
+       orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+         sk: skey <- skgen(sseed_1);
+         r <-R sign_seed;
+         return(sign_r(thS, sk, r))
+       else
+         r_2 <-R key;
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+         sk: skey <- skgen(sseed_1);
+         r <-R sign_seed;
+         return(sign_r(thS, sk, r))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC[ri_2], r_1[ri_2]) && (x1 = ssC[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying SA rename new without array accesses and remove assignments of findcond
+  - Rename variable r into r_6, r_5, r_4
+yields
+
+Game 11 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed <-R encapseed;
+       v_3: kemout <- encap_r(epk, kseed);
+       ct: kemct <- 2-proj-kempair(v_3);
+       return(ct);
+       OC3(sg: signature) :=
+       th: bitstring <- conc4(nc, ns_1, epk, ct);
+       if check(th, spk, sg) then
+       ssC: kemsec <- 1-proj-kempair(v_3);
+       find [unique] u_7 = ri_7 <= NS suchthat defined(r_2[ri_7], ctS[ri_7], epkS[ri_7], ns_2[ri_7], ncS[ri_7]) && (nc = ncS[ri_7]) && (ns_1 = ns_2[ri_7]) && (epk = epkS[ri_7]) && (ct = ctS[ri_7]) then
+         kC: key <- r_2[u_7];
+         event ClientAccept(nc, ns_1, epk, ct, r_2[u_7]);
+         return()
+       orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+         kC: key <- r_3[u_6];
+         event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+         return()
+       else
+         r_1 <-R key;
+         kC: key <- r_1;
+         event ClientAccept(nc, ns_1, epk, ct, r_1);
+         return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed <-R kemseed;
+       epkS: kempkey <- kpkgen(eseed);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       let kinjbot(ssS: kemsec) = decap(ctS, kskgen(eseed)) in
+       thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+       find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+         sk: skey <- skgen(sseed_1);
+         r_5 <-R sign_seed;
+         return(sign_r(thS, sk, r_5))
+       orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+         sk: skey <- skgen(sseed_1);
+         r_6 <-R sign_seed;
+         return(sign_r(thS, sk, r_6))
+       else
+         r_2 <-R key;
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+         sk: skey <- skgen(sseed_1);
+         r_4 <-R sign_seed;
+         return(sign_r(thS, sk, r_4))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC[ri_2], r_1[ri_2]) && (x1 = ssC[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying equivalence ind_cca2(encap) [probability Penc(time_1, NS, NC, NS)]
+  - Equivalence ind_cca2(encap) with variables: eseed -> seed, kseed -> kseed_1
+yields
+
+Game 12 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed_1 <-R encapseed;
+       k1_1 <-R kemsec;
+       v_3: kemout <- (pk_R: kempkey <- epk; find u_10 = ri_10 <= NS suchthat defined(eseed_1[ri_10]) && (pk_R = pkgen2_1(eseed_1[ri_10])) then encoded_i2: encoded_Nc_t <- encode_idx_eseed(u_10); v_4: kemout <- encap_r2(pk_R, kseed_1); ctxt: kemct <- 2-proj-kempair(v_4); k1: kemsec <- cst_kemsec; kempair(k1_1, ctxt) else encap_r(pk_R, kseed_1));
+       ct: kemct <- 2-proj-kempair(v_3);
+       return(ct);
+       OC3(sg: signature) :=
+       th: bitstring <- conc4(nc, ns_1, epk, ct);
+       if check(th, spk, sg) then
+       ssC: kemsec <- 1-proj-kempair(v_3);
+       find [unique] u_7 = ri_7 <= NS suchthat defined(r_2[ri_7], ctS[ri_7], epkS[ri_7], ns_2[ri_7], ncS[ri_7]) && (nc = ncS[ri_7]) && (ns_1 = ns_2[ri_7]) && (epk = epkS[ri_7]) && (ct = ctS[ri_7]) then
+         kC: key <- r_2[u_7];
+         event ClientAccept(nc, ns_1, epk, ct, r_2[u_7]);
+         return()
+       orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+         kC: key <- r_3[u_6];
+         event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+         return()
+       else
+         r_1 <-R key;
+         kC: key <- r_1;
+         event ClientAccept(nc, ns_1, epk, ct, r_1);
+         return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+{213}  let kinjbot(ssS: kemsec) = (enc: kemct <- ctS; find u_9 = ri_9 <= NC suchthat defined(k1[ri_9], encoded_i2[ri_9], ctxt[ri_9], k1_1[ri_9]) && (encoded_i2[ri_9] = encode_idx_eseed(iS)) && (ctxt[ri_9] = enc) then kinjbot(k1_1[u_9]) else decap2(enc, skgen2_1(eseed_1))) in
+       thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+       find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+         sk: skey <- skgen(sseed_1);
+         r_5 <-R sign_seed;
+         return(sign_r(thS, sk, r_5))
+       orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+         sk: skey <- skgen(sseed_1);
+         r_6 <-R sign_seed;
+         return(sign_r(thS, sk, r_6))
+       else
+         r_2 <-R key;
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+         sk: skey <- skgen(sseed_1);
+         r_4 <-R sign_seed;
+         return(sign_r(thS, sk, r_4))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC[ri_2], r_1[ri_2]) && (x1 = ssC[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying expand [probability NS^2 * Pkemkeycoll]
+  - Expand if/find/let
+    - Simplify pattern kinjbot(ssS: kemsec) (tuple expanded) at 213
+yields
+
+Game 13 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed_1 <-R encapseed;
+       k1_1 <-R kemsec;
+       pk_R: kempkey <- epk;
+       find u_10 = ri_10 <= NS suchthat defined(eseed_1[ri_10]) && (pk_R = pkgen2_1(eseed_1[ri_10])) then
+       (
+         encoded_i2: encoded_Nc_t <- encode_idx_eseed(u_10);
+         v_4: kemout <- encap_r2(pk_R, kseed_1);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         k1: kemsec <- cst_kemsec;
+         v_3: kemout <- kempair(k1_1, ctxt);
+         ct: kemct <- 2-proj-kempair(v_3);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC: kemsec <- 1-proj-kempair(v_3);
+         find [unique] u_7 = ri_7 <= NS suchthat defined(r_2[ri_7], ctS[ri_7], epkS[ri_7], ns_2[ri_7], ncS[ri_7]) && (nc = ncS[ri_7]) && (ns_1 = ns_2[ri_7]) && (epk = epkS[ri_7]) && (ct = ctS[ri_7]) then
+           kC: key <- r_2[u_7];
+           event ClientAccept(nc, ns_1, epk, ct, r_2[u_7]);
+           return()
+         orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+       )
+       else
+         v_3: kemout <- encap_r(pk_R, kseed_1);
+         ct: kemct <- 2-proj-kempair(v_3);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC: kemsec <- 1-proj-kempair(v_3);
+         find [unique] u_7 = ri_7 <= NS suchthat defined(r_2[ri_7], ctS[ri_7], epkS[ri_7], ns_2[ri_7], ncS[ri_7]) && (nc = ncS[ri_7]) && (ns_1 = ns_2[ri_7]) && (epk = epkS[ri_7]) && (ct = ctS[ri_7]) then
+           kC: key <- r_2[u_7];
+           event ClientAccept(nc, ns_1, epk, ct, r_2[u_7]);
+           return()
+         orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       enc: kemct <- ctS;
+       find u_9 = ri_9 <= NC suchthat defined(k1[ri_9], encoded_i2[ri_9], ctxt[ri_9], k1_1[ri_9]) && (encoded_i2[ri_9] = encode_idx_eseed(iS)) && (ctxt[ri_9] = enc) then
+         ssS: kemsec <- k1_1[u_9];
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_5 <-R sign_seed;
+           return(sign_r(thS, sk, r_5))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_6 <-R sign_seed;
+           return(sign_r(thS, sk, r_6))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_4 <-R sign_seed;
+           return(sign_r(thS, sk, r_4))
+       else
+         let kinjbot(ssS: kemsec) = decap2(enc, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_5 <-R sign_seed;
+           return(sign_r(thS, sk, r_5))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_6 <-R sign_seed;
+           return(sign_r(thS, sk, r_6))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_4 <-R sign_seed;
+           return(sign_r(thS, sk, r_4))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC[ri_2], r_1[ri_2]) && (x1 = ssC[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying remove assignments of findcond
+  - Remove assignments on enc (definition removed, all usages removed)
+  - Remove assignments on ssS (definition kept, array references kept)
+  - Remove assignments on pk_R (definition removed, all usages removed)
+  - Remove assignments on k1 (definition removed, all usages removed)
+yields
+
+Game 14 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed_1 <-R encapseed;
+       k1_1 <-R kemsec;
+ {19}  find u_10 = ri_10 <= NS suchthat defined(eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         encoded_i2: encoded_Nc_t <- encode_idx_eseed(u_10);
+         v_4: kemout <- encap_r2(epk, kseed_1);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         v_3: kemout <- kempair(k1_1, ctxt);
+         ct: kemct <- {48}2-proj-kempair(v_3);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC: kemsec <- {73}1-proj-kempair(v_3);
+ {76}    find [unique] u_7 = ri_7 <= NS suchthat defined(r_2[ri_7], ctS[ri_7], epkS[ri_7], ns_2[ri_7], ncS[ri_7]) && {82}((nc = ncS[ri_7]) && (ns_1 = ns_2[ri_7]) && (epk = epkS[ri_7]) && (ct = ctS[ri_7])) then
+           kC: key <- r_2[u_7];
+           event ClientAccept(nc, ns_1, epk, ct, r_2[u_7]);
+           return()
+         orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+       )
+       else
+         v_3: kemout <- encap_r(epk, kseed_1);
+         ct: kemct <- 2-proj-kempair(v_3);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC: kemsec <- 1-proj-kempair(v_3);
+{227}    find [unique] u_7 = ri_7 <= NS suchthat defined(r_2[ri_7], ctS[ri_7], epkS[ri_7], ns_2[ri_7], ncS[ri_7]) && {233}((nc = ncS[ri_7]) && (ns_1 = ns_2[ri_7]) && (epk = epkS[ri_7]) && (ct = ctS[ri_7])) then
+           kC: key <- r_2[u_7];
+           event ClientAccept(nc, ns_1, epk, ct, r_2[u_7]);
+           return()
+         orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+{354}  find u_9 = ri_9 <= NC suchthat defined(encoded_i2[ri_9], ctxt[ri_9], k1_1[ri_9]) && {358}((encoded_i2[ri_9] = encode_idx_eseed(iS)) && (ctxt[ri_9] = ctS)) then
+         ssS: kemsec <- k1_1[u_9];
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_5 <-R sign_seed;
+           return(sign_r(thS, sk, r_5))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (k1_1[u_9] = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_6 <-R sign_seed;
+           return(sign_r(thS, sk, r_6))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_4 <-R sign_seed;
+           return(sign_r(thS, sk, r_4))
+       else
+         let kinjbot(ssS: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_5 <-R sign_seed;
+           return(sign_r(thS, sk, r_5))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_6 <-R sign_seed;
+           return(sign_r(thS, sk, r_6))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_4 <-R sign_seed;
+           return(sign_r(thS, sk, r_4))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC[ri_2], r_1[ri_2]) && (x1 = ssC[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying simplify [probability (NS^2 + NS * NC) * Pkemkeycoll]
+  - Simplification pass
+    - Replaced ((encoded_i2[ri_9] = encode_idx_eseed(iS)) && (ctxt[ri_9] = ctS)) with ((u_10[ri_9] = iS) && (ctxt[ri_9] = ctS)) at 358
+    - Replaced defined condition encoded_i2[ri_9], ctxt[ri_9], k1_1[ri_9] with k1_1[ri_9], ctxt[ri_9], u_10[ri_9] in find at 354
+    - Replaced ((nc = ncS[ri_7]) && (ns_1 = ns_2[ri_7]) && (epk = epkS[ri_7]) && (ct = ctS[ri_7])) with false at 233
+    - Remove branch 1 in find at 227
+    - Replaced 2-proj-kempair(v_3) with ctxt at 48
+    - Replaced 1-proj-kempair(v_3) with k1_1 at 73
+    - Replaced ((nc = ncS[ri_7]) && (ns_1 = ns_2[ri_7]) && (epk = epkS[ri_7]) && (ct = ctS[ri_7])) with ((nc = ncS[ri_7]) && (ns_1 = ns_2[ri_7]) && (u_10 = ri_7) && (ct = ctS[ri_7])) at 82
+    - In branch 1 of find at 76, substituting u_7 with u_10
+    - Replaced defined condition r_2[ri_7], ctS[ri_7], epkS[ri_7], ns_2[ri_7], ncS[ri_7] with r_2[u_10], ctS[u_10] in find at 76
+    - Replaced defined condition eseed_1[ri_10] with ns_2[ri_10], ncS[ri_10], eseed_1[ri_10] in find at 19
+yields
+
+Game 15 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed_1 <-R encapseed;
+       k1_1 <-R kemsec;
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         encoded_i2: encoded_Nc_t <- encode_idx_eseed(u_10);
+         v_4: kemout <- encap_r2(epk, kseed_1);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         v_3: kemout <- kempair(k1_1, ctxt);
+         ct: kemct <- ctxt;
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC: kemsec <- k1_1;
+         find [unique]  suchthat defined(r_2[u_10], ctS[u_10]) && {81}((nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (u_10 = u_10) && (ct = ctS[u_10])) then
+           u_7 <= NS <- u_10;
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ct, r_2[u_10]);
+           return()
+         orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+       )
+       else
+         v_3: kemout <- encap_r(epk, kseed_1);
+         ct: kemct <- 2-proj-kempair(v_3);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC: kemsec <- 1-proj-kempair(v_3);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(k1_1[ri_9], ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         ssS: kemsec <- k1_1[u_9];
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_5 <-R sign_seed;
+           return(sign_r(thS, sk, r_5))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (k1_1[u_9] = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_6 <-R sign_seed;
+           return(sign_r(thS, sk, r_6))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_4 <-R sign_seed;
+           return(sign_r(thS, sk, r_4))
+       else
+         let kinjbot(ssS: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_5 <-R sign_seed;
+           return(sign_r(thS, sk, r_5))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_6 <-R sign_seed;
+           return(sign_r(thS, sk, r_6))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_4 <-R sign_seed;
+           return(sign_r(thS, sk, r_4))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC[ri_2], r_1[ri_2]) && (x1 = ssC[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Replaced ((nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (u_10 = u_10) && (ct = ctS[u_10])) with ((nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ct = ctS[u_10])) at 81
+yields
+
+Game 16 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed_1 <-R encapseed;
+       k1_1 <-R kemsec;
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         encoded_i2: encoded_Nc_t <- encode_idx_eseed(u_10);
+         v_4: kemout <- encap_r2(epk, kseed_1);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         v_3: kemout <- kempair(k1_1, ctxt);
+         ct: kemct <- ctxt;
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC: kemsec <- k1_1;
+         find [unique]  suchthat defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ct = ctS[u_10]) then
+           u_7 <= NS <- u_10;
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ct, r_2[u_10]);
+           return()
+         orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+       )
+       else
+         v_3: kemout <- encap_r(epk, kseed_1);
+         ct: kemct <- 2-proj-kempair(v_3);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC: kemsec <- 1-proj-kempair(v_3);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(k1_1[ri_9], ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         ssS: kemsec <- k1_1[u_9];
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_5 <-R sign_seed;
+           return(sign_r(thS, sk, r_5))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (k1_1[u_9] = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_6 <-R sign_seed;
+           return(sign_r(thS, sk, r_6))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_4 <-R sign_seed;
+           return(sign_r(thS, sk, r_4))
+       else
+         let kinjbot(ssS: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_5 <-R sign_seed;
+           return(sign_r(thS, sk, r_5))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_6 <-R sign_seed;
+           return(sign_r(thS, sk, r_6))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_4 <-R sign_seed;
+           return(sign_r(thS, sk, r_4))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC[ri_2], r_1[ri_2]) && (x1 = ssC[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying SA rename v_3
+  - Rename variable v_3 into v_6, v_5
+yields
+
+Game 17 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed_1 <-R encapseed;
+       k1_1 <-R kemsec;
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         encoded_i2: encoded_Nc_t <- encode_idx_eseed(u_10);
+         v_4: kemout <- encap_r2(epk, kseed_1);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         v_5: kemout <- kempair(k1_1, ctxt);
+         ct: kemct <- ctxt;
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC: kemsec <- k1_1;
+         find [unique]  suchthat defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ct = ctS[u_10]) then
+           u_7 <= NS <- u_10;
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ct, r_2[u_10]);
+           return()
+         orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+       )
+       else
+         v_6: kemout <- encap_r(epk, kseed_1);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(k1_1[ri_9], ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         ssS: kemsec <- k1_1[u_9];
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_5 <-R sign_seed;
+           return(sign_r(thS, sk, r_5))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (k1_1[u_9] = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_6 <-R sign_seed;
+           return(sign_r(thS, sk, r_6))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_4 <-R sign_seed;
+           return(sign_r(thS, sk, r_4))
+       else
+         let kinjbot(ssS: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_5 <-R sign_seed;
+           return(sign_r(thS, sk, r_5))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_6 <-R sign_seed;
+           return(sign_r(thS, sk, r_6))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_4 <-R sign_seed;
+           return(sign_r(thS, sk, r_4))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC[ri_2], r_1[ri_2]) && (x1 = ssC[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying SA rename new without array accesses and remove assignments of findcond
+  - Remove assignments on encoded_i2 (definition removed, all usages removed)
+  - Remove assignments on v_5 (definition removed, all usages removed)
+  - Remove assignments on u_7 (definition removed, all usages removed)
+  - Remove assignments on ssC (definition kept, array references kept)
+  - Remove assignments on ct (definition kept, array references kept)
+  - Rename variable r_4 into r_10, r_7
+  - Rename variable r_5 into r_11, r_8
+  - Rename variable r_6 into r_12, r_9
+yields
+
+Game 18 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed_1 <-R encapseed;
+       k1_1 <-R kemsec;
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         v_4: kemout <- encap_r2(epk, kseed_1);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, spk, sg) then
+         ssC: kemsec <- k1_1;
+         find [unique]  suchthat defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (k1_1 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         v_6: kemout <- encap_r(epk, kseed_1);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(k1_1[ri_9], ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         ssS: kemsec <- k1_1[u_9];
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk, r_11))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (k1_1[u_9] = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_12 <-R sign_seed;
+           return(sign_r(thS, sk, r_12))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk, r_10))
+       else
+         let kinjbot(ssS: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, sk, r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, sk, r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, sk, r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC[ri_2], r_1[ri_2]) && (x1 = ssC[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying SA rename ssC
+  - Rename variable ssC into ssC_2, ssC_1
+yields
+
+Game 19 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed_1 <-R encapseed;
+       k1_1 <-R kemsec;
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         v_4: kemout <- encap_r2(epk, kseed_1);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, spk, sg) then
+         ssC_1: kemsec <- k1_1;
+         find [unique]  suchthat defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (k1_1 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         v_6: kemout <- encap_r(epk, kseed_1);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(k1_1[ri_9], ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         ssS: kemsec <- k1_1[u_9];
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk, r_11))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (k1_1[u_9] = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_12 <-R sign_seed;
+           return(sign_r(thS, sk, r_12))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk, r_10))
+       else
+         let kinjbot(ssS: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, sk, r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, sk, r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, sk, r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_1[ri_2], r_1[ri_2]) && (x1 = ssC_1[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying SA rename new without array accesses and remove assignments of findcond
+  - Remove assignments on ssC_1 (definition point kept, all usages removed)
+yields
+
+Game 20 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed_1 <-R encapseed;
+       k1_1 <-R kemsec;
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         v_4: kemout <- encap_r2(epk, kseed_1);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, spk, sg) then
+         ssC_1: kemsec <- cst_kemsec;
+         find [unique]  suchthat defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (k1_1 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         v_6: kemout <- encap_r(epk, kseed_1);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(k1_1[ri_9], ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         ssS: kemsec <- k1_1[u_9];
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk, r_11))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (k1_1[u_9] = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_12 <-R sign_seed;
+           return(sign_r(thS, sk, r_12))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk, r_10))
+       else
+         let kinjbot(ssS: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, sk, r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, sk, r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, sk, r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(k1_1[ri_2], ssC_1[ri_2], th[ri_2], r_1[ri_2]) && (x1 = k1_1[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying SA rename ssS
+  - Rename variable ssS into ssS_2, ssS_1
+yields
+
+Game 21 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed_1 <-R encapseed;
+       k1_1 <-R kemsec;
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         v_4: kemout <- encap_r2(epk, kseed_1);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, spk, sg) then
+         ssC_1: kemsec <- cst_kemsec;
+         find [unique]  suchthat defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (k1_1 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         v_6: kemout <- encap_r(epk, kseed_1);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(k1_1[ri_9], ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         ssS_1: kemsec <- k1_1[u_9];
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk, r_11))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (k1_1[u_9] = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_12 <-R sign_seed;
+           return(sign_r(thS, sk, r_12))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk, r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, sk, r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, sk, r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, sk, r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(k1_1[ri_2], ssC_1[ri_2], th[ri_2], r_1[ri_2]) && (x1 = k1_1[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_1[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_1[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying SA rename new without array accesses and remove assignments of findcond
+  - Remove assignments on ssS_1 (definition point kept, all usages removed)
+yields
+
+Game 22 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed_1 <-R encapseed;
+       k1_1 <-R kemsec;
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         v_4: kemout <- encap_r2(epk, kseed_1);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, spk, sg) then
+         ssC_1: kemsec <- cst_kemsec;
+         find [unique]  suchthat defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         orfind u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (k1_1 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         v_6: kemout <- encap_r(epk, kseed_1);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(k1_1[ri_9], ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         ssS_1: kemsec <- cst_kemsec;
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk, r_11))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (k1_1[u_9] = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_12 <-R sign_seed;
+           return(sign_r(thS, sk, r_12))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk, r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, sk, r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, sk, r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, sk, r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(k1_1[ri_2], ssC_1[ri_2], th[ri_2], r_1[ri_2]) && (x1 = k1_1[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(k1_1[u_9[ri_1]], ssS_1[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = k1_1[u_9[ri_1]]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying simplify [probability qH * NC / |kemsec|]
+  - Global dependency analysis on k1_1
+yields
+
+Game 23 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed_1 <-R encapseed;
+ {18}  k1_1 <-R kemsec;
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         v_4: kemout <- encap_r2(epk, kseed_1);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, spk, sg) then
+         ssC_1: kemsec <- cst_kemsec;
+         if defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         v_6: kemout <- encap_r(epk, kseed_1);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+{251}  find u_9 = ri_9 <= NC suchthat defined(k1_1[ri_9], ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         ssS_1: kemsec <- cst_kemsec;
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk, r_11))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk, r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, sk, r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, sk, r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, sk, r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Replaced defined condition k1_1[ri_9], ctxt[ri_9], u_10[ri_9] with ctxt[ri_9], u_10[ri_9] in find at 251
+    - Transform unused random number generation at 18 into constant assignment
+yields
+
+Game 24 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       kseed_1 <-R encapseed;
+       k1_1: kemsec <- cst_kemsec;
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         v_4: kemout <- encap_r2(epk, kseed_1);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, spk, sg) then
+         ssC_1: kemsec <- cst_kemsec;
+         if defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         v_6: kemout <- encap_r(epk, kseed_1);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         ssS_1: kemsec <- cst_kemsec;
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk, r_11))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk, r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, sk, r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, sk, r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, sk, r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying move all binders
+  - Move assignment to ssS_1
+  - Move assignment to ssC_1
+  - Move assignment to k1_1
+  - Move random number generation kseed_1
+yields
+
+Game 25 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_1 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_1);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, spk, sg) then
+         if defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         kseed_1 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_1);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk, r_11))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk, r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, sk, r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, sk, r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, sk, r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying SA rename new without array accesses and remove assignments of findcond
+  - Rename variable kseed_1 into kseed_3, kseed_2
+yields
+
+Game 26 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     spk: pkey <- pkgen(sseed_1);
+     return(spk);
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, spk, sg) then
+         if defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, spk, sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk, r_11))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk, r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, sk, r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, sk, r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, sk, r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying remove assignments of binder spk
+  - Remove assignments on spk (definition removed, all usages removed)
+yields
+
+Game 27 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, pkgen(sseed_1), sg) then
+         if defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, pkgen(sseed_1), sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk, r_11))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk, r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk: skey <- skgen(sseed_1);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, sk, r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk: skey <- skgen(sseed_1);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, sk, r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk: skey <- skgen(sseed_1);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, sk, r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying SA rename sk
+  - Rename variable sk into sk_5, sk_4, sk_3, sk_2, sk_1
+yields
+
+Game 28 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, pkgen(sseed_1), sg) then
+         if defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, pkgen(sseed_1), sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk_1: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk_1, r_11))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk_2: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk_2, r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk_3: skey <- skgen(sseed_1);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, sk_3, r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk_4: skey <- skgen(sseed_1);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, sk_4, r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk_5: skey <- skgen(sseed_1);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, sk_5, r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying remove assignments of binder sk_5
+  - Remove assignments on sk_5 (definition removed, all usages removed)
+yields
+
+Game 29 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, pkgen(sseed_1), sg) then
+         if defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, pkgen(sseed_1), sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk_1: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk_1, r_11))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk_2: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk_2, r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk_3: skey <- skgen(sseed_1);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, sk_3, r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk_4: skey <- skgen(sseed_1);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, sk_4, r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying remove assignments of binder sk_3
+  - Remove assignments on sk_3 (definition removed, all usages removed)
+yields
+
+Game 30 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, pkgen(sseed_1), sg) then
+         if defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, pkgen(sseed_1), sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk_1: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk_1, r_11))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk_2: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk_2, r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           sk_4: skey <- skgen(sseed_1);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, sk_4, r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying remove assignments of binder sk_4
+  - Remove assignments on sk_4 (definition removed, all usages removed)
+yields
+
+Game 31 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, pkgen(sseed_1), sg) then
+         if defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, pkgen(sseed_1), sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk_1: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk_1, r_11))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           sk_2: skey <- skgen(sseed_1);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, sk_2, r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying remove assignments of binder sk_2
+  - Remove assignments on sk_2 (definition removed, all usages removed)
+yields
+
+Game 32 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, pkgen(sseed_1), sg) then
+         if defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, pkgen(sseed_1), sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           sk_1: skey <- skgen(sseed_1);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, sk_1, r_11))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying remove assignments of binder sk_1
+  - Remove assignments on sk_1 (definition removed, all usages removed)
+yields
+
+Game 33 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if check(th, pkgen(sseed_1), sg) then
+         if defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if check(th, pkgen(sseed_1), sg) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           r_11 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_11))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_10 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           r_8 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           r_9 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_7 <-R sign_seed;
+           return(sign_r(thS, skgen(sseed_1), r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying equivalence uf_cma(sign) with sseed_1 [probability Psign(time_2, NS, maxlength(game 33: thS))]
+  - Equivalence uf_cma(sign) with variables: r_11 -> r2, r_10 -> r2, r_9 -> r2, r_8 -> r2, r_7 -> r2, sseed_1 -> r_1
+yields
+
+Game 34 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen2(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if (m1_1: bitstring <- th; si1_1: signature <- sg; {60}find u_20 = ri_20 <= NS suchthat defined(x[ri_20]) && (m1_1 = x[ri_20]) && check2(m1_1, pkgen2(sseed_1), si1_1) then true orfind u_19 = ri_19 <= NS suchthat defined(x_1[ri_19]) && {77}((m1_1 = x_1[ri_19]) && check2(m1_1, pkgen2(sseed_1), si1_1)) then true orfind u_18 = ri_18 <= NS suchthat defined(x_2[ri_18]) && (m1_1 = x_2[ri_18]) && check2(m1_1, pkgen2(sseed_1), si1_1) then true orfind u_17 = ri_17 <= NS suchthat defined(x_3[ri_17]) && (m1_1 = x_3[ri_17]) && check2(m1_1, pkgen2(sseed_1), si1_1) then true orfind u_16 = ri_16 <= NS suchthat defined(x_4[ri_16]) && {122}((m1_1 = x_4[ri_16]) && check2(m1_1, pkgen2(sseed_1), si1_1)) then true else false) then
+         if defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+         if (m1: bitstring <- th; si1: signature <- sg; {242}find u_15 = ri_15 <= NS suchthat defined(x[ri_15]) && (m1 = x[ri_15]) && check2(m1, pkgen2(sseed_1), si1) then true orfind u_14 = ri_14 <= NS suchthat defined(x_1[ri_14]) && {259}((m1 = x_1[ri_14]) && check2(m1, pkgen2(sseed_1), si1)) then true orfind u_13 = ri_13 <= NS suchthat defined(x_2[ri_13]) && (m1 = x_2[ri_13]) && check2(m1, pkgen2(sseed_1), si1) then true orfind u_12 = ri_12 <= NS suchthat defined(x_3[ri_12]) && {289}((m1 = x_3[ri_12]) && check2(m1, pkgen2(sseed_1), si1)) then true orfind u_11 = ri_11 <= NS suchthat defined(x_4[ri_11]) && {304}((m1 = x_4[ri_11]) && check2(m1, pkgen2(sseed_1), si1)) then true else false) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           r_11 <-R sign_seed;
+           return((x_4: bitstring <- thS; sign_r2(x_4, skgen2(sseed_1), r_11)))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_10 <-R sign_seed;
+           return((x_3: bitstring <- thS; sign_r2(x_3, skgen2(sseed_1), r_10)))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           r_8 <-R sign_seed;
+           return((x_1: bitstring <- thS; sign_r2(x_1, skgen2(sseed_1), r_8)))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           r_9 <-R sign_seed;
+           return((x_2: bitstring <- thS; sign_r2(x_2, skgen2(sseed_1), r_9)))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_7 <-R sign_seed;
+           return((x: bitstring <- thS; sign_r2(x, skgen2(sseed_1), r_7)))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying simplify (non-expanded game) [probability 0.5 * NC^2 / |nonce| + 2 * NC^2 * NS * Pctxtcoll + NS^2 * Pkemkeycoll]
+  - Simplification pass
+    - Replaced ((m1_1 = x_4[ri_16]) && check2(m1_1, pkgen2(sseed_1), si1_1)) with false at 122
+    - Remove branch 5 in find at 60
+    - Replaced ((m1_1 = x_1[ri_19]) && check2(m1_1, pkgen2(sseed_1), si1_1)) with false at 77
+    - Remove branch 2 in find at 60
+    - Replaced ((m1 = x_4[ri_11]) && check2(m1, pkgen2(sseed_1), si1)) with false at 304
+    - Remove branch 5 in find at 242
+    - Replaced ((m1 = x_3[ri_12]) && check2(m1, pkgen2(sseed_1), si1)) with false at 289
+    - Remove branch 4 in find at 242
+    - Replaced ((m1 = x_1[ri_14]) && check2(m1, pkgen2(sseed_1), si1)) with false at 259
+    - Remove branch 2 in find at 242
+yields
+
+Game 35 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen2(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+ {15}  find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+ {53}    if (m1_1: bitstring <- th; si1_1: signature <- sg; {60}find u_20 = ri_20 <= NS suchthat defined(x[ri_20]) && (m1_1 = x[ri_20]) && check2(m1_1, pkgen2(sseed_1), si1_1) then true orfind u_18 = ri_18 <= NS suchthat defined(x_2[ri_18]) && (m1_1 = x_2[ri_18]) && check2(m1_1, pkgen2(sseed_1), si1_1) then true orfind u_17 = ri_17 <= NS suchthat defined(x_3[ri_17]) && (m1_1 = x_3[ri_17]) && check2(m1_1, pkgen2(sseed_1), si1_1) then true else false) then
+{107}    if defined(r_2[u_10], ctS[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (ctxt = ctS[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct);
+{205}    if {206}(m1: bitstring <- th; {209}si1: signature <- sg; {212}find u_15 = ri_15 <= NS suchthat defined(x[ri_15]) && (m1 = x[ri_15]) && check2(m1, pkgen2(sseed_1), si1) then true orfind u_13 = ri_13 <= NS suchthat defined(x_2[ri_13]) && (m1 = x_2[ri_13]) && check2(m1, pkgen2(sseed_1), si1) then true else false) then
+         ssC_2: kemsec <- 1-proj-kempair(v_6);
+         find [unique] u_6 = ri_6 <= qH suchthat defined(r_3[ri_6], x2[ri_6], x1[ri_6]) && (ssC_2 = x1[ri_6]) && (th = x2[ri_6]) then
+           kC: key <- r_3[u_6];
+           event ClientAccept(nc, ns_1, epk, ct, r_3[u_6]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ct, r_1);
+           return()
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           r_11 <-R sign_seed;
+           return((x_4: bitstring <- thS; sign_r2(x_4, skgen2(sseed_1), r_11)))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_10 <-R sign_seed;
+           return((x_3: bitstring <- thS; sign_r2(x_3, skgen2(sseed_1), r_10)))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           r_8 <-R sign_seed;
+           return((x_1: bitstring <- thS; sign_r2(x_1, skgen2(sseed_1), r_8)))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           r_9 <-R sign_seed;
+           return((x_2: bitstring <- thS; sign_r2(x_2, skgen2(sseed_1), r_9)))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_7 <-R sign_seed;
+           return((x: bitstring <- thS; sign_r2(x, skgen2(sseed_1), r_7)))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying expand [probability (NC * NS^2 + NC^2 * NS^2) * Pctxtcoll + (NS^2 + NS * NC) * Pkemkeycoll]
+  - Expand if/find/let
+    - Test at 205 always false
+    - Remove branch 2 in find at 212
+    - Remove branch 1 in find at 212
+    - Find at 212 removed (else branch kept if any)
+    - Remove let at 209
+    - Remove let at 206
+    - Test at 53 always false
+    - Test at 53 always true
+    - Replaced defined condition r_2[u_10], ctS[u_10] with r_2[u_10] in find at 107
+    - Remove branch 2 in find at 60
+    - Remove branch 1 in find at 60
+    - Replaced defined condition ns_2[ri_10], ncS[ri_10], eseed_1[ri_10] with eseed_1[ri_10] in find at 15
+yields
+
+Game 36 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen2(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         m1_1: bitstring <- th;
+         si1_1: signature <- sg;
+         find u_17 = ri_17 <= NS suchthat defined(x_3[ri_17]) && (m1_1 = x_3[ri_17]) && check2(m1_1, pkgen2(sseed_1), si1_1) then
+         if defined(r_2[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct)
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           r_11 <-R sign_seed;
+           x_4: bitstring <- thS;
+           return(sign_r2(x_4, skgen2(sseed_1), r_11))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_10 <-R sign_seed;
+           x_3: bitstring <- thS;
+           return(sign_r2(x_3, skgen2(sseed_1), r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           r_8 <-R sign_seed;
+           x_1: bitstring <- thS;
+           return(sign_r2(x_1, skgen2(sseed_1), r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           r_9 <-R sign_seed;
+           x_2: bitstring <- thS;
+           return(sign_r2(x_2, skgen2(sseed_1), r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_7 <-R sign_seed;
+           x: bitstring <- thS;
+           return(sign_r2(x, skgen2(sseed_1), r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying remove assignments of findcond
+  - Remove assignments on x (definition removed, all usages removed)
+  - Remove assignments on x_1 (definition removed, all usages removed)
+  - Remove assignments on x_2 (definition removed, all usages removed)
+  - Remove assignments on x_3 (definition removed, all usages removed)
+  - Remove assignments on x_4 (definition removed, all usages removed)
+  - Remove assignments on m1_1 (definition removed, all usages removed)
+  - Remove assignments on si1_1 (definition removed, all usages removed)
+yields
+
+Game 37 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen2(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+ {15}  find u_10 = ri_10 <= NS suchthat defined(eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+ {51}    find u_17 = ri_17 <= NS suchthat defined(thS[ri_17], r_10[ri_17]) && {54}((th = thS[ri_17]) && check2(th, pkgen2(sseed_1), sg)) then
+ {67}    if defined(r_2[u_10]) then
+           kC: key <- r_2[u_10];
+           event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+           return()
+         else
+           r_1 <-R key;
+           kC: key <- r_1;
+           event ClientAccept(nc, ns_1, epk, ctxt, r_1);
+           return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ct)
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+{185}    find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           r_11 <-R sign_seed;
+           return(sign_r2(thS, skgen2(sseed_1), r_11))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_10 <-R sign_seed;
+           return(sign_r2(thS, skgen2(sseed_1), r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+{282}    find [unique] u_5 = ri_5 <= NC suchthat defined(r_1[ri_5], ct[ri_5], epk[ri_5], ns_1[ri_5], nc[ri_5]) && (ncS = nc[ri_5]) && (ns_2 = ns_1[ri_5]) && (epkS = epk[ri_5]) && (ctS = ct[ri_5]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_1[u_5]);
+           r_8 <-R sign_seed;
+           return(sign_r2(thS, skgen2(sseed_1), r_8))
+         orfind u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           r_9 <-R sign_seed;
+           return(sign_r2(thS, skgen2(sseed_1), r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_7 <-R sign_seed;
+           return(sign_r2(thS, skgen2(sseed_1), r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+{405}  find [unique] u_2 = ri_2 <= NC suchthat defined(th[ri_2], ssC_2[ri_2], r_1[ri_2]) && (x1 = ssC_2[ri_2]) && (x2 = th[ri_2]) then
+         return(r_1[u_2])
+       orfind u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying simplify [probability (NC * NS^2 + NC^2 * NS^2) * Pctxtcoll + NS^2 * Pkemkeycoll]
+  - Simplification pass
+    - Remove branch 1 in find at 405
+    - Remove branch 1 in find at 282
+    - Remove branch 1 in find at 185
+    - Find at 185 removed (else branch kept if any)
+    - Replaced ((th = thS[ri_17]) && check2(th, pkgen2(sseed_1), sg)) with ((nc = ncS[ri_17]) && (ns_1 = ns_2[ri_17]) && (iC = u_9[ri_17]) && check2(th, pkgen2(sseed_1), sg)) at 54
+    - Remove else branch of find at 67
+    - A single branch always succeeds in find at 67
+    - In branch 1 of find at 51, substituting u_17 with u_10
+    - Replaced defined condition thS[ri_17], r_10[ri_17] with r_10[u_10], u_9[u_10] in find at 51
+    - Replaced defined condition eseed_1[ri_10] with ns_2[ri_10], ncS[ri_10], eseed_1[ri_10] in find at 15
+yields
+
+Game 38 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen2(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+ {53}    if defined(r_10[u_10], u_9[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (iC = u_9[u_10]) && check2(th, pkgen2(sseed_1), sg) then
+         u_17 <= NS <- u_10;
+ {88}    if defined(r_2[u_10]) then
+         kC: key <- r_2[u_10];
+         event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+         return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+{136}    th: bitstring <- conc4(nc, ns_1, epk, ct)
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         r_2 <-R key;
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+         r_10 <-R sign_seed;
+         return(sign_r2(thS, skgen2(sseed_1), r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           r_9 <-R sign_seed;
+           return(sign_r2(thS, skgen2(sseed_1), r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_7 <-R sign_seed;
+           return(sign_r2(thS, skgen2(sseed_1), r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Remove let at 136
+    - Replaced defined condition r_2[u_10] with an empty condition in find at 88
+    - A single branch always succeeds in find at 88
+    - Replaced defined condition r_10[u_10], u_9[u_10] with r_2[u_10], u_9[u_10] in find at 53
+yields
+
+Game 39 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen2(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         ct: kemct <- ctxt;
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if defined(r_2[u_10], u_9[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (iC = u_9[u_10]) && check2(th, pkgen2(sseed_1), sg) then
+         u_17 <= NS <- u_10;
+         kC: key <- r_2[u_10];
+         event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+         return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         yield
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         r_2 <-R key;
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+         r_10 <-R sign_seed;
+         return(sign_r2(thS, skgen2(sseed_1), r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           r_9 <-R sign_seed;
+           return(sign_r2(thS, skgen2(sseed_1), r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_7 <-R sign_seed;
+           return(sign_r2(thS, skgen2(sseed_1), r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Applying SA rename new without array accesses and remove assignments of findcond
+  - Remove assignments on ct (definition removed, all usages removed)
+  - Remove assignments on u_17 (definition removed, all usages removed)
+yields
+
+Game 40 is
+     Ostart() :=
+     sseed_1 <-R keyseed;
+     return(pkgen2(sseed_1));
+     ((
+       foreach iC <= NC do
+       OC1() :=
+       nc <-R nonce;
+       return(nc);
+       OC2(ns_1: nonce, epk: kempkey) :=
+       find u_10 = ri_10 <= NS suchthat defined(ns_2[ri_10], ncS[ri_10], eseed_1[ri_10]) && (epk = pkgen2_1(eseed_1[ri_10])) then
+       (
+         kseed_3 <-R encapseed;
+         v_4: kemout <- encap_r2(epk, kseed_3);
+         ctxt: kemct <- 2-proj-kempair(v_4);
+         return(ctxt);
+         OC3(sg: signature) :=
+         th: bitstring <- conc4(nc, ns_1, epk, ctxt);
+         if defined(r_2[u_10], u_9[u_10]) && (nc = ncS[u_10]) && (ns_1 = ns_2[u_10]) && (iC = u_9[u_10]) && check2(th, pkgen2(sseed_1), sg) then
+         kC: key <- r_2[u_10];
+         event ClientAccept(nc, ns_1, epk, ctxt, r_2[u_10]);
+         return()
+       )
+       else
+         kseed_2 <-R encapseed;
+         v_6: kemout <- encap_r(epk, kseed_2);
+         ct: kemct <- 2-proj-kempair(v_6);
+         return(ct);
+         OC3(sg: signature) :=
+         yield
+     ) | (
+       foreach iS <= NS do
+       OS1(ncS: nonce) :=
+       ns_2 <-R nonce;
+       eseed_1 <-R kemseed;
+       epkS: kempkey <- pkgen2_1(eseed_1);
+       return(ns_2, epkS);
+       OS2(ctS: kemct) :=
+       find u_9 = ri_9 <= NC suchthat defined(ctxt[ri_9], u_10[ri_9]) && (u_10[ri_9] = iS) && (ctxt[ri_9] = ctS) then
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         r_2 <-R key;
+         event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+         r_10 <-R sign_seed;
+         return(sign_r2(thS, skgen2(sseed_1), r_10))
+       else
+         let kinjbot(ssS_2: kemsec) = decap2(ctS, skgen2_1(eseed_1)) in
+         thS: bitstring <- conc4(ncS, ns_2, epkS, ctS);
+         find [unique] u_3 = ri_3 <= qH suchthat defined(r_3[ri_3], x2[ri_3], x1[ri_3]) && (ssS_2 = x1[ri_3]) && (thS = x2[ri_3]) then
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_3[u_3]);
+           r_9 <-R sign_seed;
+           return(sign_r2(thS, skgen2(sseed_1), r_9))
+         else
+           r_2 <-R key;
+           event ServerAccept(ncS, ns_2, epkS, ctS, r_2);
+           r_7 <-R sign_seed;
+           return(sign_r2(thS, skgen2(sseed_1), r_7))
+     ) | (
+       foreach iH <= qH do
+       OH(x1: kemsec, x2: bitstring) :=
+       find [unique] u_1 = ri_1 <= NS suchthat defined(ssS_2[ri_1], thS[ri_1], r_2[ri_1]) && (x1 = ssS_2[ri_1]) && (x2 = thS[ri_1]) then
+         return(r_2[u_1])
+       orfind u = ri <= qH suchthat defined(r_3[ri], x2[ri], x1[ri]) && (x1 = x1[ri]) && (x2 = x2[ri]) then
+         return(r_3[u])
+       else
+         r_3 <-R key;
+         return(r_3)
+     ))
+
+
+Proved forall xk: key, xct: kemct, xepk: kempkey, xns, xnc: nonce; inj-event(ClientAccept(xnc, xns, xepk, xct, xk)) ==> inj-event(ServerAccept(xnc, xns, xepk, xct, xk)) in game 40
+Proved secrecy of kC in game 40 up to probability 0.5 * NC^2 / |nonce|
+Adv[Game 1: forall xk: key, xct: kemct, xepk: kempkey, xns, xnc: nonce; inj-event(ClientAccept(xnc, xns, xepk, xct, xk)) ==> inj-event(ServerAccept(xnc, xns, xepk, xct, xk))] <= (2 * NC^2 * NS^2 + 2 * NC * NS^2 + 2 * NC^2 * NS) * Pctxtcoll + Psign(time_2, NS, maxlength(game 33: thS)) + qH * NC / |kemsec| + (2 * NS * NC + 6 * NS^2) * Pkemkeycoll + Penc(time_1, NS, NC, NS) + NC^2 / |nonce| + Adv[Game 40: forall xk: key, xct: kemct, xepk: kempkey, xns, xnc: nonce; inj-event(ClientAccept(xnc, xns, xepk, xct, xk)) ==> inj-event(ServerAccept(xnc, xns, xepk, xct, xk))]
+Adv[Game 40: forall xk: key, xct: kemct, xepk: kempkey, xns, xnc: nonce; inj-event(ClientAccept(xnc, xns, xepk, xct, xk)) ==> inj-event(ServerAccept(xnc, xns, xepk, xct, xk))] <= 0
+RESULT Proved forall xk: key, xct: kemct, xepk: kempkey, xns, xnc: nonce; inj-event(ClientAccept(xnc, xns, xepk, xct, xk)) ==> inj-event(ServerAccept(xnc, xns, xepk, xct, xk)) up to probability (2 * NC^2 * NS + 2 * NC * NS^2 + 2 * NC^2 * NS^2) * Pctxtcoll + Psign(time_2, NS, maxlength(game 33: thS)) + qH * NC / |kemsec| + (6 * NS^2 + 2 * NS * NC) * Pkemkeycoll + Penc(time_1, NS, NC, NS) + NC^2 / |nonce|
+Adv[Game 1: secrecy of kC] <= (4 * NC * NS^2 + 4 * NC^2 * NS^2 + 4 * NC^2 * NS) * Pctxtcoll + 2 * Psign(time_2, NS, maxlength(game 33: thS)) + 2 * qH * NC / |kemsec| + (4 * NS * NC + 12 * NS^2) * Pkemkeycoll + 2 * Penc(time_1, NS, NC, NS) + 2 * NC^2 / |nonce| + Adv[Game 40: secrecy of kC]
+Adv[Game 40: secrecy of kC] <= 0.5 * NC^2 / |nonce|
+RESULT Proved secrecy of kC up to probability (4 * NC^2 * NS + 4 * NC^2 * NS^2 + 4 * NC * NS^2) * Pctxtcoll + 2 * Psign(time_2, NS, maxlength(game 33: thS)) + 2 * qH * NC / |kemsec| + (12 * NS^2 + 4 * NS * NC) * Pkemkeycoll + 2 * Penc(time_1, NS, NC, NS) + 2.5 * NC^2 / |nonce|
+RESULT time_1 = time + time(context for game 11) = time(pkgen) + NC * time(2-proj-kempair) + (NC + NS) * time(conc4) + NC * time(check, maxlength(game 11: th)) + NC * time(1-proj-kempair) + NC * qH * time(= bitstring, maxlength(game 11: th), maxlength(game 11: x2)) + NC * time(([1,NC])) + NS * time(let kinjbot) + NS * qH * time(= bitstring, maxlength(game 11: thS), maxlength(game 11: x2)) + NS * time(([1,NS])) + NS * time(skgen) + NS * time(sign_r, maxlength(game 11: thS)) + qH * NC * time(= bitstring, maxlength(game 11: x2), maxlength(game 11: th)) + qH * NS * time(= bitstring, maxlength(game 11: x2), maxlength(game 11: thS)) + qH^2 * time(= bitstring, maxlength(game 11: x2), maxlength(game 11: x2)) + time
+RESULT time_2 = (NC * NS + NS) * time(kpkgen) + NC * time(encap_r) + NC * time(2-proj-kempair) + (NC + NS) * time(conc4) + NC * time(1-proj-kempair) + NC * qH * time(= bitstring, maxlength(game 33: th), maxlength(game 33: x2)) + NC * time(([1,NC])) + NS * time(decap) + NS * time(kskgen) + NS * time(let kinjbot) + NS * qH * time(= bitstring, maxlength(game 33: thS), maxlength(game 33: x2)) + NS * time(([1,NS])) + qH * NC * time(= bitstring, maxlength(game 33: x2), maxlength(game 33: th)) + qH * NS * time(= bitstring, maxlength(game 33: x2), maxlength(game 33: thS)) + qH^2 * time(= bitstring, maxlength(game 33: x2), maxlength(game 33: x2)) + time + (NC - 1) * time(check, maxlength(game 33: th))
+All queries proved.

@@ -1,0 +1,111 @@
+Process 0 (that is, the initial process):
+{1}new skE: skey;
+{2}new skQ: skey;
+{3}out(c, (pkE(skE),pkQ(skQ)));
+(
+    {4}!
+    {5}let skE_1: skey = skE in
+    {6}let skQ_1: skey = skQ in
+    {7}in(c, nc: nonce);
+    {8}new ns: nonce;
+    {9}new s1: kemsk;
+    {10}new s2: kemsk;
+    {11}out(c, (ns,xpk(s1),mpk(s2)));
+    {12}in(c, (c1: bitstring,c2: bitstring));
+    {13}let th: bitstring = h((nc,ns,xpk(s1),mpk(s2),c1,c2)) in
+    {14}let k: key = kdf((xdec(s1,c1),mdec(s2,c2)),th) in
+    {15}out(c, sgQ(skQ_1,(AUTHL,th)));
+    {16}event ServerDone(th,k);
+    {17}out(c, mac(k,th))
+) | (
+    {18}!
+    {19}let pE: pkey = pkE(skE) in
+    {20}let pQ: pkey = pkQ(skQ) in
+    {21}new nc_1: nonce;
+    {22}out(c, nc_1);
+    {23}in(c, (ns_1: nonce,px: bitstring,pm: bitstring));
+    {24}new r1: coins;
+    {25}new r2: coins;
+    {26}let c1_1: bitstring = xct(px,r1) in
+    {27}let c2_1: bitstring = mct(pm,r2) in
+    {28}out(c, (c1_1,c2_1));
+    {29}let th_1: bitstring = h((nc_1,ns_1,px,pm,c1_1,c2_1)) in
+    {30}let k_1: key = kdf((xss(px,r1),mss(pm,r2)),th_1) in
+    {31}in(c, sg: bitstring);
+    {32}if (vQ(pQ,(AUTHL,th_1),sg) = true) then
+    {33}in(c, f: bitstring);
+    {34}if (f = mac(k_1,th_1)) then
+    {35}event ClientAccepts(th_1,k_1);
+    {36}out(c, senc(secretData,k_1))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new skE: skey;
+{2}new skQ: skey;
+{3}out(c, (pkE(skE),pkQ(skQ)));
+(
+    {4}!
+    {7}in(c, nc: nonce);
+    {8}new ns: nonce;
+    {9}new s1: kemsk;
+    {10}new s2: kemsk;
+    {11}out(c, (ns,xpk(s1),mpk(s2)));
+    {12}in(c, (c1: bitstring,c2: bitstring));
+    {13}let th: bitstring = h((nc,ns,xpk(s1),mpk(s2),c1,c2)) in
+    {14}let k: key = kdf((xdec(s1,c1),mdec(s2,c2)),th) in
+    {6}let skQ_1: skey = skQ in
+    {15}out(c, sgQ(skQ_1,(AUTHL,th)));
+    {16}event ServerDone(th,k);
+    {17}out(c, mac(k,th))
+) | (
+    {18}!
+    {21}new nc_1: nonce;
+    {22}out(c, nc_1);
+    {23}in(c, (ns_1: nonce,px: bitstring,pm: bitstring));
+    {24}new r1: coins;
+    {25}new r2: coins;
+    {27}let c2_1: bitstring = mct(pm,r2) in
+    {26}let c1_1: bitstring = xct(px,r1) in
+    {28}out(c, (c1_1,c2_1));
+    {31}in(c, sg: bitstring);
+    {29}let th_1: bitstring = h((nc_1,ns_1,px,pm,c1_1,c2_1)) in
+    {20}let pQ: pkey = pkQ(skQ) in
+    {32}if (vQ(pQ,(AUTHL,th_1),sg) = true) then
+    {33}in(c, f: bitstring);
+    {30}let k_1: key = kdf((xss(px,r1),mss(pm,r2)),th_1) in
+    {34}if (f = mac(k_1,th_1)) then
+    {35}event ClientAccepts(th_1,k_1);
+    {36}out(c, senc(secretData,k_1))
+)
+
+-- Query inj-event(ClientAccepts(n,k_2)) ==> inj-event(ServerDone(n,k_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query inj-event(ClientAccepts(n,k_2)) ==> inj-event(ServerDone(n,k_2))
+goal reachable: b-inj-event(ServerDone(h((nc_2,ns_2,xpk(s1_1),mpk(s2_1),xct(xpk(s1_1),r1_1),mct(mpk(s2_1),r2_1))),kdf((xss(xpk(s1_1),r1_1),mss(mpk(s2_1),r2_1)),h((nc_2,ns_2,xpk(s1_1),mpk(s2_1),xct(xpk(s1_1),r1_1),mct(mpk(s2_1),r2_1))))),@occ16_1) -> inj-event(ClientAccepts(h((nc_2,ns_2,xpk(s1_1),mpk(s2_1),xct(xpk(s1_1),r1_1),mct(mpk(s2_1),r2_1))),kdf((xss(xpk(s1_1),r1_1),mss(mpk(s2_1),r2_1)),h((nc_2,ns_2,xpk(s1_1),mpk(s2_1),xct(xpk(s1_1),r1_1),mct(mpk(s2_1),r2_1))))),@occ35_1)
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+nc_2 = nc_1[!1 = @sid]
+ns_2 = ns[nc = nc_2,!1 = @sid_1]
+s1_1 = s1[nc = nc_2,!1 = @sid_1]
+s2_1 = s2[nc = nc_2,!1 = @sid_1]
+r1_1 = r1[pm = mpk(s2_1),px = xpk(s1_1),ns_1 = ns_2,!1 = @sid]
+r2_1 = r2[pm = mpk(s2_1),px = xpk(s1_1),ns_1 = ns_2,!1 = @sid]
+@occ35_1 = @occ35[f = mac(kdf((xss(xpk(s1_1),r1_1),mss(mpk(s2_1),r2_1)),h((nc_2,ns_2,xpk(s1_1),mpk(s2_1),xct(xpk(s1_1),r1_1),mct(mpk(s2_1),r2_1)))),h((nc_2,ns_2,xpk(s1_1),mpk(s2_1),xct(xpk(s1_1),r1_1),mct(mpk(s2_1),r2_1)))),sg = sgQ(skQ[],(AUTHL,h((nc_2,ns_2,xpk(s1_1),mpk(s2_1),xct(xpk(s1_1),r1_1),mct(mpk(s2_1),r2_1))))),pm = mpk(s2_1),px = xpk(s1_1),ns_1 = ns_2,!1 = @sid]
+@occ16_1 = @occ16[c2 = mct(mpk(s2_1),r2_1),c1 = xct(xpk(s1_1),r1_1),nc = nc_2,!1 = @sid_1]
+RESULT inj-event(ClientAccepts(n,k_2)) ==> inj-event(ServerDone(n,k_2)) is true.
+-- Query not attacker(secretData[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not attacker(secretData[])
+RESULT not attacker(secretData[]) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query inj-event(ClientAccepts(n,k_2)) ==> inj-event(ServerDone(n,k_2)) is true.
+
+Query not attacker(secretData[]) is true.
+
+--------------------------------------------------------------
+

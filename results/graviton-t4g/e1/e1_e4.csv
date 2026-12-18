@@ -1,0 +1,36 @@
+algorithm,operation,iterations,median_us,p95_us,min_us
+ML-KEM-512,keygen(server_share),1000,19.29,25.19,18.91
+ML-KEM-512,encaps(client_respond),1000,21.55,27.04,21.19
+ML-KEM-512,decaps(server_finish),1000,24.11,29.41,24.00
+ML-KEM-768,keygen(server_share),1000,31.01,37.52,30.54
+ML-KEM-768,encaps(client_respond),1000,33.12,39.15,32.70
+ML-KEM-768,decaps(server_finish),1000,37.56,43.94,37.36
+ML-KEM-1024,keygen(server_share),1000,45.54,52.71,44.62
+ML-KEM-1024,encaps(client_respond),1000,48.54,55.93,47.98
+ML-KEM-1024,decaps(server_finish),1000,55.20,62.51,54.92
+X25519+ML-KEM-768,keygen(server_share),1000,99.93,110.70,96.34
+X25519+ML-KEM-768,encaps(client_respond),1000,279.01,295.80,270.89
+X25519+ML-KEM-768,decaps(server_finish),1000,217.86,231.19,211.21
+X25519,keygen(server_share),1000,65.94,76.78,64.53
+X25519,encaps(client_respond),1000,244.63,257.57,236.91
+X25519,decaps(server_finish),1000,177.23,190.40,172.54
+ML-DSA-44,keygen,1000,114.76,123.70,110.44
+ML-DSA-44,sign,1000,432.35,1247.16,233.42
+ML-DSA-44,verify,1000,129.21,138.77,127.31
+ML-DSA-65,keygen,1000,197.82,211.15,191.03
+ML-DSA-65,sign,1000,689.62,1965.66,323.68
+ML-DSA-65,verify,1000,193.62,206.09,189.30
+ML-DSA-87,keygen,1000,297.37,313.15,287.55
+ML-DSA-87,sign,1000,852.64,2197.48,492.97
+ML-DSA-87,verify,1000,317.71,331.56,310.52
+Ed25519,keygen,1000,68.50,77.22,67.50
+Ed25519,sign,1000,129.42,142.37,128.48
+Ed25519,verify,1000,156.93,169.09,150.82
+Ed25519+ML-DSA-65,keygen,1000,270.59,287.00,260.05
+Ed25519+ML-DSA-65,sign,1000,842.42,2125.26,455.60
+Ed25519+ML-DSA-65,verify,1000,358.69,376.31,345.02
+ADE offers=1+1,decision,1000,0.13,0.15,0.13
+ADE offers=2+2,decision,1000,0.61,0.66,0.61
+ADE offers=3+3,decision,1000,1.05,1.12,1.02
+ADE offers=4+4,decision,1000,1.41,1.48,1.39
+ADE offers=5+4,decision,1000,1.57,1.67,1.55

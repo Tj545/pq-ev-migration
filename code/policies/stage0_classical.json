@@ -1,0 +1,12 @@
+{
+  "organization": "Migration experiment S0: pre-migration (classical era)",
+  "policy_version": "1.0",
+  "allowed_kems": ["X25519"],
+  "allowed_signatures": ["Ed25519"],
+  "minimum_security_level": 0,
+  "allow_classical_fallback": true,
+  "prefer_hybrid": false,
+  "preferred_kem": "X25519",
+  "preferred_signature": "Ed25519",
+  "priority": "balanced"
+}

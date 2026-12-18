@@ -1,0 +1,31 @@
+Connected to server.
+Sending CLIENT_HELLO...
+CLIENT_HELLO sent.
+
+===== SERVER HELLO =====
+Negotiated KEM : ML-KEM-1024
+Negotiated Signature : ML-DSA-87
+Negotiated Security Level : 3
+Server Nonce : 123456790
+
+Negotiated KEM: ML-KEM-1024
+
+Negotiated KEM : ML-KEM-1024
+DEBUG: Waiting for public key...
+DEBUG: Public key frame received. Type=3, Length=1572
+DEBUG: Public key length field = 1568
+DEBUG: Storing public key (1568 bytes)...
+DEBUG: Public key stored.
+DEBUG: Calling encapsulation...
+Encapsulation Successful
+Ciphertext Size : 1568 bytes
+DEBUG: Encapsulation finished.
+Encapsulation successful.
+DEBUG: Sending ciphertext frame. Type=4, Length=1572, Ciphertext=1568 bytes
+
+Ciphertext sent successfully.
+Shared secret bound into transcript.
+Signature public key received (2592 bytes).
+
+*** SERVER IDENTITY VERIFICATION FAILED ***
+Received public key does not match the trusted server key.

@@ -1,0 +1,81 @@
+Connected to server.
+Sending CLIENT_HELLO...
+CLIENT_HELLO sent.
+
+===== SERVER HELLO =====
+Negotiated KEM : BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+Negotiated Signature : BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+Negotiated Security Level : 1111638594
+Server Nonce : 4774451407313060418
+
+Negotiated KEM: BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+=================================================================
+==18360==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7b5c7a9001c0 at pc 0x7b5c7e28303f bp 0x7ffcd3bacd90 sp 0x7ffcd3bac538
+READ of size 113 at 0x7b5c7a9001c0 thread T0
+    #0 0x7b5c7e28303e in strchr ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:712
+    #1 0x60c54de927bf in extract_pqc_component /home/rao/Downloads/update_29th-20261111T160029Z-1-001/update_29th/trans/code/migration.c:101
+    #2 0x60c54de8e9d2 in main /home/rao/Downloads/update_29th-20261111T160029Z-1-001/update_29th/trans/code/client.c:128
+    #3 0x7b5c7c42a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x7b5c7c42a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x60c54de90654 in _start (/home/rao/Downloads/update_29th-20261111T160029Z-1-001/update_29th/trans/build-v0-asan/client+0xf654) (BuildId: 7cace58663c1cf612f865c8eb3108740d0e03ca1)
+
+Address 0x7b5c7a9001c0 is located in stack of thread T0 at offset 448 in frame
+    #0 0x60c54de8de2f in main /home/rao/Downloads/update_29th-20261111T160029Z-1-001/update_29th/trans/code/client.c:14
+
+  This frame has 21 object(s):
+    [48, 56) 'hdr' (line 71)
+    [80, 88) 'classical_keypair' (line 329)
+    [112, 120) 'client_pub_len' (line 331)
+    [144, 152) 'classical_secret_len' (line 358)
+    [176, 184) 'sig_ctx' (line 501)
+    [208, 240) 'server_classical_pk' (line 321)
+    [272, 304) 'client_classical_pk' (line 330)
+    [336, 448) 'reply' (line 107)
+    [480, 1504) 'hello' (line 33) <== Memory access at offset 448 partially underflows this variable
+    [1632, 3684) 'pkmsg' (line 173)
+    [3824, 5876) 'ctmsg' (line 240)
+    [6016, 10116) 'sig_pk_msg' (line 429)
+    [10384, 15388) 'sigmsg' (line 561)
+    [15648, 15680) 'session_secret' (line 291)
+    [15712, 15744) 'classical_secret' (line 357)
+    [15776, 15808) 'transcript_hash' (line 593)
+    [15840, 15890) 'pqc_kem_name' (line 127)
+    [15936, 15986) 'pqc_sig_name' (line 503)
+    [16032, 20128) 'trusted_server_key' (line 455)
+    [20256, 28448) 'payload' (line 72)
+    [28704, 45088) 'transcript' (line 73)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:712 in strchr
+Shadow bytes around the buggy address:
+  0x7b5c7a8fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b5c7a8fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b5c7a900000: f1 f1 f1 f1 f1 f1 00 f2 f2 f2 00 f2 f2 f2 00 f2
+  0x7b5c7a900080: f2 f2 00 f2 f2 f2 00 f2 f2 f2 00 00 00 00 f2 f2
+  0x7b5c7a900100: f2 f2 00 00 00 00 f2 f2 f2 f2 00 00 00 00 00 00
+=>0x7b5c7a900180: 00 00 00 00 00 00 00 00[f2]f2 f2 f2 00 00 00 00
+  0x7b5c7a900200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b5c7a900280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b5c7a900300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b5c7a900380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b5c7a900400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==18360==ABORTING

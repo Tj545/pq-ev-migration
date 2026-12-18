@@ -1,0 +1,5 @@
+HANDSHAKE OK kem=ML-KEM-512 sig=ML-DSA-44 level=1 policy=2.00 hs_ms=63.024 tx=878 rx=3365
+RUNS ok=200/200
+HANDSHAKE OK kem=ML-KEM-512 sig=ML-DSA-44 level=1 policy=2.00 hs_ms=63.085 tx=878 rx=3365
+TRANSFER OK bytes=1048576 ms=340.864 MBps=3.08 sha256_match=yes
+RUNS ok=5/5

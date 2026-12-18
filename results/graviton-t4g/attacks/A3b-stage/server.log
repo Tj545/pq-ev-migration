@@ -1,0 +1,3 @@
+policy v2.00 floor=3 fallback=yes prefer_hybrid=yes caps=hybrid identities=3
+Listening on port 9811...
+REJECT: client alert handshake_failure

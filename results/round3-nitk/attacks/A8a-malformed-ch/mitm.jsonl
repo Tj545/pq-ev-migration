@@ -1,0 +1,5 @@
+{"event": "relay-listening", "listen": 9818, "upstream": "127.0.0.1:9817", "mode": "malformed", "t": 1794458190.261909}
+{"dir": "c2s", "modified": true, "type": "CLIENT_HELLO", "len": 75, "sha256": "b1ea7704900db2aa", "unparsable": true, "t": 1794458190.650076}
+{"dir": "s2c", "modified": false, "type": "ALERT", "len": 1, "sha256": "dbc1b4c900ffe48d", "alert": 2, "t": 1794458190.65035}
+{"dir": "s2c", "event": "closed", "why": "peer closed", "t": 1794458190.650409}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794458190.650549}

@@ -1,0 +1,12 @@
+{"event": "relay-listening", "listen": 9703, "upstream": "127.0.0.1:9702", "mode": "pass", "t": 1794414209.699019}
+{"dir": "c2s", "modified": false, "type": "CLIENT_HELLO", "len": 1024, "sha256": "09a09486629b0568", "hello": {"kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["ECDSA-P256+ML-DSA-65", "ML-DSA-65", "ML-DSA-87", "ECDSA-P256"], "min": 3, "nonce": 123456789}, "t": 1794414210.083885}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 112, "sha256": "4e39537c1055bd1b", "server_hello": {"kem": "X25519+ML-KEM-768", "sig": "ECDSA-P256+ML-DSA-65", "level": 3, "nonce": 123456790}, "t": 1794414210.084674}
+{"dir": "s2c", "modified": false, "type": "KEM_PUBLIC_KEY", "len": 1188, "sha256": "dcf983753185ce5d", "t": 1794414210.090127}
+{"dir": "c2s", "modified": false, "type": "KEM_CIPHERTEXT", "len": 1092, "sha256": "4733c2f8e38a36a8", "t": 1794414210.135356}
+{"dir": "s2c", "modified": false, "type": "CLASSICAL_PUBLIC_KEY", "len": 32, "sha256": "a7a5e78ba444e327", "t": 1794414210.136353}
+{"dir": "c2s", "modified": false, "type": "CLASSICAL_PUBLIC_KEY", "len": 32, "sha256": "17d84ec589f8ca9e", "t": 1794414210.17731}
+{"dir": "s2c", "modified": false, "type": "SIGNATURE_PUBLIC_KEY", "len": 1956, "sha256": "189ed63d7874ee98", "t": 1794414210.178621}
+{"dir": "s2c", "modified": false, "type": "SIGNATURE", "len": 3313, "sha256": "cd9e6046e5e5272d", "t": 1794414210.179312}
+{"dir": "s2c", "event": "closed", "why": "peer closed", "t": 1794414210.179505}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794414210.179706}
+{"event": "recorded", "file": "/home/rao/Downloads/update_29th-20261111T160029Z-1-001/update_29th/trans/results/v0-nitk-release/flight.json", "c2s": 3, "s2c": 5, "t": 1794414210.180479}

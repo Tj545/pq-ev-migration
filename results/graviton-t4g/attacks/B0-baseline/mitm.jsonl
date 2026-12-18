@@ -1,0 +1,17 @@
+{"event": "relay-listening", "listen": 9802, "upstream": "127.0.0.1:9801", "mode": "pass", "t": 1794454888.827526}
+{"dir": "c2s", "modified": false, "type": "CLIENT_HELLO", "len": 50, "sha256": "0d27ecd7478c810a", "hello": {"min": 3, "stage": 1, "kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["ML-DSA-65", "ML-DSA-87", "Ed25519"]}, "t": 1794454889.161787}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 73, "sha256": "b65c3312fd0dcc28", "server_hello": {"kem": "ML-KEM-1024", "sig": "ML-DSA-87", "level": 5, "policy_version": 100}, "t": 1794454889.165129}
+{"dir": "s2c", "modified": false, "type": "SERVER_KEX", "len": 1568, "sha256": "b2bc281d4e7b3acd", "t": 1794454889.165589}
+{"dir": "c2s", "modified": false, "type": "CLIENT_KEX", "len": 1568, "sha256": "e82e1ce8041e1a6c", "t": 1794454889.166043}
+{"dir": "s2c", "modified": false, "type": "SERVER_AUTH", "len": 4635, "sha256": "e48356d4b233075e", "t": 1794454889.168321}
+{"dir": "s2c", "modified": false, "type": "SERVER_FINISHED", "len": 32, "sha256": "1f84f92c8d1d5c2b", "t": 1794454889.168625}
+{"dir": "c2s", "modified": false, "type": "CLIENT_FINISHED", "len": 32, "sha256": "2434d1ec657dc8c2", "t": 1794454889.169256}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "c25578eff632fc03", "t": 1794454889.169421}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "c83a221dc9ac4124", "t": 1794454889.169564}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "4684c6a477ddcb7f", "t": 1794454889.16969}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "f9b857d0bf988c8a", "t": 1794454889.169796}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16, "sha256": "7f47a9add922c32a", "t": 1794454889.169884}
+{"dir": "s2c", "modified": false, "type": "APP_DATA", "len": 56, "sha256": "75000e5d9ce29c91", "t": 1794454889.170232}
+{"dir": "s2c", "event": "closed", "why": "peer closed", "t": 1794454889.170385}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794454889.173508}
+{"event": "recorded", "file": "/home/ubuntu/trans/results/graviton-t4g/attacks/flight.json", "frames": 13, "t": 1794454889.174623}

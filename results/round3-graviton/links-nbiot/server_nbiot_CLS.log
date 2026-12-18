@@ -1,0 +1,41 @@
+Listening on port 9524...
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.559
+TRANSFER OK bytes=0 total_ms=2531.553
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.444
+TRANSFER OK bytes=0 total_ms=2531.448
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.464
+TRANSFER OK bytes=0 total_ms=2531.481
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.444
+TRANSFER OK bytes=0 total_ms=2531.457
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.447
+TRANSFER OK bytes=0 total_ms=2531.482
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.461
+TRANSFER OK bytes=0 total_ms=2531.458
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.509
+TRANSFER OK bytes=0 total_ms=2531.528
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.453
+TRANSFER OK bytes=0 total_ms=2531.463
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.457
+TRANSFER OK bytes=0 total_ms=2531.464
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.478
+TRANSFER OK bytes=0 total_ms=2531.489
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.480
+TRANSFER OK bytes=0 total_ms=2531.488
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.481
+TRANSFER OK bytes=0 total_ms=2531.485
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2529.097
+TRANSFER OK bytes=0 total_ms=2577.128
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.486
+TRANSFER OK bytes=0 total_ms=2531.502
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.485
+TRANSFER OK bytes=0 total_ms=2531.493
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.493
+TRANSFER OK bytes=0 total_ms=2531.509
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.493
+TRANSFER OK bytes=0 total_ms=2531.506
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.462
+TRANSFER OK bytes=0 total_ms=2531.476
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.475
+TRANSFER OK bytes=0 total_ms=2531.512
+SESSION OK kem=X25519 sig=Ed25519 level=0 policy=2.00 key=dd12c38288513bb6 hs_ms=2483.514
+TRANSFER OK bytes=0 total_ms=2531.533

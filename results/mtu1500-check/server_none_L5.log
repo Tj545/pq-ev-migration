@@ -1,0 +1,11 @@
+Listening on port 9560...
+SESSION OK kem=ML-KEM-1024 sig=ML-DSA-87 level=5 policy=2.00 key=c12f5b7a0f105c0f hs_ms=7.850
+TRANSFER OK bytes=0 total_ms=8.088
+SESSION OK kem=ML-KEM-1024 sig=ML-DSA-87 level=5 policy=2.00 key=c12f5b7a0f105c0f hs_ms=1.112
+TRANSFER OK bytes=0 total_ms=1.132
+SESSION OK kem=ML-KEM-1024 sig=ML-DSA-87 level=5 policy=2.00 key=c12f5b7a0f105c0f hs_ms=1.798
+TRANSFER OK bytes=0 total_ms=1.836
+SESSION OK kem=ML-KEM-1024 sig=ML-DSA-87 level=5 policy=2.00 key=c12f5b7a0f105c0f hs_ms=1.585
+TRANSFER OK bytes=0 total_ms=1.632
+SESSION OK kem=ML-KEM-1024 sig=ML-DSA-87 level=5 policy=2.00 key=c12f5b7a0f105c0f hs_ms=1.638
+TRANSFER OK bytes=0 total_ms=1.677

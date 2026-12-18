@@ -1,0 +1,5 @@
+HANDSHAKE OK kem=X25519 sig=Ed25519 level=0 policy=2.00 hs_ms=64.112 tx=142 rx=241
+RUNS ok=1000/1000
+HANDSHAKE OK kem=X25519 sig=Ed25519 level=0 policy=2.00 hs_ms=62.821 tx=142 rx=241
+TRANSFER OK bytes=65536 ms=40.679 MBps=1.61 sha256_match=yes
+RUNS ok=5/5

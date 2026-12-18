@@ -1,0 +1,16 @@
+{"event": "relay-listening", "listen": 9835, "upstream": "127.0.0.1:9834", "mode": "pass", "t": 1794458205.884789}
+{"dir": "c2s", "modified": false, "type": "CLIENT_HELLO", "len": 52, "sha256": "f60e04a8e6f247c4", "hello": {"min": 3, "stage": 1, "kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["Ed25519+ML-DSA-65", "ML-DSA-65", "ML-DSA-87", "Ed25519"]}, "t": 1794458206.274394}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 73, "sha256": "554b3a711c5538ad", "server_hello": {"kem": "X25519+ML-KEM-768", "sig": "Ed25519+ML-DSA-65", "level": 3, "policy_version": 200}, "t": 1794458206.275851}
+{"dir": "s2c", "modified": false, "type": "SERVER_KEX", "len": 1216, "sha256": "c70aefc8bf31b134", "t": 1794458206.276111}
+{"dir": "c2s", "modified": false, "type": "CLIENT_KEX", "len": 1120, "sha256": "713919af19863088", "t": 1794458206.276579}
+{"dir": "s2c", "modified": false, "type": "SERVER_AUTH", "len": 3381, "sha256": "18bfa9aa08d6e3f4", "t": 1794458206.277574}
+{"dir": "s2c", "modified": false, "type": "SERVER_FINISHED", "len": 32, "sha256": "7ecb74d22a1fe91e", "t": 1794458206.277622}
+{"dir": "c2s", "modified": false, "type": "CLIENT_FINISHED", "len": 32, "sha256": "868189184c6840b8", "t": 1794458206.277996}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "6646a3133d9be72b", "t": 1794458206.278023}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "19cf6b07dffc3d2f", "t": 1794458206.27805}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "943bc49c559ff5c0", "t": 1794458206.278075}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "69e47b44f57fe8cf", "t": 1794458206.278093}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16, "sha256": "6acdef5cdd9db0d4", "t": 1794458206.278107}
+{"dir": "s2c", "modified": false, "type": "APP_DATA", "len": 56, "sha256": "0a04ed87b9ae84b3", "t": 1794458206.278294}
+{"dir": "s2c", "event": "closed", "why": "peer closed", "t": 1794458206.278332}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794458206.278349}

@@ -1,0 +1,13 @@
+signature	adversary	authentication	secrecy	seconds
+MLDSA	NONE	true	true	0.04
+MLDSA	QUANTUM	true	true	0.04
+MLDSA	LATTICE	false	false	0.04
+MLDSA	QUANTUM+LATTICE	false	false	0.02
+ED	NONE	true	true	0.05
+ED	QUANTUM	false	false	0.04
+ED	LATTICE	true	true	0.04
+ED	QUANTUM+LATTICE	false	false	0.02
+HYB	NONE	true	true	0.05
+HYB	QUANTUM	true	true	0.04
+HYB	LATTICE	true	true	0.05
+HYB	QUANTUM+LATTICE	false	false	0.03

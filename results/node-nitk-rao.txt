@@ -1,0 +1,13 @@
+host: nitk  user: rao
+2026-11-12T10:06:22+05:30
+Linux nitk 7.0.0-28-generic #28~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Jul  1 15:50:57 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+Architecture:                            x86_64
+CPU(s):                                  20
+Model name:                              12th Gen Intel(R) Core(TM) i7-12700
+CPU(s) scaling MHz:                      34%
+addresses: 10.100.55.249 2400:4f20:0:900:e487:3e6b:2416:afa5 2400:4f20:0:900:b534:28cc:a845:72f6 
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+liboqs: /usr/local
+440371c Entry 028: ADE tie-break, early client confirmation (+A4c/A4d), ProVerif Q5 + NO_POLICY_CHECK, link/cpulimit/energy experiments, run_round3

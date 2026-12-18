@@ -1,0 +1,7 @@
+{"dir": "c2s-replayed", "type": "CLIENT_HELLO", "len": 50, "sha256": "b2573f0caefaab41", "hello": {"min": 3, "stage": 1, "kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["ML-DSA-65", "ML-DSA-87", "Ed25519"]}, "t": 1794458963.557719}
+{"dir": "s2c", "type": "SERVER_HELLO", "len": 73, "sha256": "6268bb3d59c0c153", "server_hello": {"kem": "ML-KEM-1024", "sig": "ML-DSA-87", "level": 5, "policy_version": 100}, "t": 1794458963.560788}
+{"dir": "s2c", "type": "SERVER_KEX", "len": 1568, "sha256": "d15bad2008c4ede7", "t": 1794458963.561016}
+{"dir": "c2s-replayed", "type": "CLIENT_KEX", "len": 1568, "sha256": "55968cab25692d6c", "t": 1794458963.561087}
+{"dir": "c2s-replayed", "type": "CLIENT_CONFIRM", "len": 32, "sha256": "e361ca4cc4d84a88", "t": 1794458963.561117}
+{"dir": "s2c", "type": "ALERT", "len": 1, "sha256": "084fed08b978af4d", "alert": 3, "t": 1794458963.601698}
+{"event": "replay-client-result", "server_signed": false, "frames": ["SERVER_HELLO", "SERVER_KEX", "ALERT"], "t": 1794458963.601763}

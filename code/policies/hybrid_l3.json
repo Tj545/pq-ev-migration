@@ -1,0 +1,12 @@
+{
+  "organization": "Adaptive PQC Framework (experiment HYB)",
+  "policy_version": "2.0",
+  "allowed_kems": ["X25519+ML-KEM-768"],
+  "allowed_signatures": ["ML-DSA-65"],
+  "minimum_security_level": 3,
+  "allow_classical_fallback": false,
+  "prefer_hybrid": true,
+  "preferred_kem": "X25519+ML-KEM-768",
+  "preferred_signature": "ML-DSA-65",
+  "priority": "security"
+}

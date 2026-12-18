@@ -1,0 +1,16 @@
+{"event": "relay-listening", "listen": 9826, "upstream": "127.0.0.1:9825", "mode": "tamper-app", "t": 1794458949.048772}
+{"dir": "c2s", "modified": false, "type": "CLIENT_HELLO", "len": 50, "sha256": "f73931bb03f24cf5", "hello": {"min": 3, "stage": 1, "kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["ML-DSA-65", "ML-DSA-87", "Ed25519"]}, "t": 1794458949.421379}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 73, "sha256": "ab69ee035da06b65", "server_hello": {"kem": "ML-KEM-1024", "sig": "ML-DSA-87", "level": 5, "policy_version": 100}, "t": 1794458949.425071}
+{"dir": "s2c", "modified": false, "type": "SERVER_KEX", "len": 1568, "sha256": "6bad9a03665e7754", "t": 1794458949.425243}
+{"dir": "c2s", "modified": false, "type": "CLIENT_KEX", "len": 1568, "sha256": "cef6f6deab2be862", "t": 1794458949.425676}
+{"dir": "s2c", "modified": false, "type": "SERVER_AUTH", "len": 4635, "sha256": "b805329ecc2328f8", "t": 1794458949.428104}
+{"dir": "s2c", "modified": false, "type": "SERVER_FINISHED", "len": 32, "sha256": "94b45ac4dc3cbd6c", "t": 1794458949.428224}
+{"dir": "c2s", "modified": false, "type": "CLIENT_FINISHED", "len": 32, "sha256": "d8505e2c84b89d6e", "t": 1794458949.429062}
+{"dir": "c2s", "modified": true, "type": "APP_DATA", "len": 16400, "sha256": "539c54128d9bc3fc", "t": 1794458949.429201}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "3bf80be3969a5b1a", "t": 1794458949.429296}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "dbcd659bb48c7460", "t": 1794458949.429366}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16400, "sha256": "1953f6784106f462", "t": 1794458949.429423}
+{"dir": "c2s", "modified": false, "type": "APP_DATA", "len": 16, "sha256": "7f241eefd12d6ead", "t": 1794458949.429493}
+{"dir": "s2c", "modified": false, "type": "ALERT", "len": 1, "sha256": "084fed08b978af4d", "alert": 3, "t": 1794458949.429669}
+{"dir": "s2c", "event": "closed", "why": "[Errno 104] Connection reset by peer", "t": 1794458949.429741}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794458949.431511}

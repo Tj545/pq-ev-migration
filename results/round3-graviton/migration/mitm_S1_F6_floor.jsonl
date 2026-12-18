@@ -1,0 +1,7 @@
+{"event": "relay-listening", "listen": 9650, "upstream": "127.0.0.1:9601", "mode": "floor", "t": 1794458977.40135}
+{"dir": "c2s", "modified": true, "type": "CLIENT_HELLO", "len": 44, "sha256": "75900ff21f785091", "hello": {"min": 0, "stage": 2, "kems": ["ML-KEM-768", "ML-KEM-1024"], "sigs": ["ML-DSA-65", "ML-DSA-87"]}, "t": 1794458977.660869}
+{"dir": "s2c", "modified": false, "type": "SERVER_HELLO", "len": 73, "sha256": "b51bcaeefd80aa77", "server_hello": {"kem": "ML-KEM-1024", "sig": "ML-DSA-65", "level": 3, "policy_version": 200}, "t": 1794458977.662062}
+{"dir": "c2s", "modified": false, "type": "ALERT", "len": 1, "sha256": "4bf5122f344554c5", "alert": 1, "t": 1794458977.662222}
+{"dir": "c2s", "event": "closed", "why": "peer closed", "t": 1794458977.662281}
+{"dir": "s2c", "modified": false, "type": "SERVER_KEX", "len": 1568, "sha256": "53bc6a59391530d9", "t": 1794458977.662771}
+{"dir": "s2c", "event": "closed", "why": "[Errno 32] Broken pipe", "t": 1794458977.662824}

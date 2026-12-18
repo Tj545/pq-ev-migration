@@ -1,0 +1,9 @@
+Test project /home/rao/Downloads/update_29th-20261111T160029Z-1-001/update_29th/trans/build-v1-asan
+    Start 1: ade
+1/2 Test #1: ade ..............................   Passed    0.06 sec
+    Start 2: wire
+2/2 Test #2: wire .............................   Passed    0.20 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.26 sec

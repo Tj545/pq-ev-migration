@@ -1,0 +1,12 @@
+{"dir": "c2s-replayed", "type": "CLIENT_HELLO", "len": 50, "sha256": "88f63886aae42590", "hello": {"min": 3, "stage": 1, "kems": ["X25519+ML-KEM-768", "ML-KEM-768", "ML-KEM-1024", "X25519"], "sigs": ["ML-DSA-65", "ML-DSA-87", "Ed25519"]}, "t": 1794458950.835999}
+{"dir": "s2c", "type": "SERVER_HELLO", "len": 73, "sha256": "1cba40be0793ba73", "server_hello": {"kem": "ML-KEM-1024", "sig": "ML-DSA-87", "level": 5, "policy_version": 100}, "t": 1794458950.839087}
+{"dir": "s2c", "type": "SERVER_KEX", "len": 1568, "sha256": "a90397f663d8fe9b", "t": 1794458950.839302}
+{"dir": "c2s-replayed", "type": "CLIENT_KEX", "len": 1568, "sha256": "8da74ee24ba096f5", "t": 1794458950.839365}
+{"dir": "s2c", "type": "SERVER_AUTH", "len": 4635, "sha256": "168938cb57b41eb3", "t": 1794458950.841849}
+{"dir": "s2c", "type": "SERVER_FINISHED", "len": 32, "sha256": "a1019249bd57f793", "t": 1794458950.841946}
+{"dir": "c2s-replayed", "type": "CLIENT_FINISHED", "len": 32, "sha256": "d256d99a4641fcba", "t": 1794458950.841992}
+{"dir": "c2s-replayed", "type": "APP_DATA", "len": 16400, "sha256": "d9fbaba5c0c7fdc6", "t": 1794458950.842035}
+{"dir": "c2s-replayed", "type": "APP_DATA", "len": 16400, "sha256": "204021a2a777533d", "t": 1794458950.842091}
+{"dir": "c2s-replayed", "type": "APP_DATA", "len": 16400, "sha256": "1a78939366512ad2", "t": 1794458950.842136}
+{"event": "closed", "why": "[Errno 104] Connection reset by peer", "t": 1794458950.842167}
+{"event": "replay-client-result", "server_signed": true, "frames": ["SERVER_HELLO", "SERVER_KEX", "SERVER_AUTH", "SERVER_FINISHED"], "t": 1794458950.842182}

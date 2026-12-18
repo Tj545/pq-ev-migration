@@ -1,0 +1,28 @@
+case	attack	policy	client_exit	client_result	server_exit	server_result	identity
+B0-baseline	none (honest)	policy.json	0	ACCEPTED+transfer-ok	0	completed	4410476d4a5ec38c
+B0m-baseline	none (honest), migration policy	policy_migration.json	0	ACCEPTED+transfer-ok	0	completed	4410476d4a5ec38c
+A1-strip	strip hybrid+strongest from offer	policy_migration.json	1	rejected:bad signature (transcript mismatch or forgery)	1	rejected:client alert bad_auth	4410476d4a5ec38c
+A2-floor	lower client min level 3->0	policy_migration.json	1	rejected:bad signature (transcript mismatch or forgery)	1	rejected:client alert bad_auth	4410476d4a5ec38c
+A3a-stage	spoof classical-only stage	policy.json	1	rejected:server alert handshake_failure	1	rejected:no policy-compliant pair (client stage CLASSICAL_ONLY (legacy,	4410476d4a5ec38c
+A3b-stage	spoof classical-only stage (fallback on)	policy_migration.json	1	rejected:selection below our floor 3	1	rejected:client alert handshake_failure	4410476d4a5ec38c
+A7a-tamper-ct	flip 1 byte of client KEX	policy.json	1	rejected:bad signature (transcript mismatch or forgery)	1	rejected:client alert bad_auth	4410476d4a5ec38c
+A7b-tamper-sig	flip 1 byte of server signature	policy.json	1	rejected:bad signature (transcript mismatch or forgery)	1	rejected:client alert bad_auth	4410476d4a5ec38c
+A8a-malformed-ch	CLIENT_HELLO nkem=255, truncated	policy.json	1	rejected:server alert decode_error	1	rejected:malformed client hello (75 bytes)	4410476d4a5ec38c
+A8b-malformed-sh	SERVER_HELLO junk	policy.json	1	rejected:unknown algorithm in server hello	1	rejected:client alert decode_error	4410476d4a5ec38c
+A8c-frag	frames in 64-byte TCP pieces	policy.json	0	ACCEPTED+transfer-ok	0	completed	4410476d4a5ec38c
+A9-force87	offer only ML-DSA-87	policy.json	1	rejected:bad signature (transcript mismatch or forgery)	1	rejected:client alert bad_auth	4410476d4a5ec38c
+A10-tamper-app	flip 1 byte of first APP_DATA record	policy.json	1	handshake-ok:no valid acknowledgement from server	1	session-ok:record authentication failed at seq 0	4410476d4a5ec38c
+A9b-after-attack	honest client, direct, after A9	policy.json	0	ACCEPTED+transfer-ok	0	completed	4410476d4a5ec38c
+A4a-replay-server	replay recorded server flight	policy.json	1	rejected:bad signature (transcript mismatch or forgery)	-	other:(no real server)	4410476d4a5ec38c
+A4b-replay-client	replay recorded client flight	policy.json	-	other:(no real client; see mitm.jsonl)	1	rejected:bad client finished (no key confirmation)	4410476d4a5ec38c
+A5-impersonate	rogue server, own ML-DSA keys	policy.json	1	rejected:pinned-key mismatch	1	rejected:client alert bad_auth	5ad430d8b493b0e2
+A6a-policy-rollback	old policy v1.0 vs client min v2.0	policy.json	1	rejected:server policy v1.00 below required v2.00 (policy rollback)	1	rejected:send server kex	4410476d4a5ec38c
+A6b-policy-current	policy v2.0 vs client min v2.0	policy_migration.json	0	ACCEPTED+transfer-ok	0	completed	4410476d4a5ec38c
+A8d-slowloris	one idle TCP connection (forking server)	policy.json	0	ACCEPTED+transfer-ok	killed-after-test	completed	4410476d4a5ec38c
+B0h-baseline	none (honest), composite signature	hybsig_l3.json	0	ACCEPTED+transfer-ok	0	completed	4410476d4a5ec38c
+A11-strip-hsig	remove composite signature from offer	hybsig_l3.json	1	rejected:server alert handshake_failure	1	rejected:no policy-compliant pair (client stage HYBRID (mid-migration),	4410476d4a5ec38c
+A12a-tamper-ed	flip byte in Ed25519 half of composite	hybsig_l3.json	1	rejected:bad signature (transcript mismatch or forgery)	1	rejected:client alert bad_auth	4410476d4a5ec38c
+A12b-tamper-pq	flip byte in ML-DSA half of composite	hybsig_l3.json	1	rejected:bad signature (transcript mismatch or forgery)	1	rejected:client alert bad_auth	4410476d4a5ec38c
+B0e-early-confirm	none (honest), early client confirmation	policy.json	0	ACCEPTED+transfer-ok	0	completed	4410476d4a5ec38c
+A4c-replay-client-ec	replay client flight, server --early-confirm	policy.json	-	other:(no real client; see mitm.jsonl)	1	rejected:bad early client confirmation (replayed or stale client flight	4410476d4a5ec38c
+A4d-ec-mismatch	client --early-confirm, server without	policy.json	1	rejected:bad server finished	1	rejected:client finished not received (-2)	4410476d4a5ec38c

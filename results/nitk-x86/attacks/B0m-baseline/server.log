@@ -1,0 +1,4 @@
+policy v2.00 floor=3 fallback=yes prefer_hybrid=yes caps=hybrid identities=3
+Listening on port 9803...
+SESSION OK kem=X25519+ML-KEM-768 sig=ML-DSA-87 level=3 policy=2.00 key=50f6fb5d95c995a0 hs_ms=6.596
+TRANSFER OK bytes=65536 total_ms=6.784

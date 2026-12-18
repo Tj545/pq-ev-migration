@@ -1,0 +1,13 @@
+host: nitk  user: nitk
+2026-11-11T23:00:07+05:30
+Linux nitk 7.0.0-42-generic #42~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon Oct 19 14:43:01 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+Architecture:                            x86_64
+CPU(s):                                  20
+Model name:                              12th Gen Intel(R) Core(TM) i7-12700
+CPU(s) scaling MHz:                      35%
+addresses: 10.100.54.246 2400:4f20:0:900:8af8:7ee:651b:a187 2400:4f20:0:900:1bcf:1cd3:d46e:2c87 
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+liboqs: /usr/local
+373b1e0 Entry 018: QEMU aarch64 functional on 3 CPU models; Sys-B attempt 1 failed (dpkg lock, placeholder IP); setup_node waits for apt lock

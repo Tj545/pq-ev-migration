@@ -1,0 +1,14 @@
+tag: nitk-x86
+2026-11-12T00:01:05+05:30
+Linux nitk 7.0.0-28-generic #28~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Jul  1 15:50:57 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+Architecture:                            x86_64
+CPU(s):                                  20
+Vendor ID:                               GenuineIntel
+Model name:                              12th Gen Intel(R) Core(TM) i7-12700
+CPU(s) scaling MHz:                      50%
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_t
+governor: performance
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+1cd35ba Entry 022: N8 staged migration, N9 composite Ed25519+ML-DSA-65 signature (+A11/A12, ProVerif hedge model), N10 phase timing + worker pool, capacity, run_suite

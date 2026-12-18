@@ -1,0 +1,7 @@
+variant	Q0_reach	Q1_inj_agreement	Q1_noninj	Q2_downgrade	Q3_secrecy_fs	Q4_client_floor	seconds
+FULL	false	true	-	true	true	true	18.35
+NO_OFFER_BINDING	false	false	false	false	true	true	24.74
+NO_PINNING	false	false	false	false	false	true	19.83
+NO_CLIENT_FLOOR	false	false	false	false	false	false	20.35
+NO_CLIENT_FLOOR+NO_QUANTUM	false	true	-	true	true	true	21.93
+original ProVerif.pv	5 true, 1 false (as in entry 003)

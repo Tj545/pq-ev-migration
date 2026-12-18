@@ -1,0 +1,9 @@
+Test project /home/ubuntu/trans/build-v1-asan
+    Start 1: ade
+1/2 Test #1: ade ..............................   Passed    0.62 sec
+    Start 2: wire
+2/2 Test #2: wire .............................   Passed    0.53 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   1.16 sec

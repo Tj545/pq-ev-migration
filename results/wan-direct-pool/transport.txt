@@ -1,0 +1,1 @@
+transport: direct  mode: pool  server: 13.233.94.26

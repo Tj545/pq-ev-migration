@@ -1,0 +1,368 @@
+(*
+ * pqt_v1.pvt  --  ProVerif model of the v1 Adaptive PQC Migration handshake
+ * Thejas Rao, NITK.  Template: expanded with cpp into six variants by
+ * run_proverif.sh (FULL, NO_OFFER_BINDING, NO_PINNING, NO_CLIENT_FLOOR,
+ * NO_CLIENT_FLOOR + NO_QUANTUM, NO_POLICY_CHECK [entry 028];
+ * IMPLICIT_REJECTION, EARLY_CONFIRM, IMPLICIT_REJECTION + EARLY_CONFIRM
+ * [entry 040]; BUDGET [entry 050]).  Mirrors code/server.c and code/client.c:
+ *
+ *   C -> S  CLIENT_HELLO  (kA, kB, sA, sB, client floor, nonce)
+ *   S -> C  SERVER_HELLO  (kem, sig, policy version, policy hash, nonce)
+ *   S -> C  SERVER_KEX    KEM public key
+ *   C -> S  CLIENT_KEX    KEM ciphertext                 TH1 = h(CH, SH, pk, ct)
+ *  [C -> S  CLIENT_CONFIRM mac(finE(k), TH1)    only with EARLY_CONFIRM]
+ *   S -> C  SERVER_AUTH   Sign_sig(sk_sig, (AUTH, TH1))   TH2 = h(TH1, sig)
+ *   S -> C  SERVER_FIN    mac(finS(k), TH2)               TH3 = h(TH2, SF)
+ *   C -> S  CLIENT_FIN    mac(finC(k), TH3)
+ *   k = kdf(ss, TH1)
+ *
+ * Adversary: Dolev-Yao, PLUS (unless NO_QUANTUM) a cryptographically
+ * relevant quantum computer that breaks the classical primitives used during
+ * migration: it recovers X25519 shared secrets and Ed25519 signing keys.
+ * ML-KEM, ML-DSA and the hybrid X25519+ML-KEM-768 remain secure.
+ *)
+
+(* ---------------- types and algorithm identifiers ---------------- *)
+type alg.  type seclevel.  type nonce.  type skey.  type pkey.
+type kemsk.  type kempk.  type coins.  type key.
+
+free c: channel.
+
+fun HYBRID768(): alg [data].
+fun MLKEM1024(): alg [data].
+fun X25519K(): alg [data].
+fun MLDSA65(): alg [data].
+fun MLDSA87(): alg [data].
+fun ED25519(): alg [data].
+
+fun LEVEL0(): seclevel [data].
+fun LEVEL3(): seclevel [data].
+fun LEVEL5(): seclevel [data].
+fun TRUE(): bitstring [data].
+fun FALSE(): bitstring [data].
+
+fun V1(): bitstring [data].
+fun V2(): bitstring [data].
+fun PH1(): bitstring [data].
+fun PH2(): bitstring [data].
+fun AUTHL(): bitstring [data].
+fun PUBLICDATA(): bitstring [data].
+
+(* entry 050: link measurement seen by the server. LINKOK is the true link.
+   With BUDGET the attacker supplies the measurement (it can delay packets),
+   which over-approximates --link-rtt auto. *)
+fun LINKOK(): bitstring [data].
+fun LINKSLOW(): bitstring [data].
+#ifdef BUDGET
+(* Abstraction of pick_budget in code/ade.c: on a slow link the budget may
+   change WHICH floor-compliant candidate is chosen (here: the other one),
+   never admit a candidate below the floor or move to the classical tier. *)
+fun bpick1(bitstring, alg, alg): alg
+reduc forall a: alg, b: alg; bpick1(LINKSLOW, a, b) = b
+otherwise forall l: bitstring, a: alg, b: alg; bpick1(l, a, b) = a.
+fun bpick2(bitstring, alg, alg): alg
+reduc forall a: alg, b: alg; bpick2(LINKSLOW, a, b) = a
+otherwise forall l: bitstring, a: alg, b: alg; bpick2(l, a, b) = b.
+#endif
+
+(* NIST category per algorithm (code/alg.c); classical = 0 *)
+fun lvl(alg): seclevel.
+equation lvl(HYBRID768()) = LEVEL3().
+equation lvl(MLKEM1024()) = LEVEL5().
+equation lvl(X25519K()) = LEVEL0().
+equation lvl(MLDSA65()) = LEVEL3().
+equation lvl(MLDSA87()) = LEVEL5().
+equation lvl(ED25519()) = LEVEL0().
+
+fun isClassical(alg): bitstring.
+equation isClassical(HYBRID768()) = FALSE().
+equation isClassical(MLKEM1024()) = FALSE().
+equation isClassical(X25519K()) = TRUE().
+equation isClassical(MLDSA65()) = FALSE().
+equation isClassical(MLDSA87()) = FALSE().
+equation isClassical(ED25519()) = TRUE().
+
+(* entry 028: policy versions are ordered; geqv(v, m) = TRUE iff v >= m *)
+fun geqv(bitstring, bitstring): bitstring.
+equation geqv(V1(), V1()) = TRUE().
+equation geqv(V2(), V1()) = TRUE().
+equation geqv(V2(), V2()) = TRUE().
+equation geqv(V1(), V2()) = FALSE().
+
+(* meets_floor(L, F) = TRUE iff L >= F, as in the original model *)
+fun meets_floor(seclevel, seclevel): bitstring.
+equation meets_floor(LEVEL0(), LEVEL0()) = TRUE().
+equation meets_floor(LEVEL0(), LEVEL3()) = FALSE().
+equation meets_floor(LEVEL0(), LEVEL5()) = FALSE().
+equation meets_floor(LEVEL3(), LEVEL0()) = TRUE().
+equation meets_floor(LEVEL3(), LEVEL3()) = TRUE().
+equation meets_floor(LEVEL3(), LEVEL5()) = FALSE().
+equation meets_floor(LEVEL5(), LEVEL0()) = TRUE().
+equation meets_floor(LEVEL5(), LEVEL3()) = TRUE().
+equation meets_floor(LEVEL5(), LEVEL5()) = TRUE().
+
+(* ---------------- primitives ---------------- *)
+fun h(bitstring): bitstring.
+fun kdf(bitstring, bitstring): key.
+fun finS(key): key.
+fun finC(key): key.
+fun finE(key): key.            (* entry 040: early client confirmation key, "pqt1 c early" *)
+fun mac(key, bitstring): bitstring.
+fun senc(bitstring, key): bitstring.
+reduc forall m: bitstring, k: key; sdec(senc(m, k), k) = m.
+
+(* signatures, one key pair per algorithm *)
+fun spk(alg, skey): pkey.
+fun sign(alg, skey, bitstring): bitstring.
+reduc forall a: alg, k: skey, m: bitstring; verify(a, spk(a, k), m, sign(a, k, m)) = TRUE().
+
+(* KEM *)
+fun kpk(alg, kemsk): kempk.
+fun kct(alg, kempk, coins): bitstring.
+fun kss(alg, kempk, coins): bitstring.
+#ifdef IMPLICIT_REJECTION
+(* entry 040: ML-KEM implicit rejection (FIPS 203): decapsulation of a
+   ciphertext that was not made for this key does not fail; it returns a
+   pseudorandom secret that only the key holder can compute. This is what
+   the implementation does, and it is what makes a replayed client flight
+   (attack A4b) reach the server's signature. *)
+fun krej(alg, kemsk, bitstring): bitstring [private].
+fun kdec(alg, kemsk, bitstring): bitstring
+reduc forall a: alg, sk: kemsk, r: coins; kdec(a, sk, kct(a, kpk(a, sk), r)) = kss(a, kpk(a, sk), r)
+otherwise forall a: alg, sk: kemsk, x: bitstring; kdec(a, sk, x) = krej(a, sk, x).
+#else
+reduc forall a: alg, sk: kemsk, r: coins; kdec(a, sk, kct(a, kpk(a, sk), r)) = kss(a, kpk(a, sk), r).
+#endif
+
+#ifndef NO_QUANTUM
+(* quantum adversary: classical primitives are broken *)
+reduc forall pk: kempk, r: coins; qbreak_kem(kct(X25519K, pk, r)) = kss(X25519K, pk, r).
+reduc forall k: skey; qbreak_sig(spk(ED25519, k)) = k.
+#endif
+
+(* pinned key / identity key chosen by the negotiated signature algorithm *)
+reduc forall a: pkey, b: pkey, d: pkey; pickP(MLDSA65, a, b, d) = a;
+  forall a: pkey, b: pkey, d: pkey; pickP(MLDSA87, a, b, d) = b;
+  forall a: pkey, b: pkey, d: pkey; pickP(ED25519, a, b, d) = d.
+reduc forall a: skey, b: skey, d: skey; pickS(MLDSA65, a, b, d) = a;
+  forall a: skey, b: skey, d: skey; pickS(MLDSA87, a, b, d) = b;
+  forall a: skey, b: skey, d: skey; pickS(ED25519, a, b, d) = d.
+
+(* ---------------- events ---------------- *)
+event ClientOffers(bitstring).
+event ServerSelects(bitstring, alg, alg, bitstring).
+event ServerFinishedSent(bitstring, bitstring, key).
+event ClientAccepts(seclevel, bitstring, bitstring, key).
+event ClientAcceptsP(bitstring, bitstring, bitstring, key).   (* minimum policy version, hello, sh, key *)
+event ClientSentCT(bitstring).                 (* entry 040: an honest client sent this ciphertext *)
+event ClientConfirms(bitstring).               (* ... and holds this TH1 (sent CLIENT_CONFIRM if enabled) *)
+event ServerSigns(bitstring, alg, bitstring, bitstring).   (* hello, KEM, TH1, ciphertext *)
+event ServerSelectsL(bitstring, alg, alg, bitstring).      (* entry 050: hello, pair, link input *)
+
+free secretPQ: bitstring [private].
+
+(* Q0 reachability: expected FALSE (an honest floor-3 client can complete) *)
+query h1: bitstring, sh: bitstring, k: key;
+  event(ClientAccepts(LEVEL3, h1, sh, k)) ==> false.
+
+(* Q1 injective agreement on the full hello pair and session key *)
+query h1: bitstring, sh: bitstring, k: key;
+  inj-event(ClientAccepts(LEVEL3, h1, sh, k)) ==> inj-event(ServerFinishedSent(h1, sh, k)).
+
+(* Q2 downgrade resilience: the pair the client accepts is what the server's
+   deterministic ADE selected from the client's TRUE offer *)
+query h1: bitstring, ka: alg, sa: alg, v: bitstring, ph: bitstring, ns: nonce, k: key;
+  event(ClientAccepts(LEVEL3, h1, (ka, sa, v, ph, ns), k)) ==> event(ServerSelects(h1, ka, sa, v)).
+
+(* Q3 session-key secrecy, with forward secrecy (all long-term signing keys
+   are leaked in phase 1) *)
+query attacker(secretPQ).
+
+(* Q4 client floor: a floor-3 client never accepts a classical KEM or signature *)
+query h1: bitstring, ka: alg, sa: alg, v: bitstring, ph: bitstring, ns: nonce, k: key;
+  event(ClientAccepts(LEVEL3, h1, (ka, sa, v, ph, ns), k)) ==>
+  meets_floor(lvl(ka), LEVEL3) = TRUE && meets_floor(lvl(sa), LEVEL3) = TRUE.
+
+(* Q5 policy-rollback protection (entry 028): a client that requires policy
+   version >= v2.0 only completes with a server that actually runs v2.0 and
+   selected this pair for this hello *)
+query h1: bitstring, ka: alg, sa: alg, v: bitstring, ph: bitstring, ns: nonce, k: key;
+  event(ClientAcceptsP(V2, h1, (ka, sa, v, ph, ns), k)) ==> event(ServerSelects(h1, ka, sa, V2)).
+
+(* Q6 pre-signature transcript agreement (entry 040): if the server signs a
+   TH1 that contains a ciphertext produced by an honest client, that client
+   holds the same TH1. False without early confirmation (the server signs
+   before it knows the peer agrees: replayed or re-routed client flights,
+   attack A4b); expected true with EARLY_CONFIRM. Stated for the two
+   post-quantum KEMs (a quantum attacker knows X25519 secrets, so for the
+   legacy classical tier the attacker is just another client). *)
+query h1: bitstring, t: bitstring, x: bitstring;
+  event(ServerSigns(h1, HYBRID768, t, x)) && event(ClientSentCT(x)) ==> event(ClientConfirms(t)).
+query h1: bitstring, t: bitstring, x: bitstring;
+  event(ServerSigns(h1, MLKEM1024, t, x)) && event(ClientSentCT(x)) ==> event(ClientConfirms(t)).
+
+(* Q2L downgrade resilience relative to the TRUE link (entry 050): the pair
+   the client accepts is what the ADE selected for its true offer when the
+   server saw the true link. Q2 above holds relative to whatever link input
+   the server saw. Expected true without BUDGET, false with BUDGET. *)
+query h1: bitstring, ka: alg, sa: alg, v: bitstring, ph: bitstring, ns: nonce, k: key;
+  event(ClientAccepts(LEVEL3, h1, (ka, sa, v, ph, ns), k)) ==> event(ServerSelectsL(h1, ka, sa, LINKOK)).
+
+(* ---------------- server: ADE + handshake ---------------- *)
+let ServerCont(hello: bitstring, k: alg, s: alg, pver: bitstring, phash: bitstring,
+               sk65: skey, sk87: skey, skED: skey, link: bitstring) =
+  event ServerSelects(hello, k, s, pver);
+  event ServerSelectsL(hello, k, s, link);
+  new ns: nonce;
+  let sh = (k, s, pver, phash, ns) in
+  out(c, sh);
+  new ksk: kemsk;
+  let pkS = kpk(k, ksk) in
+  out(c, pkS);
+  in(c, ct: bitstring);
+  let ss = kdec(k, ksk, ct) in
+#ifdef NO_OFFER_BINDING
+  let th1 = h((sh, pkS, ct)) in
+#else
+  let th1 = h((hello, sh, pkS, ct)) in
+#endif
+  let ks = kdf(ss, th1) in
+#ifdef EARLY_CONFIRM
+  in(c, cc: bitstring);
+  if cc = mac(finE(ks), th1) then
+#endif
+  let sk = pickS(s, sk65, sk87, skED) in
+  event ServerSigns(hello, k, th1, ct);
+  let sg = sign(s, sk, (AUTHL, th1)) in
+#ifdef NO_PINNING
+  out(c, (spk(s, sk), sg));
+#else
+  out(c, sg);
+#endif
+#ifdef EARLY_CONFIRM
+  let th2 = h((th1, cc, sg)) in
+#else
+  let th2 = h((th1, sg)) in
+#endif
+  event ServerFinishedSent(hello, sh, ks);
+  out(c, mac(finS(ks), th2)).
+
+let SelS(hello: bitstring, k: alg, sA: alg, sB: alg, cmin: seclevel,
+         pfloor: seclevel, fallback: bitstring, pver: bitstring, phash: bitstring,
+         sk65: skey, sk87: skey, skED: skey, link: bitstring) =
+#ifdef BUDGET
+  let s1 = bpick1(link, sA, sB) in
+  let s2 = bpick2(link, sA, sB) in
+#else
+  let s1 = sA in
+  let s2 = sB in
+#endif
+  if isClassical(s1) = FALSE && meets_floor(lvl(s1), pfloor) = TRUE && meets_floor(lvl(s1), cmin) = TRUE then
+    ServerCont(hello, k, s1, pver, phash, sk65, sk87, skED, link)
+  else if isClassical(s2) = FALSE && meets_floor(lvl(s2), pfloor) = TRUE && meets_floor(lvl(s2), cmin) = TRUE then
+    ServerCont(hello, k, s2, pver, phash, sk65, sk87, skED, link)
+  else if fallback = TRUE && cmin = LEVEL0 && isClassical(sA) = TRUE then
+    ServerCont(hello, k, sA, pver, phash, sk65, sk87, skED, link)
+  else if fallback = TRUE && cmin = LEVEL0 && isClassical(sB) = TRUE then
+    ServerCont(hello, k, sB, pver, phash, sk65, sk87, skED, link).
+
+let Server(sk65: skey, sk87: skey, skED: skey, pfloor: seclevel, fallback: bitstring,
+           pver: bitstring, phash: bitstring) =
+  in(c, hello: bitstring);
+#ifdef BUDGET
+  in(c, link: bitstring);
+#else
+  let link = LINKOK in
+#endif
+  let (kA: alg, kB: alg, sA: alg, sB: alg, cmin: seclevel, nc: nonce) = hello in
+#ifdef BUDGET
+  let k1 = bpick1(link, kA, kB) in
+  let k2 = bpick2(link, kA, kB) in
+#else
+  let k1 = kA in
+  let k2 = kB in
+#endif
+  if isClassical(k1) = FALSE && meets_floor(lvl(k1), pfloor) = TRUE && meets_floor(lvl(k1), cmin) = TRUE then
+    SelS(hello, k1, sA, sB, cmin, pfloor, fallback, pver, phash, sk65, sk87, skED, link)
+  else if isClassical(k2) = FALSE && meets_floor(lvl(k2), pfloor) = TRUE && meets_floor(lvl(k2), cmin) = TRUE then
+    SelS(hello, k2, sA, sB, cmin, pfloor, fallback, pver, phash, sk65, sk87, skED, link)
+  else if fallback = TRUE && cmin = LEVEL0 && isClassical(kA) = TRUE then
+    SelS(hello, kA, sA, sB, cmin, pfloor, fallback, pver, phash, sk65, sk87, skED, link)
+  else if fallback = TRUE && cmin = LEVEL0 && isClassical(kB) = TRUE then
+    SelS(hello, kB, sA, sB, cmin, pfloor, fallback, pver, phash, sk65, sk87, skED, link).
+
+(* ---------------- client ---------------- *)
+let Client(cmin: seclevel, kA: alg, kB: alg, sA: alg, sB: alg,
+           pk65: pkey, pk87: pkey, pkED: pkey, payload: bitstring, cminpol: bitstring) =
+  new nc: nonce;
+  let hello = (kA, kB, sA, sB, cmin, nc) in
+  event ClientOffers(hello);
+  out(c, hello);
+  in(c, sh: bitstring);
+  let (k: alg, s: alg, v: bitstring, ph: bitstring, ns: nonce) = sh in
+  if (k = kA || k = kB) && (s = sA || s = sB) then
+#ifndef NO_CLIENT_FLOOR
+  if meets_floor(lvl(k), cmin) = TRUE && meets_floor(lvl(s), cmin) = TRUE then
+#endif
+#ifndef NO_POLICY_CHECK
+  if geqv(v, cminpol) = TRUE then
+#endif
+  in(c, pkS: kempk);
+  new r: coins;
+  let ct = kct(k, pkS, r) in
+  let ss = kss(k, pkS, r) in
+  out(c, ct);
+#ifdef NO_OFFER_BINDING
+  let th1 = h((sh, pkS, ct)) in
+#else
+  let th1 = h((hello, sh, pkS, ct)) in
+#endif
+  let ks = kdf(ss, th1) in
+  event ClientSentCT(ct);
+  event ClientConfirms(th1);
+#ifdef EARLY_CONFIRM
+  let cc = mac(finE(ks), th1) in
+  out(c, cc);
+#endif
+#ifdef NO_PINNING
+  in(c, auth: bitstring);
+  let (spkS: pkey, sg: bitstring) = auth in
+#else
+  in(c, sg: bitstring);
+  let spkS = pickP(s, pk65, pk87, pkED) in
+#endif
+  if verify(s, spkS, (AUTHL, th1), sg) = TRUE then
+#ifdef EARLY_CONFIRM
+  let th2 = h((th1, cc, sg)) in
+#else
+  let th2 = h((th1, sg)) in
+#endif
+  in(c, sf: bitstring);
+  if sf = mac(finS(ks), th2) then
+  let th3 = h((th2, sf)) in
+  event ClientAcceptsP(cminpol, hello, sh, ks);
+  event ClientAccepts(cmin, hello, sh, ks);
+  out(c, mac(finC(ks), th3));
+  out(c, senc(payload, ks)).
+
+(* ---------------- system ---------------- *)
+process
+  new sk65: skey; new sk87: skey; new skED: skey;
+  let pk65 = spk(MLDSA65, sk65) in
+  let pk87 = spk(MLDSA87, sk87) in
+  let pkED = spk(ED25519, skED) in
+  out(c, (pk65, pk87, pkED));
+  (
+    (* migration policy v2.0: floor 3, classical fallback allowed *)
+    (! Server(sk65, sk87, skED, LEVEL3, TRUE, V2, PH2))
+  | (* strict policy v1.0: floor 3, no fallback *)
+    (! Server(sk65, sk87, skED, LEVEL3, FALSE, V1, PH1))
+  | (* mid-migration clients with floor 3, offering hybrid + classical *)
+    (! Client(LEVEL3, HYBRID768, X25519K, MLDSA65, ED25519, pk65, pk87, pkED, secretPQ, V1))
+  | (* fully migrated clients with floor 3; they require policy >= v2.0 *)
+    (! Client(LEVEL3, MLKEM1024, HYBRID768, MLDSA87, MLDSA65, pk65, pk87, pkED, secretPQ, V2))
+  | (* legacy clients, floor 0, classical only: no PQ guarantee is claimed for them *)
+    (! Client(LEVEL0, X25519K, X25519K, ED25519, ED25519, pk65, pk87, pkED, PUBLICDATA, V1))
+  | (* forward secrecy: every long-term signing key leaks after the sessions *)
+    (phase 1; out(c, (sk65, sk87, skED)))
+  )

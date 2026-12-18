@@ -1,0 +1,10 @@
+date: 2026-11-12T00:13:18+05:30
+host: nitk
+Linux nitk 7.0.0-28-generic #28~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Jul  1 15:50:57 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+Architecture:                            x86_64
+CPU(s):                                  20
+Model name:                              12th Gen Intel(R) Core(TM) i7-12700
+CPU(s) scaling MHz:                      31%
+governor: performance
+server_host: local  N: 200  parallel: 1 4 16 64
+1cd35ba Entry 022: N8 staged migration, N9 composite Ed25519+ML-DSA-65 signature (+A11/A12, ProVerif hedge model), N10 phase timing + worker pool, capacity, run_suite
